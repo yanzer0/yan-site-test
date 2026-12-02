@@ -59,6 +59,9 @@ export default async function EquipePage({
             ? `${pendentes.length} esperando sua aprovação.`
             : "Ninguém esperando aprovação."}
         </p>
+        <p className="lp-sub">
+          <Link href="/leads/estudos">Acesso aos Estudos: e-mails liberados no hub</Link>
+        </p>
 
         {erro && (
           <p className="lp-recado" data-tom="erro">

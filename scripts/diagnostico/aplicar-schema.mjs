@@ -49,6 +49,8 @@ const ARQUIVOS = [
   join(LIB, "documento-html-sql.sql"),
   join(LIB, "fila-trava-sql.sql"),
   join(LIB, "auth-sql.sql"),
+  // Hub de estudos privado: tabelas próprias, depois do painel (usa painel_config pela app).
+  join(LIB, "..", "estudos", "estudos-sql.sql"),
 ];
 
 const TABELAS_ESPERADAS = [
@@ -66,6 +68,11 @@ const TABELAS_ESPERADAS = [
   "sessoes_painel",
   "tentativas_acesso",
   "painel_config",
+  "estudos_acesso",
+  "estudos_codigos",
+  "estudos_sessoes",
+  "estudos_progresso",
+  "estudos_tentativas",
 ];
 
 /**
