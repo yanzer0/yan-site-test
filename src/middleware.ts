@@ -190,6 +190,7 @@ export const config = {
     "/guia-modelo-por-agente", "/modelo", "/guia-modelo-por-agente.html",
     "/guia-motion-numeros", "/gta", "/guia-motion-numeros.html",
     "/guia-motion-libertadores", "/final", "/guia-motion-libertadores.html",
+    "/guia-claude-wrapped", "/retrospectiva", "/wrapped", "/guia-claude-wrapped.html",
     "/protocolo-de-autoria", "/protocolo-de-autoria.html",
     "/tutorial-maestri", "/tutorial-maestri.html",
     "/guia-skill-creator", "/guia-skill-creator.html",
