@@ -2,7 +2,7 @@
 work_order: WO-RELATORIOS-CLIENTE-001
 created: 2026-12-03
 updated: 2026-12-03
-status: active
+status: completed
 classe: conteudo
 risco: baixo
 central_branch: claude/relatorios-cliente-20261203
@@ -25,7 +25,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [REL-01, REL-02]
   stop_when: [REL-01, REL-02]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [REL-01, REL-02]
 ---
 # Relatório mensal de cliente por link
 
@@ -35,3 +35,8 @@ Fora do escopo: login, listagem, analytics.
 
 - REL-01: `npm run build` sem erro.
 - REL-02: em produção, as cinco URLs respondem 200 com o mesmo tamanho do arquivo do commit e o cabeçalho noindex.
+
+## Fechamento (03/12/2026)
+
+- REL-01: build de produção feito pelo `deploy/vps/deploy.sh` na VPS, linha `useinfuser-site release 819a689c36a1 is healthy`.
+- REL-02: as cinco URLs responderam 200 com bytes iguais aos arquivos do commit e `X-Robots-Tag: noindex, nofollow`; a da LD abriu animada em viewport 375x812, sem erro no console.
