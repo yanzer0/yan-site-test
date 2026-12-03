@@ -2,7 +2,7 @@
 work_order: WO-GUIA-WRAPPED-001
 created: 2026-12-03
 updated: 2026-12-03
-status: active
+status: completed
 classe: conteudo
 risco: baixo
 central_branch: claude/guia-wrapped-20261203
@@ -32,7 +32,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [GWR-01, GWR-02, GWR-03]
   stop_when: [GWR-01, GWR-02, GWR-03]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [GWR-01, GWR-02, GWR-03]
 ---
 # Guia RETROSPECTIVA do Claude Wrapped na Central
 
@@ -41,3 +41,7 @@ Objetivo: publicar "A sua retrospectiva do ano com o Claude. Num comando." em `/
 - GWR-01: `GUIAS` com um item a mais e os cinco caminhos resolvendo para o guia; testes de `tests/guias` com as contagens novas e `tests/guias/claude-wrapped.test.ts`.
 - GWR-02: build de produção sem erro e smoke da VPS cobrindo `/guia-claude-wrapped`, `/retrospectiva` e `/wrapped`.
 - GWR-03: em produção, sem sessão as portas redirecionam ao cadastro, o HTML servido é igual ao do commit, as quatro imagens respondem 200 e a Central mostra o card.
+
+## Fechamento (03/12/2026)
+
+GWR-01: 367 testes de tests/guias aprovados (claude-wrapped.test.ts incluso). GWR-02: release ceecddab3d72 healthy na VPS (segunda tentativa; a primeira caiu no download da fonte do next/font). GWR-03: sem sessão as cinco portas redirecionam ao cadastro nos dois hosts, as quatro imagens respondem 200 e o SHA-256 do HTML no container é igual ao do commit.
