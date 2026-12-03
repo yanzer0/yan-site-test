@@ -89,6 +89,14 @@ const nextConfig: NextConfig = {
         source: "/demodome",
         destination: "/demodome.html",
       },
+      // Relatorio mensal de cliente em stories animados (padrao desde 03/12/2026). O anexo
+      // .html nao anima no WhatsApp do iPhone (o visualizador nao roda JavaScript); o link
+      // abre no navegador do celular e roda inteiro. O slug leva um sufixo aleatorio para
+      // a URL nao ser adivinhavel.
+      {
+        source: "/relatorio/:slug",
+        destination: "/relatorios/:slug.html",
+      },
     ];
   },
   async headers() {
@@ -131,6 +139,15 @@ const nextConfig: NextConfig = {
         // Demo de cliente, nao pagina publica de marketing: fica acessivel por link
         // direto mas fora dos buscadores.
         source: "/demodome",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        // Relatorio de cliente: so por link direto, fora dos buscadores.
+        source: "/relatorio/:path+",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/relatorios/:path+",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
