@@ -170,6 +170,7 @@ export const config = {
     "/guia-skill", "/guia-skill.html",
     "/guia-videos-motion", "/guiamotion", "/guia-videos-motion.html",
     "/guia-editar-videos", "/editar", "/guia-editar-videos.html",
+    "/guia-muse", "/muse", "/guia-muse.html",
     "/guia-edicao-com-ia", "/edicao", "/guia-edicao-com-ia.html",
     "/guia-foto-anuncio", "/prompt", "/guia-foto-anuncio.html",
     "/guia-conteudo-com-claude", "/conteudo", "/guia-conteudo-com-claude.html",
