@@ -73,6 +73,7 @@ const publicPaths = [
   "/kit-jarvis",
   "/kit-segundo-cerebro",
   "/cerebro-genial",
+  "/predio",
   "/kit-skills",
   "/kit-vscode",
   "/legiao",
