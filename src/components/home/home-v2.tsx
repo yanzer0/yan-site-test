@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Inter, Onest, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { DottedSurface } from "@/components/ui/dotted-surface-lazy";
 import { CATALOGO_CENTRAL } from "@/lib/guias/catalogo";
 
-const display = Inter({ variable: "--hv-display", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
-const body = Onest({ variable: "--hv-body", subsets: ["latin"], weight: ["400", "500", "600"] });
-const mono = Geist_Mono({ variable: "--hv-mono", subsets: ["latin"], weight: ["400", "500"] });
+const display = localFont({ src: "../../../public/instalar/assets/fonts/inter-var.woff2", variable: "--hv-display", weight: "500 800", display: "swap" });
+const body = localFont({ src: "../../../public/instalar/assets/fonts/onest-var.woff2", variable: "--hv-body", weight: "400 600", display: "swap" });
+const mono = localFont({ src: "../../../public/instalar/assets/fonts/geist-mono-var.woff2", variable: "--hv-mono", weight: "400 500", display: "swap" });
 
 // Teal 500 (#2FA084) normalizado; os pontos distantes somem no Paper (#EEF4EF).
 const DOT_TEAL = [0.184, 0.627, 0.518] as const;
