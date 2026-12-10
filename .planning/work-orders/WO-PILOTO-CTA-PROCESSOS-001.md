@@ -1,0 +1,39 @@
+---
+work_order: WO-PILOTO-CTA-PROCESSOS-001
+created: 2026-12-09
+updated: 2026-12-09
+status: active
+classe: feature
+risco: medio
+central_branch: feat/piloto-cta-processos
+scope_lock:
+  version: 1
+  base_commit: 4d4e673d9e001a95078acd9127894feebf240b6f
+  allowed_write_globs:
+    - .planning/work-orders/WO-PILOTO-CTA-PROCESSOS-001.md
+    - src/app/diagnostico/implantacao/**
+    - tests/diagnostico/implantacao-piloto.test.ts
+    - src/components/gtm.tsx
+    - src/components/utm-tracker.tsx
+  architecture_delta:
+    production_files:
+      - src/app/diagnostico/implantacao/**
+      - src/components/gtm.tsx
+      - src/components/utm-tracker.tsx
+    runtime_dependencies: []
+    public_contracts: []
+    persistence_surfaces: [diagnostico-postgres, evento-lead-registrado]
+    background_jobs: []
+  acceptance_ids: [CTA-01, CTA-02, CTA-03]
+  stop_when: [CTA-01, CTA-02, CTA-03]
+  passed_acceptance_ids: []
+---
+# Piloto de implantação a partir do diagnóstico
+
+**Objetivo.** Receber pedidos voluntários de ajuda, reaproveitar o cadastro de leads e registrar a origem da página curta.
+
+**Ambiente.** Site local, banco PostgreSQL isolado, contato fictício e coletor local do evento existente. A rota fica desabilitada por padrão. A publicação e o fluxo externo real ficam fora da execução deste piloto.
+
+**Aceites.** CTA-01 formulário curto e utilizável no desktop e no celular. CTA-02 origem de ChatGPT e Claude registrada com o contato e o resumo opcional, sem exposição desses dados no evento. CTA-03 recusar envio sem consentimento, preservar as demais entradas do funil e verificar o diff.
+
+**Teto.** Duas rodadas ou 90 minutos.

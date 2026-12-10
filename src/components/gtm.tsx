@@ -12,6 +12,7 @@ const GTM_LOADER_KEY =
 
 export function Gtm() {
   const pathname = usePathname();
+  if (pathname === '/diagnostico/implantacao') return null;
   if (pathname === "/kit-vscode") {
     return <Script id="infuser-central-consent" src="/guias/marketing.js?v=20261028-1" strategy="afterInteractive" />;
   }

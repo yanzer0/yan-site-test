@@ -1,0 +1,85 @@
+.implantacao {
+  color-scheme: dark;
+  min-height: 100dvh;
+  background: #020202;
+  color: #f0f0e4;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.implantacao-pagina {
+  width: min(100% - 40px, 1100px);
+  margin-inline: auto;
+  padding-block: clamp(25px, 6vw, 66px);
+}
+
+.implantacao-logo { display: block; width: auto; height: 30px; }
+
+.implantacao-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 96px);
+  align-items: start;
+  margin-top: clamp(28px, 5vw, 70px);
+}
+
+.implantacao-intro h1 {
+  font-size: clamp(38px, 6.3vw, 82px);
+  letter-spacing: -0.06em;
+  font-weight: 760;
+  line-height: 0.99;
+  text-wrap: balance;
+}
+
+.implantacao-intro p {
+  max-width: 45ch;
+  margin-top: 22px;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.52;
+}
+
+.implantacao-form, .implantacao-confirmacao {
+  background: #171717;
+  padding: clamp(22px, 3.6vw, 40px);
+}
+
+.implantacao-form { display: grid; gap: 18px; }
+.implantacao-form h2, .implantacao-confirmacao h2 { font-size: 24px; font-weight: 700; line-height: 1.22; }
+.implantacao-confirmacao p { margin-top: 14px; line-height: 1.5; }
+.implantacao-campo { display: grid; gap: 7px; min-width: 0; }
+.implantacao-campo label { font-weight: 600; }
+.implantacao-campo span, .implantacao-campo p { color: #c9c9bf; font-size: 14px; font-weight: 400; }
+
+.implantacao-form input:not([type="checkbox"]), .implantacao-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #77776d;
+  background: #0b0b0b;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.implantacao-form textarea { resize: vertical; }
+.implantacao-consentimento { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; }
+.implantacao-consentimento input { accent-color: #c6ff34; width: 18px; height: 18px; margin-top: 3px; }
+.implantacao-consentimento span { font-size: 14px; line-height: 1.45; }
+
+.implantacao-form button {
+  min-height: 48px;
+  padding: 10px 18px;
+  background: #c6ff34;
+  color: #020202;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.implantacao-form button:disabled { opacity: 0.7; cursor: progress; }
+.implantacao-privacidade { text-decoration: underline; text-underline-offset: 3px; font-size: 14px; justify-self: start; }
+.implantacao-erro { color: #ffd2b3; }
+.implantacao :is(input, textarea, button, a):focus-visible { outline: 2px solid #c6ff34; outline-offset: 4px; }
+
+@media (max-width: 720px) {
+  .implantacao-layout { grid-template-columns: minmax(0, 1fr); }
+  .implantacao-intro h1 { max-width: 15ch; }
+}
