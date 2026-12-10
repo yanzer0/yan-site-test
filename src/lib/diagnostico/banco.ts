@@ -14,7 +14,7 @@
  * conexão em cliente ocioso, que não tem chamador para recebê-lo.
  */
 
-import { Pool } from "pg";
+import { Pool, type PoolClient } from "pg";
 
 export interface Resultado<T> {
   readonly rows: T[];
@@ -144,4 +144,25 @@ export const sql = Object.assign(
 /** Encerra o pool para o processo poder sair. Usado por teste e script. */
 export function encerrarPool(): Promise<void> {
   return pool ? pool.end() : Promise.resolve();
+}
+
+/** Preserva a mesma conexão nas operações que precisam ser serializadas no Postgres. */
+export async function emTransacao<T>(operar: (cliente: Pick<PoolClient, "query">) => Promise<T>): Promise<T> {
+  const cliente = await poolDoProcesso().connect();
+  let descartar = false;
+  try {
+    await cliente.query("BEGIN");
+    const resultado = await operar(cliente);
+    await cliente.query("COMMIT");
+    return resultado;
+  } catch (erro) {
+    try {
+      await cliente.query("ROLLBACK");
+    } catch {
+      descartar = true;
+    }
+    throw erro;
+  } finally {
+    cliente.release(descartar);
+  }
 }

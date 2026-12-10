@@ -1,10 +1,13 @@
 "use server";
 
 import { after } from "next/server";
+import { headers } from "next/headers";
 import { sql } from "@/lib/diagnostico/banco";
 import { publicarLeadRegistrado } from "@/lib/diagnostico/eventos";
 import { normalizarEmail, pareceEmail } from "@/lib/diagnostico/normalizar";
 import { P } from "@/lib/diagnostico/perguntas";
+import { etiquetar, segredoDoFreio } from "@/lib/diagnostico/rate-limit";
+import { reservarPedidoImplantacao } from "./freio";
 import { origemImplantacao } from "./origem";
 
 export type EstadoPedido = { status: "inicial" | "enviado" | "erro"; mensagem?: string };
@@ -44,6 +47,14 @@ export async function pedirContato(
   let lead: { id: string; porte: string | null; tipo: "empresa" | "pessoal" };
 
   try {
+    // A última origem encaminhada vem do Caddy, a única entrada do serviço.
+    const encaminhado = (await headers()).get("x-forwarded-for");
+    const ip = encaminhado?.split(",").at(-1)?.trim() || "sem-origem";
+    const etiqueta = etiquetar(await segredoDoFreio(), "origem", `implantacao:${ip}`);
+    if (!(await reservarPedidoImplantacao(etiqueta))) {
+      return { status: "erro", mensagem: "Muitos pedidos desta origem. Tente novamente mais tarde." };
+    }
+
     // A submissão curta preserva os dados de qualificação preenchidos em outro formulário.
     const { rows } = await sql<typeof lead>`
       WITH lead AS (

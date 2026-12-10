@@ -1,9 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const fakes = vi.hoisted(() => ({ sql: vi.fn(), evento: vi.fn(), after: vi.fn() }));
+const fakes = vi.hoisted(() => ({ sql: vi.fn(), evento: vi.fn(), after: vi.fn(), freio: vi.fn() }));
 vi.mock("@/lib/diagnostico/banco", () => ({ sql: fakes.sql }));
 vi.mock("@/lib/diagnostico/eventos", () => ({ publicarLeadRegistrado: fakes.evento }));
 vi.mock("next/server", () => ({ after: fakes.after }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-forwarded-for": "192.0.2.2, 192.0.2.3" }) }));
+vi.mock("@/lib/diagnostico/rate-limit", () => ({
+  segredoDoFreio: async () => "segredo-de-teste",
+  etiquetar: (_segredo: string, tipo: string, valor: string) => `${tipo}:${valor}`,
+
+
+}));
+
+vi.mock("@/app/diagnostico/implantacao/freio", () => ({ reservarPedidoImplantacao: fakes.freio }));
 
 import { pedirContato } from "@/app/diagnostico/implantacao/acoes";
 
@@ -20,6 +29,7 @@ describe("pedido de implantação", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     vi.stubEnv("PILOTO_CTA_PROCESSOS", "1");
+    fakes.freio.mockResolvedValue(true);
     fakes.sql.mockResolvedValue({ rows: [{ id: "lead-piloto", tipo: "empresa", porte: null }] });
   });
   afterEach(() => vi.unstubAllEnvs());
@@ -42,6 +52,14 @@ describe("pedido de implantação", () => {
       });
     },
   );
+
+  it("a origem limitada não é registrada como lead e não avisa o time", async () => {
+    fakes.freio.mockResolvedValue(false);
+    expect((await pedirContato("chatgpt", { status: "inicial" }, formulario())).status).toBe("erro");
+    expect(fakes.freio).toHaveBeenCalledWith("origem:implantacao:192.0.2.3");
+    expect(fakes.sql).not.toHaveBeenCalled();
+    expect(fakes.after).not.toHaveBeenCalled();
+  });
 
   it("mantém o piloto fechado quando a flag está ausente", async () => {
     vi.stubEnv("PILOTO_CTA_PROCESSOS", undefined);
