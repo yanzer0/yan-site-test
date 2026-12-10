@@ -2,7 +2,7 @@
 work_order: WO-PILOTO-CTA-V2-CLARA-001
 created: 2026-12-10
 updated: 2026-12-10
-status: active
+status: complete
 classe: corrigir
 risco: medio
 central_branch: feat/piloto-cta-processos
@@ -27,7 +27,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [V2-01, V2-02]
   stop_when: [V2-01, V2-02]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [V2-01, V2-02]
 ---
 # Página do piloto na V2 clara
 
@@ -37,3 +37,8 @@ Usar como referência o tema claro aprovado da Área de Clientes (cabeçalho, at
 - V2-02. A confirmação pós-envio aparece e a origem continua no Postgres de teste.
 
 A escrita abrange a interface do piloto local. Teto de duas rodadas ou 90 minutos.
+
+## Evidência
+
+- V2-01. Capturas conferidas em 1440, 768 e 390 px. Logo claro, Inter e Onest, faixa arredondada, painel e botão da linguagem visual da Área de Clientes. Fundo gerado a partir do preset claro da Área de Clientes como WebP estático. Contraste dos campos ajustado após revisão independente.
+- V2-02. Envio no navegador com contato fictício e foco na confirmação. Origem plugin_chatgpt conferida no Postgres de teste. Lint local, seis testes de implantação e Scope Lock aprovados.
