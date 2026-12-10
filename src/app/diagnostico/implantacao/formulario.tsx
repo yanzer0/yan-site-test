@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { pedirContato, type EstadoPedido } from "./acoes";
 
@@ -51,8 +52,13 @@ export function FormularioImplantacao({ canal }: { canal?: string }) {
           checked={consentiu} onChange={(event) => setConsentiu(event.target.checked)} />
         <span>Autorizo a Infuser a entrar em contato sobre este pedido.</span>
       </label>
-      <button type="submit" disabled={pendente}>{pendente ? "Enviando…" : "Enviar pedido"}</button>
-      <a className="implantacao-privacidade" href="/privacidade">Política de privacidade</a>
+      <div className="implantacao-acoes">
+        <button type="submit" disabled={pendente}>
+          {pendente ? "Enviando…" : "Enviar pedido"}
+          {!pendente && <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true" />}
+        </button>
+        <a className="implantacao-privacidade" href="/privacidade">Política de privacidade</a>
+      </div>
     </form>
   );
 }

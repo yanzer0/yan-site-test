@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { Mail } from "lucide-react";
 import { notFound } from "next/navigation";
-import { LOGO_INFUSER_V2 } from "../logo-infuser";
 import { FormularioImplantacao } from "./formulario";
 import "./implantacao.css";
 
@@ -22,15 +23,23 @@ export default async function ImplantacaoPage({
   return (
     <main className="implantacao">
       <div className="implantacao-pagina">
-        {/* O lockup oficial já é uma URI embutida. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="implantacao-logo" src={LOGO_INFUSER_V2} alt="Infuser" width={132} height={30} />
+        <header className="implantacao-barra">
+          <Image src="/estudio/lockup-horizontal-light.svg" alt="Infuser" width={132} height={28} unoptimized />
+          <span>Diagnóstico de processos</span>
+        </header>
         <div className="implantacao-layout">
-          <header className="implantacao-intro">
-            <h1>Vamos avaliar como implantar seu processo.</h1>
-            <p>Traga o ponto que você quer mudar. A Infuser vai conversar com você sobre o que integrar, como tratar as exceções e o que medir num primeiro piloto.</p>
-          </header>
+          <section className="implantacao-intro" aria-labelledby="implantacao-titulo">
+            <h1 id="implantacao-titulo">Implantação do seu processo</h1>
+            <p>Traga o trecho que você quer mudar. A gente avalia o que integrar, como tratar as exceções e o que medir no primeiro piloto.</p>
+          </section>
           <FormularioImplantacao canal={typeof origem === "string" ? origem : undefined} />
+          <aside className="implantacao-proximo" aria-labelledby="implantacao-retorno">
+            <span className="implantacao-etapa" aria-hidden="true"><Mail size={17} strokeWidth={1.7} /></span>
+            <div>
+              <h2 id="implantacao-retorno">Depois do envio</h2>
+              <p>A equipe da Infuser lê seu pedido e responde pelo e-mail informado.</p>
+            </div>
+          </aside>
         </div>
       </div>
     </main>
