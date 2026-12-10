@@ -2,7 +2,7 @@
 work_order: WO-PILOTO-CTA-PROCESSOS-001
 created: 2026-12-09
 updated: 2026-12-09
-status: active
+status: complete
 classe: feature
 risco: medio
 central_branch: feat/piloto-cta-processos
@@ -26,7 +26,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [CTA-01, CTA-02, CTA-03]
   stop_when: [CTA-01, CTA-02, CTA-03]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [CTA-01, CTA-02, CTA-03]
 ---
 # Piloto de implantação a partir do diagnóstico
 
@@ -37,3 +37,9 @@ scope_lock:
 **Aceites.** CTA-01 formulário curto e utilizável no desktop e no celular. CTA-02 origem de ChatGPT e Claude registrada com o contato e o resumo opcional, sem exposição desses dados no evento. CTA-03 recusar envio sem consentimento, preservar as demais entradas do funil e verificar o diff.
 
 **Teto.** Duas rodadas ou 90 minutos.
+
+## Evidência do piloto
+
+- CTA-01. Formulário confirmado no Chrome em desktop e em 390 px, sem rolagem horizontal. O foco voltou ao título de confirmação depois do envio.
+- CTA-02. Cliques dos plugins privados no ChatGPT e no Claude chegaram na página com a origem. O Postgres isolado registrou um lead por caminho, na faixa de revisão. O coletor local recebeu o CloudEvent com o mesmo ID e origem, sem contato ou resumo.
+- CTA-03. O envio foi bloqueado no navegador sem consentimento e o servidor foi testado sem consentimento e sem habilitação. Foram 45 testes aprovados, lint do escopo, tipagem do código da aplicação com o teste novo e verificação independente. A tipagem global sinaliza erros em testes de outras áreas. A entrada direta pelo link foi recarregada e não carregou GTM.
