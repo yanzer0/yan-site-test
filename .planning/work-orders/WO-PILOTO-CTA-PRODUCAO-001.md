@@ -22,7 +22,7 @@ scope_lock:
       - src/app/diagnostico/implantacao/acoes.ts
       - src/app/diagnostico/implantacao/freio.ts
       - src/lib/diagnostico/banco.ts
-    - src/components/home/home-v2.tsx
+      - src/components/home/home-v2.tsx
     runtime_dependencies: []
     public_contracts: []
     persistence_surfaces: [diagnostico-postgres, tentativas_acesso, evento-lead-registrado]
