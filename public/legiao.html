@@ -50,10 +50,6 @@ strong{font-weight:700}
 .hero-img img{position:relative;z-index:1;margin:0 auto;max-height:540px;width:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.25))}
 
 /* hero vivo */
-.live{display:flex;align-items:center;gap:6px;width:max-content;margin:0 auto 14px;background:#fff;border:1px solid #d7ecc4;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--green);box-shadow:0 4px 14px rgba(47,138,12,.12)}
-.live i{position:relative;width:7px;height:7px;border-radius:50%;background:#2fbf3a}
-.live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#2fbf3a;animation:ping 1.6s ease-out infinite}
-@keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(2.2);opacity:0}}
 .hero h1 b{background:linear-gradient(transparent 62%,rgba(140,230,40,.38) 62%) no-repeat;background-size:0 100%;animation:mark .9s .4s ease-out forwards}
 @keyframes mark{to{background-size:100% 100%}}
 .hero-img img{animation:bob 6s ease-in-out infinite}
@@ -64,7 +60,7 @@ strong{font-weight:700}
 .agent img{width:44px;height:44px;border-radius:50%;flex:none;border:2px solid var(--lime);animation:none;filter:none}
 .agent b{display:block;font-size:14px;line-height:1.2}
 .agent span{display:block;font-size:12.5px;color:var(--muted);line-height:1.25}
-.agent em{font-style:normal;display:inline-flex;gap:2px;margin-left:3px;vertical-align:middle}
+.agent em{font-style:normal;display:inline-flex;gap:2px;margin-left:6px;vertical-align:middle}
 .agent em i{width:4px;height:4px;border-radius:50%;background:var(--green);animation:dot 1.2s infinite}
 .agent em i:nth-child(2){animation-delay:.2s}.agent em i:nth-child(3){animation-delay:.4s}
 @keyframes dot{0%,60%,100%{opacity:.25}30%{opacity:1}}
@@ -74,7 +70,7 @@ strong{font-weight:700}
 .a2{right:-8%;top:36%;animation-delay:1.5s,1.2s}
 .a3{left:-6%;top:58%;animation-delay:2.1s,.6s}
 .a4{right:-6%;top:78%;animation-delay:2.7s,1.8s}
-@media (prefers-reduced-motion:reduce){.agent{opacity:1}.agent,.hero-img img,.hero-img::before,.live i::after,.agent em i{animation:none}.hero h1 b{animation:none;background-size:100% 100%}}
+@media (prefers-reduced-motion:reduce){.agent{opacity:1}.agent,.hero-img img,.hero-img::before,.agent em i{animation:none}.hero h1 b{animation:none;background-size:100% 100%}}
 
 /* revelar ao rolar */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.3,1)}
@@ -232,8 +228,7 @@ footer .legal{max-width:720px;margin:18px auto 0;opacity:.7;font-size:12.5px}
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <div class="live"><i></i> 80 especialistas trabalhando agora</div>
-    <h1>Tenha <b>um time de marketing</b> trabalhando no seu negócio <b>sem contratar ninguém</b>, sem pagar agência e sem aprender a criar agentes.</h1>
+    <h1>Tenha <b>um time de marketing</b> trabalhando no seu negócio <b>sem contratar ninguém</b>, sem pagar agência e sem funcionários.</h1>
     <ul class="hero-checks">
       <li><i>✓</i> Pare de fazer o marketing do seu negócio sozinho</li>
       <li><i>✓</i> Chega de texto genérico da IA que você tem que refazer</li>
@@ -241,10 +236,10 @@ footer .legal{max-width:720px;margin:18px auto 0;opacity:.7;font-size:12.5px}
     </ul>
     <div class="hero-img">
       <img src="/legiao/v2/img/predio-t.webp" width="440" height="907" alt="O Prédio dos Agentes: uma torre de sete andares com as salas iluminadas" fetchpriority="high">
-      <div class="agent a1"><img src="/legiao/v2/img/av-copy.webp" width="56" height="56" alt=""><div><b>Copywriter</b><span>escrevendo sua página de vendas<em><i></i><i></i><i></i></em></span></div></div>
-      <div class="agent a2"><img src="/legiao/v2/img/av-trafego.webp" width="56" height="56" alt=""><div><b>Gestor de tráfego</b><span>montando sua campanha<em><i></i><i></i><i></i></em></span></div></div>
-      <div class="agent a3"><img src="/legiao/v2/img/av-oferta.webp" width="56" height="56" alt=""><div><b>Estrategista</b><span>deixando sua oferta irrecusável<em><i></i><i></i><i></i></em></span></div></div>
-      <div class="agent a4"><img src="/legiao/v2/img/av-vendas.webp" width="56" height="56" alt=""><div><b>Vendedor</b><span>respondendo o cliente que achou caro<em><i></i><i></i><i></i></em></span></div></div>
+      <div class="agent a1"><img src="/legiao/v2/img/av-copy.webp" width="56" height="56" alt=""><div><b>Ana da copy<em><i></i><i></i><i></i></em></b></div></div>
+      <div class="agent a2"><img src="/legiao/v2/img/av-trafego.webp" width="56" height="56" alt=""><div><b>Guto do tráfego<em><i></i><i></i><i></i></em></b></div></div>
+      <div class="agent a3"><img src="/legiao/v2/img/av-oferta.webp" width="56" height="56" alt=""><div><b>Rael estrategista<em><i></i><i></i><i></i></em></b></div></div>
+      <div class="agent a4"><img src="/legiao/v2/img/av-vendas.webp" width="56" height="56" alt=""><div><b>Maria vendedora<em><i></i><i></i><i></i></em></b></div></div>
     </div>
   </div>
 </section>
