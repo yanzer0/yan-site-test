@@ -218,6 +218,7 @@ export default function InstitucionalPage() {
             </span>{" "}
             <span className="cena__dia">de uma terça-feira.</span>
           </h2>
+          <div className="cena__corpo">
           <div className="ins-col">
             <p>
               Você pergunta no grupo quanto a empresa fechou hoje. Três pessoas abrem quatro sistemas e voltam com dois
@@ -232,6 +233,16 @@ export default function InstitucionalPage() {
               <strong>A sua empresa só sabe o que você lembra.</strong>
             </p>
             <p>Funciona, até alguém sair de férias. Ou sair de vez.</p>
+          </div>
+          <figure className="cena__foto" aria-hidden="true">
+            <Image
+              src="/institucional/cena/cena.webp"
+              alt=""
+              width={960}
+              height={1200}
+              sizes="(min-width: 1024px) 40vw, 92vw"
+            />
+          </figure>
           </div>
         </section>
 

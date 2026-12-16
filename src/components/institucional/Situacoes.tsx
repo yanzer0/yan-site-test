@@ -13,10 +13,22 @@ interface Situacao {
  * The situation picker. The radios stay the source of truth (the page CSS reads `#sit-N:checked`) and keep working
  * without JavaScript; with it, the ProfitizeBuild Glassy Coverflow shows one Codex illustration per situation and
  * checks the matching radio. A change made on the radios themselves (keyboard, screen reader) re-centres the deck.
+ * On screen it plays by itself, one card every 2 s (hover or focus pause it, reduced motion turns it off).
  */
 export function Situacoes({ legenda, itens }: { legenda: string; itens: readonly Situacao[] }) {
   const [centro, setCentro] = useState(0);
+  const [naTela, setNaTela] = useState(false);
   const deCarrossel = useRef(false);
+  const raiz = useRef<HTMLDivElement>(null);
+
+  // the deck starts turning by itself when the picker reaches the screen, and stops when it leaves
+  useEffect(() => {
+    const el = raiz.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setNaTela(e.isIntersecting), { threshold: 0.5 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const cartoes: GlassyCarouselItem[] = itens.map((s) => ({
     id: String(s.id),
@@ -48,12 +60,14 @@ export function Situacoes({ legenda, itens }: { legenda: string; itens: readonly
   }, [itens]);
 
   return (
-    <div className="ins-sits-car">
+    <div className="ins-sits-car" ref={raiz}>
       <GlassyCarousel
         key={centro}
         items={cartoes}
         initialIndex={centro}
         layout="poster"
+        autoPlay={naTela}
+        interval={2000}
         label={legenda}
         className="dark"
         onSelect={escolhe}

@@ -95,7 +95,8 @@ export default function GlassyCarousel({ items, initialIndex = 0, layout = "webs
   // A ordem dos cartões vem do z-index, que segue a distância do meio (inclusive no meio do arraste).
   const step = cardWidth * .78;
   const running = playing && !reduced && !preview && !dragging && pageVisible && !hovered && !cardFocused && items.length > 1;
-  const duration = Number.isFinite(interval) ? Math.max(2500, interval) : 6000;
+  // Infuser: floor lowered from 2500 to 2000 ms (the situation picker turns one card every 2 s)
+  const duration = Number.isFinite(interval) ? Math.max(2000, interval) : 6000;
   const before = Math.min(2, Math.floor((items.length - 1) / 2));
   const after = Math.min(2, Math.ceil((items.length - 1) / 2));
   // Vagas virtuais fora do palco se reciclam sem aparecer, em vez de atravessar o baralho na volta da lista.

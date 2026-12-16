@@ -383,6 +383,24 @@
   width: 100%;
   aspect-ratio: 2.9;
 }
+/* the copy and the 22h07 picture (Codex) side by side; the picture stays in view while the copy scrolls */
+.cena__corpo {
+  display: grid;
+  gap: 40px;
+}
+.cena__foto {
+  margin: 0 20px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -30px rgba(0, 13, 8, 0.7);
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+  mask-image: linear-gradient(180deg, #000 70%, transparent);
+}
+.cena__foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 @media (min-width: 1024px) {
   .ins-cena {
     flex-direction: column;
@@ -391,6 +409,31 @@
   }
   .cena__titulo {
     padding: 0 clamp(32px, 5vw, 80px);
+  }
+  .cena__corpo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: start;
+    padding: 0 clamp(32px, 5vw, 80px) 8vh;
+  }
+  .cena__corpo > .ins-col {
+    max-width: 620px;
+    margin: 0;
+    padding: 0;
+  }
+  .cena__foto {
+    position: sticky;
+    top: calc(var(--nav-h) + 4vh);
+    margin: 0;
+    max-height: calc(100svh - var(--nav-h) - 8vh);
+    -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent);
+    mask-image: linear-gradient(180deg, #000 78%, transparent);
+  }
+  .cena__foto img {
+    height: 100%;
+    max-height: calc(100svh - var(--nav-h) - 8vh);
+    object-fit: cover;
+    object-position: 40% 70%;
   }
 }
 
@@ -1124,6 +1167,10 @@
 }
 .ins-sits-car .gc-card {
   background: var(--ink);
+}
+/* the deck plays by itself: no transport dock under it */
+.ins-sits-car .gc-dock {
+  display: none;
 }
 .ins-sits-car .gc-poster-shade {
   background: #000d08;
