@@ -11,6 +11,7 @@ import { useEffect } from "react";
  * - Dawn (Trami): in movement 4 the panel rises from behind the canopy.
  * - Esteira: the words of the operation run on two rows that follow the scroll, between the cause and the protocol.
  * - Integrations (Trami): in movement 5 the systems around the panel light their wires one at a time.
+ * - Closing (Colina): the copy rises and the Infuser mark climbs from behind the front hill.
  *
  * Everything is in the server HTML already; this only adds motion. Under prefers-reduced-motion nothing moves and
  * the CSS shows every piece in its final state; only the integration stage and the still sky are laid out. Modules load on demand so GSAP stays out of the first paint.
@@ -38,7 +39,8 @@ export function Pecas() {
     }
 
     void (async () => {
-      const [{ ajustarTudo }, { ceu }, { campo }, { enxame }, { amanhecer }, { integracoes }, { mountEsteira }] = await Promise.all([
+      const [{ ajustarTudo }, { ceu }, { campo }, { enxame }, { amanhecer }, { integracoes }, { mountEsteira }, { fecho }] =
+        await Promise.all([
         import("./motion/ajuste"),
         import("./motion/ceu"),
         import("./motion/campo"),
@@ -46,6 +48,7 @@ export function Pecas() {
         import("./motion/amanhecer"),
         import("./motion/integracoes"),
         import("./motion/esteira"),
+        import("./motion/fecho"),
       ]);
       if (!vivo) return;
       raiz.classList.add("tem-pecas");
@@ -64,6 +67,7 @@ export function Pecas() {
       if (elAmanhecer) paradas.push(amanhecer(elAmanhecer));
       raiz.querySelectorAll<HTMLElement>("[data-integracoes]").forEach((el) => paradas.push(integracoes(el)));
       raiz.querySelectorAll<HTMLElement>("[data-esteira]").forEach((el) => paradas.push(mountEsteira(el)));
+      raiz.querySelectorAll<HTMLElement>("[data-fecho]").forEach((el) => paradas.push(fecho(el)));
     })();
 
     return para;

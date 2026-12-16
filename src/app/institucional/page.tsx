@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
-import { Esteira } from "@/components/institucional/Esteira";
-import { Integracoes } from "@/components/institucional/Integracoes";
-import { Palco } from "@/components/institucional/Palco";
-import { Pecas } from "@/components/institucional/Pecas";
-import { Rolagem } from "@/components/institucional/Rolagem";
 import { Abertura, Pergunta } from "@/components/institucional/Abertura";
+import { Esteira } from "@/components/institucional/Esteira";
+import { Fecho } from "@/components/institucional/Fecho";
+import { Integracoes } from "@/components/institucional/Integracoes";
+import { Pecas } from "@/components/institucional/Pecas";
+import { Quadro, QuadroSolto } from "@/components/institucional/Quadro";
+import { Rolagem } from "@/components/institucional/Rolagem";
 import { Situacoes } from "@/components/institucional/Situacoes";
+import { Topo } from "@/components/institucional/Topo";
 import {
   CTA,
   CTA_HREF,
@@ -171,21 +173,9 @@ export default function InstitucionalPage() {
         <i className="ceu-aurora" />
         <i className="ceu-dia" />
       </div>
-      <Palco estado="abertura" variante="fixo" />
+      <Quadro />
 
-      <header className="ins-nav">
-        <a className="ins-logo" href="#topo" aria-label="Infuser">
-          <span />
-        </a>
-        <nav className="ins-ancoras" aria-label="Seções">
-          <a href="#protocolo">O Protocolo</a>
-          <a href="#casos">Casos</a>
-          <a href="#duvidas">Dúvidas</a>
-        </nav>
-        <span className="ins-nav-cta">
-          <Botao />
-        </span>
-      </header>
+      <Topo cta={<Botao />} />
 
       <main>
         <Abertura
@@ -267,6 +257,7 @@ export default function InstitucionalPage() {
             <p>Nos dois casos a culpa caiu na sua equipe, ou na IA. O problema estava na ordem.</p>
             <p className="ins-forte">Existe uma ordem que funciona. A gente deu um nome a ela.</p>
           </div>
+          <QuadroSolto estado="causa" />
         </section>
 
         <Esteira />
@@ -299,11 +290,6 @@ export default function InstitucionalPage() {
 
           <div className="ins-movs">
             <div className="ins-ind-wrap">
-              <div className="ins-ind-num" aria-hidden="true">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <span key={n}>{n}</span>
-                ))}
-              </div>
               <ol className="ins-ind" aria-label="Os cinco movimentos">
                 {MOVIMENTOS.map((m) => (
                   <li key={m.passo}>
@@ -321,6 +307,7 @@ export default function InstitucionalPage() {
                 <p>É assim que o processo acontece agora.</p>
                 <Tela passo="hoje" />
               </div>
+              <QuadroSolto estado="hoje" />
             </article>
 
             {MOVIMENTOS.map((m) =>
@@ -335,7 +322,7 @@ export default function InstitucionalPage() {
                 data-marco={m.passo}
                 data-tema={TEMA_DO_MARCO[m.passo]}
               >
-                <div className="ins-col">
+                <div className={m.passo === "m5" ? "ins-col conecta__texto" : "ins-col"}>
                   <h3>
                     <span className="ins-mov-n">
                       {m.numero}. {m.nome}
@@ -348,7 +335,11 @@ export default function InstitucionalPage() {
                   </p>
                   <Tela passo={m.passo} />
                 </div>
-                {m.passo === "m5" ? <Integracoes /> : <Palco estado={m.passo} variante="inline" />}
+                {m.passo === "m5" ? (
+                  <Integracoes />
+                ) : (
+                  (m.passo === "m1" || m.passo === "m2") && <QuadroSolto estado={m.passo} />
+                )}
               </article>
               ),
             )}
@@ -369,26 +360,13 @@ export default function InstitucionalPage() {
                 </p>
                 <Tela passo="val" />
               </div>
-              <Palco estado="val" variante="inline" />
+              <QuadroSolto estado="val" />
             </article>
           </div>
 
-          <div className="ins-sec ins-resto" data-marco="resto" data-tema="dia">
-            <div className="ins-col">
-              <h3>
-                <span className="ins-mov-t">E o resto da empresa?</span>
-              </h3>
-              <p>
-                O Protocolo roda de novo no processo seguinte. A empresa muda um processo por vez, confirma que
-                funcionou e segue para o próximo.
-              </p>
-              <p className="ins-fecho">
-                <strong>Isso foi um exemplo. O próximo processo é o seu.</strong>
-              </p>
-              <Botao />
-            </div>
-          </div>
         </section>
+
+        <Fecho cta={<Botao />} />
       </main>
 
       <div className="ins-cta-fixo">
