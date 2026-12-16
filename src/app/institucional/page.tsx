@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Bot, FileText } from "lucide-react";
 
 import { Abertura, Pergunta } from "@/components/institucional/Abertura";
-import { Esteira } from "@/components/institucional/Esteira";
+import { Conversa } from "@/components/institucional/Conversa";
 import { Fecho } from "@/components/institucional/Fecho";
 import { Integracoes } from "@/components/institucional/Integracoes";
 import { Pecas } from "@/components/institucional/Pecas";
-import { Quadro, QuadroSolto } from "@/components/institucional/Quadro";
+import { Quadro } from "@/components/institucional/Quadro";
 import { Rolagem } from "@/components/institucional/Rolagem";
 import { Situacoes } from "@/components/institucional/Situacoes";
 import { Topo } from "@/components/institucional/Topo";
@@ -173,8 +174,6 @@ export default function InstitucionalPage() {
         <i className="ceu-aurora" />
         <i className="ceu-dia" />
       </div>
-      <Quadro />
-
       <Topo cta={<Botao />} />
 
       <main>
@@ -217,53 +216,69 @@ export default function InstitucionalPage() {
               números diferentes.
             </p>
             <p>Os dois saíram da memória de alguém.</p>
-            <p>
-              Durante o dia foi parecido. A dúvida da equipe veio para você. O pedido que chegou por WhatsApp, por
-              e-mail e por ligação ao mesmo tempo veio para você. A planilha do fechamento, só uma pessoa sabe abrir.
-            </p>
+            <p className="cena__durante">Durante o dia foi parecido.</p>
+            <ul className="cena__fila">
+              <li>
+                <span>A dúvida da equipe</span>
+                <b>veio para você.</b>
+              </li>
+              <li>
+                <span>O pedido que chegou por WhatsApp, por e-mail e por ligação ao mesmo tempo</span>
+                <b>veio para você.</b>
+              </li>
+              <li>
+                <span>A planilha do fechamento,</span>
+                <b className="is-uma">só uma pessoa sabe abrir.</b>
+              </li>
+            </ul>
             <p className="ins-forte">
               <strong>A sua empresa só sabe o que você lembra.</strong>
             </p>
             <p>Funciona, até alguém sair de férias. Ou sair de vez.</p>
           </div>
-          <figure className="cena__foto" aria-hidden="true">
-            <Image
-              src="/institucional/cena/cena.webp"
-              alt=""
-              width={960}
-              height={1200}
-              sizes="(min-width: 1024px) 40vw, 92vw"
-            />
-          </figure>
+          <div className="cena__visual">
+            <figure className="cena__foto" aria-hidden="true">
+              <Image
+                src="/institucional/cena/cena.webp"
+                alt=""
+                width={960}
+                height={1200}
+                sizes="(min-width: 1024px) 40vw, 92vw"
+              />
+            </figure>
+            <Conversa />
+          </div>
           </div>
         </section>
 
-        <section className="ins-sec ins-causa" data-marco="causa" data-tema="noite">
+        <section className="ins-sec ins-causa ins-split" data-marco="causa" data-tema="noite">
           <div className="ins-col">
             <h2>Quantas ferramentas de IA a sua empresa já assinou que hoje ninguém abre?</h2>
-            <p>
-              Na primeira conversa a gente ouve muito a mesma história. A empresa testou um chatbot, um sistema novo,
-              um assistente. Funcionou no começo e caiu em desuso.
-            </p>
-            <p>
-              Nem sempre a ferramenta era ruim. Ela chegou antes de alguém olhar como o trabalho acontece de verdade:
-              quem faz o quê, por onde a informação entra, o que mora na cabeça de uma pessoa só. Automação amplifica o
-              que já existe. Em cima de processo bagunçado, entrega bagunça mais rápido.
-            </p>
-            <p>
-              A outra versão dessa história é o diagnóstico bonito. Alguém mapeia a empresa, entrega um PDF e vai
-              embora. Às vezes o diagnóstico até acerta. Mas ninguém ficou para construir, e muito menos para manter.
-            </p>
+            <p>Na primeira conversa a gente ouve muito a mesma história.</p>
+            <div className="causa__versoes">
+              <article className="causa__versao">
+                <Bot size={22} strokeWidth={1.6} aria-hidden="true" />
+                <h3>Um chatbot, um sistema novo, um assistente.</h3>
+                <p>Funcionou no começo e caiu em desuso.</p>
+                <p>Ela chegou antes de alguém olhar como o trabalho acontece de verdade.</p>
+                <p className="causa__golpe">Em cima de processo bagunçado, entrega bagunça mais rápido.</p>
+              </article>
+              <article className="causa__versao">
+                <FileText size={22} strokeWidth={1.6} aria-hidden="true" />
+                <h3>O diagnóstico bonito.</h3>
+                <p>Alguém mapeia a empresa, entrega um PDF e vai embora.</p>
+                <p>Às vezes o diagnóstico até acerta.</p>
+                <p className="causa__golpe">Mas ninguém ficou para construir, e muito menos para manter.</p>
+              </article>
+            </div>
             <p>Nos dois casos a culpa caiu na sua equipe, ou na IA. O problema estava na ordem.</p>
             <p className="ins-forte">Existe uma ordem que funciona. A gente deu um nome a ela.</p>
           </div>
-          <QuadroSolto estado="causa" />
+          <Quadro nome="causa" />
         </section>
 
-        <Esteira />
-
         <section id="protocolo" className="ins-protocolo">
-          <div className="ins-sec ins-proto-intro" data-marco="proto" data-tema="noite">
+          <div className="ins-sec ins-proto-intro ins-split" data-marco="proto" data-tema="noite">
             <div className="ins-col">
               <p className="ins-rotulo">PROTOCOLO CATALISADOR</p>
               <h2>A IA não é o primeiro passo.</h2>
@@ -271,6 +286,8 @@ export default function InstitucionalPage() {
                 No Protocolo Catalisador, o nosso jeito de pôr IA num processo, ela é o terceiro movimento de cinco. Os
                 dois primeiros são olhar o processo e arrumar o processo.
               </p>
+            </div>
+            <div className="proto__escolha">
               <fieldset className="ins-sits">
                 <legend>Veja acontecer. Escolha a situação mais parecida com a sua:</legend>
                 <Situacoes
@@ -299,7 +316,7 @@ export default function InstitucionalPage() {
               </ol>
             </div>
 
-            <article className="ins-sec ins-mov" data-marco="hoje" data-tema="noite">
+            <article className="ins-sec ins-mov ins-split" data-marco="hoje" data-tema="noite">
               <div className="ins-col">
                 <h3>
                   <span className="ins-mov-t">Hoje</span>
@@ -307,7 +324,7 @@ export default function InstitucionalPage() {
                 <p>É assim que o processo acontece agora.</p>
                 <Tela passo="hoje" />
               </div>
-              <QuadroSolto estado="hoje" />
+              <Quadro nome="hoje" />
             </article>
 
             {MOVIMENTOS.map((m) =>
@@ -318,7 +335,7 @@ export default function InstitucionalPage() {
               ) : (
               <article
                 key={m.passo}
-                className={m.passo === "m5" ? "ins-sec ins-mov ins-mov--conecta" : "ins-sec ins-mov"}
+                className={m.passo === "m5" ? "ins-sec ins-mov ins-mov--conecta" : "ins-sec ins-mov ins-split"}
                 data-marco={m.passo}
                 data-tema={TEMA_DO_MARCO[m.passo]}
               >
@@ -338,13 +355,13 @@ export default function InstitucionalPage() {
                 {m.passo === "m5" ? (
                   <Integracoes />
                 ) : (
-                  (m.passo === "m1" || m.passo === "m2") && <QuadroSolto estado={m.passo} />
+                  (m.passo === "m1" || m.passo === "m2") && <Quadro nome={m.passo} />
                 )}
               </article>
               ),
             )}
 
-            <article className="ins-sec ins-mov" data-marco="val" data-tema="dia">
+            <article className="ins-sec ins-mov ins-split" data-marco="val" data-tema="dia">
               <div className="ins-col">
                 <h3>
                   <span className="ins-mov-n">Antes de valer: lado a lado</span>
@@ -360,7 +377,7 @@ export default function InstitucionalPage() {
                 </p>
                 <Tela passo="val" />
               </div>
-              <QuadroSolto estado="val" />
+              <Quadro nome="val" />
             </article>
           </div>
 

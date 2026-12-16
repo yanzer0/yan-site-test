@@ -12,24 +12,22 @@ const isMarco = (valor: string | undefined): valor is Marco => !!valor && MARCOS
  *
  * - Watches every `[data-marco]` section crossing the middle band of the
  *   viewport and writes the moment on the page root (`data-fase`, `data-tema`,
- *   `data-passo`) and on the fixed picture frame (`data-estado`). Everything visual
- *   reacts in CSS; no scroll listener, no per-frame work.
+ *   `data-passo`). Everything visual reacts in CSS; no scroll listener, no
+ *   per-frame work.
  *
- * Without JavaScript the page keeps its static per-section colours and the
- * fixed picture frame stays hidden, so nothing depends on this to be read.
+ * Without JavaScript the page keeps its static per-section colours, so nothing
+ * depends on this to be read.
  */
 export function Rolagem() {
   useEffect(() => {
     const raiz = document.querySelector<HTMLElement>(".ins");
     if (!raiz) return;
-    const quadro = raiz.querySelector<HTMLElement>(".ins-quadro");
     raiz.classList.add("is-js");
 
     const aplicar = (marco: Marco) => {
       raiz.dataset.fase = marco;
       raiz.dataset.tema = TEMA_DO_MARCO[marco];
       raiz.dataset.passo = String(PASSO_DO_MARCO[marco] ?? 0);
-      if (quadro) quadro.dataset.estado = marco;
     };
 
     const fases = new IntersectionObserver(

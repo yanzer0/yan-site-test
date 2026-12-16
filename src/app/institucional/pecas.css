@@ -324,23 +324,161 @@
   width: 100%;
   aspect-ratio: 2.9;
 }
-/* the copy and the 22h07 picture (Codex) side by side; the picture stays in view while the copy scrolls */
+/* the copy and the 22h07 picture (Codex) side by side, the group chat over the corner of the picture */
 .cena__corpo {
   display: grid;
   gap: 40px;
 }
-.cena__foto {
+.cena__visual {
+  position: relative;
   margin: 0 20px;
+}
+.cena__foto {
+  margin: 0;
   border-radius: 24px;
   overflow: hidden;
   box-shadow: 0 40px 80px -30px rgba(0, 13, 8, 0.7);
-  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
-  mask-image: linear-gradient(180deg, #000 70%, transparent);
 }
 .cena__foto img {
   display: block;
   width: 100%;
   height: auto;
+}
+/* the day, as a list: what happened on the left, where it ended up on the right */
+.ins .cena__durante {
+  margin-bottom: 12px;
+}
+.cena__fila {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.cena__fila li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(240, 240, 228, 0.14);
+  background: rgba(240, 240, 228, 0.06);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--warm);
+}
+.cena__fila li span {
+  flex: 1 1 220px;
+}
+.cena__fila b {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+}
+.cena__fila b.is-uma {
+  background: rgba(240, 240, 228, 0.14);
+  color: var(--warm);
+}
+
+/* ── the 22h07 group chat (Conversa.tsx) ── */
+.conversa {
+  position: relative;
+  z-index: 2;
+  width: min(360px, 100%);
+  margin: -96px 0 0 auto;
+  padding: 14px 14px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(240, 240, 228, 0.16);
+  background: rgba(11, 36, 32, 0.82);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 30px 60px -24px rgba(0, 13, 8, 0.8);
+  color: var(--warm);
+  font-family: var(--f-corpo);
+}
+.ins .conversa__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 4px 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(240, 240, 228, 0.12);
+  font-size: 13px;
+}
+.conversa__grupo {
+  font-weight: 600;
+}
+.conversa__hora {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  opacity: 0.7;
+}
+.conversa__lista {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.conversa__msg {
+  justify-self: start;
+  display: grid;
+  gap: 2px;
+  max-width: 86%;
+  padding: 8px 12px 6px;
+  border-radius: 4px 14px 14px 14px;
+  background: rgba(240, 240, 228, 0.1);
+}
+.conversa__msg.is-voce {
+  justify-self: end;
+  border-radius: 14px 4px 14px 14px;
+  background: var(--teal-500);
+  color: var(--white);
+}
+.conversa__de {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--teal-300);
+}
+.conversa__texto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.conversa__msg.is-numero .conversa__texto {
+  font-family: var(--f-mono);
+  font-size: 16px;
+  color: var(--lime);
+}
+.conversa__msg.is-arquivo .conversa__texto {
+  font-family: var(--f-mono);
+  font-size: 13px;
+}
+.conversa__h {
+  justify-self: end;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  opacity: 0.6;
+}
+/* the messages arrive one by one */
+.tem-pecas .conversa .conversa__msg {
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+}
+.tem-pecas .conversa.entrou .conversa__msg {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.6s var(--ease);
+  transition-delay: calc(0.2s + var(--i) * 0.55s);
 }
 @media (min-width: 1024px) {
   .ins-cena {
@@ -352,9 +490,9 @@
     padding: 0 clamp(32px, 5vw, 80px);
   }
   .cena__corpo {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
     gap: clamp(40px, 6vw, 112px);
-    align-items: start;
+    align-items: center;
     padding: 0 clamp(32px, 5vw, 80px) 8vh;
   }
   .cena__corpo > .ins-col {
@@ -362,19 +500,17 @@
     margin: 0;
     padding: 0;
   }
-  .cena__foto {
-    position: sticky;
-    top: calc(var(--nav-h) + 4vh);
+  .cena__visual {
+    justify-self: end;
+    width: min(100%, calc(76svh * 0.8));
     margin: 0;
-    max-height: calc(100svh - var(--nav-h) - 8vh);
-    -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent);
-    mask-image: linear-gradient(180deg, #000 78%, transparent);
   }
-  .cena__foto img {
-    height: 100%;
-    max-height: calc(100svh - var(--nav-h) - 8vh);
-    object-fit: cover;
-    object-position: 40% 70%;
+  /* on desktop the chat hangs off the left edge of the picture, over its lower corner */
+  .conversa {
+    position: absolute;
+    left: -128px;
+    bottom: -28px;
+    margin: 0;
   }
 }
 
@@ -935,6 +1071,20 @@
 .ins .am__texto p {
   max-width: 58ch;
   text-wrap: balance;
+  color: var(--warm);
+  text-shadow:
+    0 0 2px rgba(3, 30, 26, 0.9),
+    0 1px 16px rgba(3, 30, 26, 0.85);
+}
+/* what you get sits over the brightest band of the horizon: it gets its own dark glass */
+.ins .am__texto p.ins-recebe {
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(240, 240, 228, 0.16);
+  background: rgba(3, 30, 26, 0.72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  text-shadow: none;
 }
 .am__janela {
   overflow: hidden;
@@ -1304,117 +1454,77 @@
   }
 }
 
-/* ══════════ Esteira (ProfitizeBuild): the words of the operation on a conveyor ══════════
-   Template CSS kept (mask at the ends, grain, card shape, hover lift); colours moved to v2 and the cards resized
-   for one short line each. The page around is the night teal, so the section background follows it. */
-.esteira {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 72px 0;
-  overflow: hidden;
-  background: var(--teal-900);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+/* ══════════ reveal (motion/revela.ts) ══════════ */
+.tem-pecas .ins-figura {
+  opacity: 0;
+  transform: translateY(32px) scale(0.98);
 }
-.esteira::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.12;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 140px;
-}
-.esteira__row {
-  display: flex;
-  gap: 18px;
-  width: max-content;
-  will-change: transform;
-}
-.esteira-card {
-  flex: none;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 340px;
-  height: 92px;
-  padding: 0 24px;
-  border: 1px solid rgba(240, 240, 228, 0.1);
-  border-radius: 18px;
-  overflow: hidden;
-  background: linear-gradient(180deg, rgba(240, 240, 228, 0.07), rgba(240, 240, 228, 0.02));
-  color: var(--warm);
-  cursor: default;
+.tem-pecas .ins-figura.entrou {
+  opacity: 1;
+  transform: none;
   transition:
-    border-color 0.2s var(--ease),
-    transform 0.2s var(--ease),
-    box-shadow 0.2s var(--ease);
-  content-visibility: auto;
-  contain-intrinsic-size: 340px 92px;
+    opacity 0.8s var(--ease),
+    transform 1.1s var(--ease);
 }
-@media (hover: hover) and (pointer: fine) {
-  .esteira-card:hover {
-    border-color: rgba(240, 240, 228, 0.22);
-    transform: translateY(-4px);
-    box-shadow: 0 14px 34px rgba(0, 13, 8, 0.45);
-  }
+
+/* ══════════ the cause, as two versions of the same story ══════════ */
+.causa__versoes {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 26px;
 }
-.esteira-avatar {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--teal-500), var(--teal-900));
+.causa__versao {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
   border: 1px solid rgba(240, 240, 228, 0.14);
+  background: rgba(240, 240, 228, 0.05);
 }
-.esteira-card--ruido .esteira-avatar {
-  background: linear-gradient(135deg, rgba(240, 240, 228, 0.3), rgba(240, 240, 228, 0.06));
+.causa__versao > svg {
+  grid-row: span 4;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 12px;
+  background: rgba(59, 208, 160, 0.14);
+  color: var(--teal-300);
 }
-.esteira-card.is-quente .esteira-avatar {
-  background: linear-gradient(135deg, var(--lime), var(--teal-700));
+.ins .causa__versao h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--warm);
 }
-.esteira-post {
+.ins .causa__versao p {
   margin: 0;
-  font-size: 18px;
-  line-height: 1.3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: rgba(240, 240, 228, 0.88);
+  font-size: 15.5px;
+  line-height: 1.5;
 }
-.esteira-card--ruido .esteira-post {
-  font-family: var(--f-mono);
-  font-size: 15px;
-  color: rgba(240, 240, 228, 0.66);
+.ins .causa__versao p.causa__golpe {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--lime);
 }
-@media (max-width: 900px) {
-  .esteira {
-    padding: 48px 0;
-    gap: 12px;
+@media (max-width: 600px) {
+  .causa__versao {
+    grid-template-columns: 1fr;
   }
-  .esteira__row {
-    gap: 12px;
+  .causa__versao > svg {
+    grid-row: auto;
+    margin-bottom: 12px;
   }
-  .esteira-card {
-    width: 250px;
-    height: 72px;
-    padding: 0 18px;
-    gap: 11px;
-    contain-intrinsic-size: 250px 72px;
+}
+
+/* ══════════ protocol intro: copy and situation picker side by side ══════════ */
+@media (min-width: 1024px) {
+  .ins-proto-intro.ins-split {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
   }
-  .esteira-avatar {
-    width: 28px;
-    height: 28px;
-  }
-  .esteira-post {
-    font-size: 15px;
-  }
-  .esteira-card--ruido .esteira-post {
-    font-size: 13px;
+  .proto__escolha {
+    min-width: 0;
   }
 }
 

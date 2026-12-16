@@ -9,7 +9,7 @@ import { useEffect } from "react";
  *   the copy rises and dissolves into the 22h07 scene on scroll. The gas (WebGL2) lights the dot grid of that scene.
  * - Swarm (Kairo): agents build movement 3 on screen.
  * - Dawn (Trami): in movement 4 the panel rises from behind the canopy.
- * - Esteira: the words of the operation run on two rows that follow the scroll, between the cause and the protocol.
+ * - Reveal: the pictures and the 22h07 group chat rise into place when they reach the screen.
  * - Integrations (Trami): in movement 5 the systems around the panel light their wires one at a time.
  * - Closing (Colina): the copy rises and the Infuser mark climbs from behind the front hill.
  *
@@ -39,7 +39,7 @@ export function Pecas() {
     }
 
     void (async () => {
-      const [{ ajustarTudo }, { ceu }, { campo }, { enxame }, { amanhecer }, { integracoes }, { mountEsteira }, { fecho }] =
+      const [{ ajustarTudo }, { ceu }, { campo }, { enxame }, { amanhecer }, { integracoes }, { revela }, { fecho }] =
         await Promise.all([
         import("./motion/ajuste"),
         import("./motion/ceu"),
@@ -47,7 +47,7 @@ export function Pecas() {
         import("./motion/enxame"),
         import("./motion/amanhecer"),
         import("./motion/integracoes"),
-        import("./motion/esteira"),
+        import("./motion/revela"),
         import("./motion/fecho"),
       ]);
       if (!vivo) return;
@@ -66,7 +66,7 @@ export function Pecas() {
       const elAmanhecer = raiz.querySelector<HTMLElement>("[data-amanhecer]");
       if (elAmanhecer) paradas.push(amanhecer(elAmanhecer));
       raiz.querySelectorAll<HTMLElement>("[data-integracoes]").forEach((el) => paradas.push(integracoes(el)));
-      raiz.querySelectorAll<HTMLElement>("[data-esteira]").forEach((el) => paradas.push(mountEsteira(el)));
+      paradas.push(revela(raiz));
       raiz.querySelectorAll<HTMLElement>("[data-fecho]").forEach((el) => paradas.push(fecho(el)));
     })();
 

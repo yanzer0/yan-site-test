@@ -52,44 +52,25 @@ export const PASSO_DO_MARCO: Partial<Record<Marco, number>> = {
   resto: 6,
 };
 
-/** Background words of the stage (Geist Mono). Fictional data. */
-export interface Palavra {
+/** The 22h07 group chat of the scene. Fictional data: roles, never names of real people or clients. */
+export interface Mensagem {
+  de: string;
   texto: string;
-  /** p = step of the example process, n = noise of the operation */
-  tipo: "p" | "n";
-  /** struck out in movement 2 */
-  corta?: boolean;
-  /** movement 3: the AI takes the step (lime) or prepares it (ring) */
-  ia?: "lime" | "ring";
-  /** grows in the 22h07 scene */
-  quente?: boolean;
-  /** dropped on small screens */
-  extra?: boolean;
-  /** scattered position, in % of the stage */
-  s: [number, number];
-  /** position on the thread, movements 1 to 3 */
-  f?: [number, number];
-  /** position on the validated list */
-  l?: [number, number];
+  hora: string;
+  /** the question of the owner, on the right */
+  voce?: boolean;
+  /** one of the two different numbers */
+  numero?: boolean;
+  /** a file sent instead of an answer */
+  arquivo?: boolean;
 }
 
-export const PALAVRAS: readonly Palavra[] = [
-  { texto: "chegou pelo WhatsApp", tipo: "p", s: [8, 14], f: [10, 12], l: [8, 18] },
-  { texto: "chegou por e-mail", tipo: "p", s: [52, 9], f: [46, 21], l: [8, 29] },
-  { texto: "anota no caderno", tipo: "p", corta: true, s: [60, 28], f: [14, 30] },
-  { texto: "confere o preço na planilha", tipo: "p", ia: "lime", s: [6, 34], f: [40, 39], l: [8, 40] },
-  { texto: "pergunta pro chefe", tipo: "p", ia: "ring", s: [44, 46], f: [12, 48], l: [8, 51] },
-  { texto: "digita no sistema", tipo: "p", ia: "lime", s: [10, 58], f: [44, 57], l: [8, 62] },
-  { texto: "digita de novo", tipo: "p", corta: true, s: [64, 63], f: [16, 66] },
-  { texto: "avisa o cliente", tipo: "p", s: [30, 82], f: [46, 75], l: [8, 73] },
-  { texto: "quanto fechamos hoje?", tipo: "n", quente: true, s: [22, 23] },
-  { texto: "R$ 48.210?", tipo: "n", quente: true, s: [12, 46] },
-  { texto: "R$ 51.930?", tipo: "n", quente: true, s: [62, 51] },
-  { texto: "tá com a Bia", tipo: "n", extra: true, s: [72, 18] },
-  { texto: "vou ver e te falo", tipo: "n", s: [40, 70] },
-  { texto: "planilha_final_v3.xlsx", tipo: "n", extra: true, s: [6, 73] },
-  { texto: "alguém confere isso?", tipo: "n", extra: true, s: [54, 89] },
-  { texto: "áudio de 2:14", tipo: "n", extra: true, s: [76, 79] },
+export const CONVERSA: readonly Mensagem[] = [
+  { de: "Você", texto: "quanto fechamos hoje?", hora: "22h07", voce: true },
+  { de: "Financeiro", texto: "R$ 48.210?", hora: "22h09", numero: true },
+  { de: "Comercial", texto: "R$ 51.930?", hora: "22h11", numero: true },
+  { de: "Financeiro", texto: "planilha_final_v3.xlsx", hora: "22h12", arquivo: true },
+  { de: "Atendimento", texto: "tá com a Bia, vou ver e te falo", hora: "22h14" },
 ];
 
 export type Passo = "hoje" | "m1" | "m2" | "m3" | "m4" | "m5" | "val";
