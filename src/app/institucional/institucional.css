@@ -482,13 +482,14 @@
     align-items: center;
   }
   /* copy and picture side by side: the section is as tall as its content, no empty band beside or under the copy */
+  /* text and picture side by side inside one centred column: no empty band between them on wide screens */
   .ins-split {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(40px, 6vw, 112px);
+    gap: clamp(40px, 5vw, 72px);
     min-height: 0;
-    padding: 112px clamp(32px, 5vw, 80px);
+    padding: 112px max(clamp(32px, 5vw, 80px), calc((100% - 1200px) / 2));
   }
   .ins-split > .ins-col {
     max-width: 620px;
@@ -496,7 +497,7 @@
     padding: 0;
   }
   .ins-split > .ins-figura {
-    justify-self: end;
+    justify-self: center;
     width: min(100%, calc(70svh * 0.8));
     max-width: none;
     margin: 0;

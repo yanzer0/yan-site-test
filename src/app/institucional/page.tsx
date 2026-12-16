@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Bot, FileText, PencilRuler, ScanSearch } from "lucide-react";
+import { ArrowDownRight, FolderTree, Inbox, ListChecks, PencilRuler, ScanSearch, Stamp } from "lucide-react";
 
 import { Abertura, Pergunta } from "@/components/institucional/Abertura";
 import { Acende } from "@/components/institucional/Acende";
@@ -42,6 +42,20 @@ export const metadata: Metadata = {
     "A Infuser mapeia, redesenha e põe IA para trabalhar nos processos da sua empresa, numa tela só, conectada ao que você já usa. Comece pelo mapa da sua operação.",
   robots: { index: false, follow: false },
 };
+
+/** the day of the 22h07 scene, as three cards (approved copy, split where the card breaks it) */
+const DIA = [
+  { img: "dia-duvida", o: "A dúvida da equipe", fim: "veio para você.", uma: false },
+  {
+    img: "dia-canais",
+    o: "O pedido que chegou por WhatsApp, por e-mail e por ligação ao mesmo tempo",
+    fim: "veio para você.",
+    uma: false,
+  },
+  { img: "dia-planilha", o: "A planilha do fechamento,", fim: "só uma pessoa sabe abrir.", uma: true },
+] as const;
+
+const ICONE_DA_SITUACAO = { 1: Inbox, 2: ListChecks, 3: Stamp, 4: FolderTree } as const;
 
 function Botao() {
   return (
@@ -95,6 +109,19 @@ function Enxame({ m }: { m: Movimento }) {
             </p>
           </div>
           <Tela passo={m.passo} montada />
+        </div>
+        <div className="enx__agentes" aria-hidden="true">
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <Image
+              key={n}
+              className={`enx__ag enx__ag--${n}`}
+              src={`/institucional/agentes/agente-${n}.webp`}
+              alt=""
+              width={360}
+              height={360}
+              sizes="(min-width: 1024px) 140px, 64px"
+            />
+          ))}
         </div>
         <div className="enx__palco" data-enxame-palco="" aria-hidden="true" />
       </article>
@@ -217,20 +244,20 @@ export default function InstitucionalPage() {
             <Conversa />
           </div>
           <div className="cena__jornada">
-            <p className="cena__durante">Durante o dia foi parecido.</p>
+            <h3 className="cena__durante">Durante o dia foi parecido.</h3>
             <ul className="cena__fila">
-              <li>
-                <span>A dúvida da equipe</span>
-                <b>veio para você.</b>
-              </li>
-              <li>
-                <span>O pedido que chegou por WhatsApp, por e-mail e por ligação ao mesmo tempo</span>
-                <b>veio para você.</b>
-              </li>
-              <li>
-                <span>A planilha do fechamento,</span>
-                <b className="is-uma">só uma pessoa sabe abrir.</b>
-              </li>
+              {DIA.map((d) => (
+                <li key={d.img} className={d.uma ? "is-uma" : undefined}>
+                  <span className="fila__img" aria-hidden="true">
+                    <Image src={`/institucional/cartoes/${d.img}.webp`} alt="" width={720} height={480} sizes="(min-width: 1024px) 30vw, 92vw" />
+                  </span>
+                  <span className="fila__o">{d.o}</span>
+                  <b className="fila__fim">
+                    <ArrowDownRight size={20} strokeWidth={2} aria-hidden="true" />
+                    {d.fim}
+                  </b>
+                </li>
+              ))}
             </ul>
           </div>
           <div className="cena__fim">
@@ -251,20 +278,33 @@ export default function InstitucionalPage() {
             </div>
             <div className="rasgo__pilha">
               <article className="rasgo__card">
-                <Bot size={20} strokeWidth={1.6} aria-hidden="true" />
-                <h3>Um chatbot, um sistema novo, um assistente.</h3>
-                <p>Funcionou no começo e caiu em desuso.</p>
-                <p className="causa__golpe">Em cima de processo bagunçado, entrega bagunça mais rápido.</p>
+                <span className="rasgo__img" aria-hidden="true">
+                  <Image src="/institucional/cartoes/causa-chatbot.webp" alt="" width={720} height={480} sizes="160px" />
+                </span>
+                <div>
+                  <h3>Um chatbot, um sistema novo, um assistente.</h3>
+                  <p>Funcionou no começo e caiu em desuso.</p>
+                  <p className="causa__golpe">Em cima de processo bagunçado, entrega bagunça mais rápido.</p>
+                </div>
               </article>
               <article className="rasgo__card">
-                <FileText size={20} strokeWidth={1.6} aria-hidden="true" />
-                <h3>O diagnóstico bonito.</h3>
-                <p>Alguém mapeia a empresa, entrega um PDF e vai embora. Às vezes o diagnóstico até acerta.</p>
-                <p className="causa__golpe">Mas ninguém ficou para construir, e muito menos para manter.</p>
+                <span className="rasgo__img" aria-hidden="true">
+                  <Image src="/institucional/cartoes/causa-diagnostico.webp" alt="" width={720} height={480} sizes="160px" />
+                </span>
+                <div>
+                  <h3>O diagnóstico bonito.</h3>
+                  <p>Alguém mapeia a empresa, entrega um PDF e vai embora. Às vezes o diagnóstico até acerta.</p>
+                  <p className="causa__golpe">Mas ninguém ficou para construir, e muito menos para manter.</p>
+                </div>
               </article>
-              <p className="rasgo__card rasgo__card--fim">
-                Nos dois casos a culpa caiu na sua equipe, ou na IA. <strong>O problema estava na ordem.</strong>
-              </p>
+              <div className="rasgo__card rasgo__card--fim">
+                <span className="rasgo__img" aria-hidden="true">
+                  <Image src="/institucional/cartoes/causa-ordem.webp" alt="" width={720} height={480} sizes="160px" />
+                </span>
+                <p>
+                  Nos dois casos a culpa caiu na sua equipe, ou na IA. <strong>O problema estava na ordem.</strong>
+                </p>
+              </div>
             </div>
             <ol className="rasgo__linha" aria-label="Os cinco movimentos">
               {MOVIMENTOS.map((m) => (
@@ -279,56 +319,73 @@ export default function InstitucionalPage() {
         </section>
 
         <section id="protocolo" className="ins-protocolo">
-          <div className="ins-sec abas" data-marco="proto" data-tema="noite" data-abas="">
-            <div className="abas__grade">
-              <div className="abas__texto">
-                <p className="ins-rotulo">PROTOCOLO CATALISADOR</p>
-                <h2>A IA não é o primeiro passo.</h2>
-                <p>
-                  No Protocolo Catalisador, o nosso jeito de pôr IA num processo, ela é o terceiro movimento de cinco.
-                  Os dois primeiros são olhar o processo e arrumar o processo.
-                </p>
+          <div className="ins-sec proto" data-marco="proto" data-tema="noite">
+            <header className="proto__cab">
+              <p className="proto__nome">
+                Protocolo <span>Catalisador</span>
+              </p>
+              <h2>A IA não é o primeiro passo.</h2>
+              <p className="proto__intro">
+                No Protocolo Catalisador, o nosso jeito de pôr IA num processo, ela é o terceiro movimento de cinco. Os
+                dois primeiros são olhar o processo e arrumar o processo.
+              </p>
+              <ol className="proto__trilha" aria-label="Os cinco movimentos">
+                {MOVIMENTOS.map((m) => (
+                  <li key={m.passo} className={m.passo === "m3" ? "is-ia" : undefined}>
+                    <b>{m.numero}</b>
+                    <span>{m.nome}</span>
+                  </li>
+                ))}
+              </ol>
+            </header>
+            <div className="abas" data-abas="">
+              <div className="abas__grade">
                 <fieldset className="abas__escolha">
                   <legend>Veja acontecer. Escolha a situação mais parecida com a sua:</legend>
-                  <div className="abas__barra">
+                  <div className="abas__opcoes">
+                    {SITUACOES.map((s) => {
+                      const Icone = ICONE_DA_SITUACAO[s.id];
+                      return (
+                        <label key={s.id} className="aba">
+                          <input type="radio" name="situacao" id={`sit-${s.id}`} defaultChecked={s.id === 1} />
+                          <span className="aba__cab">
+                            <span className="aba__icone" aria-hidden="true">
+                              <Icone size={18} strokeWidth={1.8} />
+                            </span>
+                            <span className="aba__rotulo">{s.rotulo}</span>
+                          </span>
+                          <span className="aba__fala">“{s.fala}”</span>
+                          <i className="aba__tempo" aria-hidden="true" />
+                        </label>
+                      );
+                    })}
+                  </div>
+                  <p className="abas__muda">
+                    A situação que você escolher vira o exemplo dos cinco movimentos logo abaixo.
+                  </p>
+                  <p className="ins-ficticio">Exemplo com empresa e dados fictícios.</p>
+                </fieldset>
+                <div className="abas__visual">
+                  <div className="por-sit abas__fotos" aria-hidden="true">
                     {SITUACOES.map((s) => (
-                      <label key={s.id} className="aba">
-                        <input type="radio" name="situacao" id={`sit-${s.id}`} defaultChecked={s.id === 1} />
-                        <span>{s.rotulo}</span>
-                        <i className="aba__tempo" aria-hidden="true" />
-                      </label>
+                      <Image
+                        key={s.id}
+                        data-sit={s.id}
+                        src={`/institucional/situacoes/sit-${s.id}.webp`}
+                        alt=""
+                        width={540}
+                        height={810}
+                        sizes="(min-width: 1024px) 40vw, 92vw"
+                      />
                     ))}
                   </div>
-                </fieldset>
-                <div className="por-sit abas__fala">
-                  {SITUACOES.map((s) => (
-                    <p key={s.id} data-sit={s.id}>
-                      “{s.fala}”
+                  <div className="abas__cartao">
+                    <p className="abas__cartao-topo">
+                      <span>Hoje</span>
+                      <span>É assim que o processo acontece agora.</span>
                     </p>
-                  ))}
-                </div>
-                <p className="ins-ficticio">Exemplo com empresa e dados fictícios.</p>
-              </div>
-              <div className="abas__visual">
-                <div className="por-sit abas__fotos" aria-hidden="true">
-                  {SITUACOES.map((s) => (
-                    <Image
-                      key={s.id}
-                      data-sit={s.id}
-                      src={`/institucional/situacoes/sit-${s.id}.webp`}
-                      alt=""
-                      width={540}
-                      height={810}
-                      sizes="(min-width: 1024px) 44vw, 92vw"
-                    />
-                  ))}
-                </div>
-                <div className="abas__cartao">
-                  <p className="abas__cartao-topo">
-                    <span>Hoje</span>
-                    <span>É assim que o processo acontece agora.</span>
-                  </p>
-                  <Tela passo="hoje" />
+                    <Tela passo="hoje" />
+                  </div>
                 </div>
               </div>
             </div>
