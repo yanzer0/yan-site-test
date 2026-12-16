@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -46,6 +46,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-05: a cena das 22h07 sem metade vazia no desktop e o carrossel das situações passando sozinho, 2 s por card, sem o menu de baixo, na prévia.
 - AC-07: rodada 5 na prévia: topo da Taveira & Sodré no lugar da nav; abertura com mais contraste; carrossel que começa a girar ao entrar na tela, sem a legenda de arraste e sem abrir prévia no clique (clicar num card lateral traz ele para a frente); as frases soltas da lateral trocadas por ilustrações do Codex; o indicador dos cinco movimentos centrado e sem sobrepor o conteúdo; contraste da cena das 22h07; movimento 5 já no fundo claro, com texto e card de integrações no mesmo eixo centrado (uma das duas opções do Yan); fecho com a chamada final no estilo da Colina, em 1440 e 375.
 - AC-08: rodada 6 na prévia: nenhum vão vazio ao lado ou abaixo do texto (cena, Protocolo, hoje e movimentos); cada ilustração mora na própria seção e nunca aparece por trás do fundo de outra; a esteira de cartões com bolinhas sai e a conversa das 22h07 vira uma peça visual; menos parágrafos na cena e na causa, trocados por elementos visuais com o texto já aprovado; contraste do texto do movimento 4 sobre o horizonte, em 1440 e 375.
+- AC-09: rodada 7 na prévia: cena, causa, Protocolo com hoje, Mapear e Redesenhar refeitos com as seções do Ceru (manifesto que acende palavra a palavra, céu que rasga com a linha dos cinco movimentos, abas das situações trocando sozinhas e painel de passos); o carrossel sai e os rádios #sit-N continuam a fonte da situação; do movimento 3 para baixo sem mudança; 1440 e 375 sem vão, sem rolagem lateral, 1 H1, zero travessão.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
 
 ## Evidência (16/12)
@@ -81,3 +82,7 @@ AC-07 conferido. Local (dev, 1440 e 375): topo da Taveira transparente na abertu
 Pedido do Yan com 7 prints: vãos vazios na cena, no Protocolo e no hoje; a imagem da causa surgindo por trás do fundo da cena; texto demais na causa; a esteira de cartões com bolinhas genérica e por cima da imagem; contraste do texto do movimento 4 no horizonte.
 
 Evidência AC-08 (commits 7cdc71e e o fix seguinte): quadro fixo removido, cada ilustração dentro da própria seção em grade texto e imagem centrada (causa, hoje, m1, m2, val); cena com foto sem sticky e a conversa das 22h07 sobreposta ao canto; esteira apagada (Esteira.tsx e motion/esteira.ts); causa em dois cartões; Protocolo com texto e carrossel lado a lado; recebe do m4 em vidro escuro. Local 1440 e 375: 1 H1, sem rolagem lateral, zero travessão, console sem erro; vitest 6/6, tsc e eslint sem erro, build ok; prévia Vercel success.
+
+## Rodada 7 (16/12 noite)
+
+Yan aprovou a abertura e do movimento 3 para baixo. Reprovou cena, causa, Protocolo, hoje, Mapear e Redesenhar (sem hierarquia, soltas, sem contexto) e escolheu a opção 1: seções do Ceru (manifesto, pesquisa, recursos e como), sem o carrossel.
