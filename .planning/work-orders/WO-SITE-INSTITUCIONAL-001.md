@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-001
 created: 2026-12-16
 updated: 2026-12-16
-status: active
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
