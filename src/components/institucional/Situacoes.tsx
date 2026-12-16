@@ -13,7 +13,9 @@ interface Situacao {
  * The situation picker. The radios stay the source of truth (the page CSS reads `#sit-N:checked`) and keep working
  * without JavaScript; with it, the ProfitizeBuild Glassy Coverflow shows one Codex illustration per situation and
  * checks the matching radio. A change made on the radios themselves (keyboard, screen reader) re-centres the deck.
- * On screen it plays by itself, one card every 2 s (hover or focus pause it, reduced motion turns it off).
+ * On screen it plays by itself: the first turn comes 0.6 s after the deck shows up, then one card every 2 s; the pointer
+ * does not pause it, reduced motion turns it off. Clicking a side card brings it to the front; the front card has no
+ * preview.
  */
 export function Situacoes({ legenda, itens }: { legenda: string; itens: readonly Situacao[] }) {
   const [centro, setCentro] = useState(0);
@@ -25,7 +27,7 @@ export function Situacoes({ legenda, itens }: { legenda: string; itens: readonly
   useEffect(() => {
     const el = raiz.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setNaTela(e.isIntersecting), { threshold: 0.5 });
+    const io = new IntersectionObserver(([e]) => setNaTela(e.isIntersecting), { threshold: 0.2 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -68,6 +70,9 @@ export function Situacoes({ legenda, itens }: { legenda: string; itens: readonly
         layout="poster"
         autoPlay={naTela}
         interval={2000}
+        firstDelay={600}
+        preview={false}
+        pauseOnPointer={false}
         label={legenda}
         className="dark"
         onSelect={escolhe}
