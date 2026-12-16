@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -25,7 +25,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08]
   stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08]
-  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07]
+  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
 
@@ -79,3 +79,5 @@ AC-07 conferido. Local (dev, 1440 e 375): topo da Taveira transparente na abertu
 ## Rodada 6 (16/12 noite)
 
 Pedido do Yan com 7 prints: vãos vazios na cena, no Protocolo e no hoje; a imagem da causa surgindo por trás do fundo da cena; texto demais na causa; a esteira de cartões com bolinhas genérica e por cima da imagem; contraste do texto do movimento 4 no horizonte.
+
+Evidência AC-08 (commits 7cdc71e e o fix seguinte): quadro fixo removido, cada ilustração dentro da própria seção em grade texto e imagem centrada (causa, hoje, m1, m2, val); cena com foto sem sticky e a conversa das 22h07 sobreposta ao canto; esteira apagada (Esteira.tsx e motion/esteira.ts); causa em dois cartões; Protocolo com texto e carrossel lado a lado; recebe do m4 em vidro escuro. Local 1440 e 375: 1 H1, sem rolagem lateral, zero travessão, console sem erro; vitest 6/6, tsc e eslint sem erro, build ok; prévia Vercel success.
