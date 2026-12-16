@@ -23,7 +23,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04]
   stop_when: [AC-01, AC-02, AC-03, AC-04]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [AC-01, AC-02, AC-03]
 ---
 # Site institucional, fatia 1
 
@@ -35,3 +35,11 @@ Fora: trocar a home, mexer em `/diagnostico`, as outras seções do site e a mig
 - AC-02: lint e build de produção sem erro.
 - AC-03: prévia da Vercel da branch no ar e console sem erro em 1440 e 375.
 - AC-04: no celular nada preso na rolagem, animação só em transform e opacity, `prefers-reduced-motion` respeitado; PR aberto sem merge.
+
+## Evidência (16/12)
+
+- AC-01: `npx vitest run tests/institucional` 6/6; na prévia, 1 H1 e `noindex, nofollow`.
+- AC-02: lint dos arquivos novos limpo; `npm run build` verde, `/institucional` estática.
+- AC-03: prévia `yan-site-test-km9us3ho4-ybotossi-5702s-projects.vercel.app` com status success; console sem erro em 1440 e 375; largura de rolagem 375 em 375.
+- AC-04 pendente de decisão do Yan: o botão fixo embaixo no celular (pedido pela copy) é o único elemento preso; o resto está ok (palco fixo desligado, transições só em transform e opacity, bloco de reduced-motion). PR yanzer0/yan-site-test#2 em rascunho, sem merge.
+- O componente de integrações ficou dentro de `Palco.tsx`; não existe `Integracoes.tsx` separado.
