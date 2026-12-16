@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -25,7 +25,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04]
   stop_when: [AC-01, AC-02, AC-03, AC-04]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
 
@@ -43,3 +43,14 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-02: lint dos arquivos da rota e build de produção sem erro.
 - AC-03: prévia da Vercel com console sem erro e prints em 1440 e 375; nada rola para o lado no celular.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
+
+## Evidência (16/12)
+
+- Commit `4c3dbf5` na branch, prévia `https://yan-site-test-52o4cz3dr-ybotossi-5702s-projects.vercel.app/institucional` com status Vercel success.
+- AC-01: prévia com `noindex, nofollow` e um H1; `npx vitest run tests/institucional` 6 de 6; zero travessão nos arquivos da rota.
+- AC-02: eslint da rota com 0 erros (7 avisos: `<img>` e dois do componente da Profitize copiado letra por letra); `npm run build` passou.
+- AC-03: console sem erro na prévia; 1440 e 375 conferidos no navegador, `scrollWidth` igual à largura da tela no celular.
+- AC-04: barra removida; enxame preso no trilho (top 0 durante a rolagem) e montando conforme rola (1, 4, 7, 9 camadas, pronta só no fim); caixas alinhadas ao texto; amanhecer sem corte, com fundo e copa do Codex; movimento 5 com o card de integrações do Trami; seletor de situações com o Glassy Coverflow e quatro ilustrações do Codex; esteira (Profitize, cópia gasta) com as palavras da operação.
+- Limite: reduced-motion conferido pelo caminho do código (`Pecas.tsx` não inicia motion; integrações desenhadas paradas), não por emulação no navegador.
+- Causa do sticky que não prendia: o filho sticky fica preso à caixa de conteúdo do pai, e o trilho usava padding-bottom; virou um `::after` com a altura da pista.
+
