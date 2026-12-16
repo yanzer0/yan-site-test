@@ -5,7 +5,7 @@ import Image from "next/image";
  * copy on desktop and under it on phones, so it scrolls with that section and never shows behind another one.
  * motion/revela.ts lifts it into place when it reaches the screen (opacity and transform only).
  */
-export type NomeQuadro = "causa" | "hoje" | "m1" | "m2" | "val";
+export type NomeQuadro = "val";
 
 export function Quadro({ nome }: { nome: NomeQuadro }) {
   return (

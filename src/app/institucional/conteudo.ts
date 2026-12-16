@@ -77,6 +77,8 @@ export type Passo = "hoje" | "m1" | "m2" | "m3" | "m4" | "m5" | "val";
 
 export interface Situacao {
   id: 1 | 2 | 3 | 4;
+  /** short tab label */
+  rotulo: string;
   fala: string;
   /** what the example screen shows, one row per step */
   tela: Record<Passo, string>;
@@ -85,6 +87,7 @@ export interface Situacao {
 export const SITUACOES: readonly Situacao[] = [
   {
     id: 1,
+    rotulo: "Pedidos",
     fala: "O pedido chega por todo lado e alguma coisa sempre passa.",
     tela: {
       hoje: "O pedido chega por WhatsApp, e-mail e telefone. Quem atende anota, confere o preço numa planilha e digita tudo no sistema. Se a pessoa falta, o pedido espera",
@@ -98,6 +101,7 @@ export const SITUACOES: readonly Situacao[] = [
   },
   {
     id: 2,
+    rotulo: "Conferência",
     fala: "A gente confere tudo na mão, um por um.",
     tela: {
       hoje: "No fim do mês alguém baixa uma planilha, filtra e confere lançamento por lançamento contra o que foi prestado. Leva dias, e o erro só aparece depois",
@@ -111,6 +115,7 @@ export const SITUACOES: readonly Situacao[] = [
   },
   {
     id: 3,
+    rotulo: "Aprovação",
     fala: "Tudo passa por mim.",
     tela: {
       hoje: "O vendedor monta a proposta e manda para o dono por WhatsApp. A regra de desconto está na cabeça dele. Se ele está em reunião, a proposta espera",
@@ -124,6 +129,7 @@ export const SITUACOES: readonly Situacao[] = [
   },
   {
     id: 4,
+    rotulo: "Informação",
     fala: "Cada um guarda a informação num lugar.",
     tela: {
       hoje: "O cliente pergunta como está o serviço. Para responder, alguém abre o e-mail, a planilha de controle e pergunta ao colega que cuida do caso. Quando o colega sai da empresa, o histórico vai junto",

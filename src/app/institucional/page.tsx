@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Bot, FileText } from "lucide-react";
+import { Bot, FileText, PencilRuler, ScanSearch } from "lucide-react";
 
 import { Abertura, Pergunta } from "@/components/institucional/Abertura";
+import { Acende } from "@/components/institucional/Acende";
 import { Conversa } from "@/components/institucional/Conversa";
 import { Fecho } from "@/components/institucional/Fecho";
 import { Integracoes } from "@/components/institucional/Integracoes";
 import { Pecas } from "@/components/institucional/Pecas";
 import { Quadro } from "@/components/institucional/Quadro";
 import { Rolagem } from "@/components/institucional/Rolagem";
-import { Situacoes } from "@/components/institucional/Situacoes";
 import { Topo } from "@/components/institucional/Topo";
 import {
   CTA,
@@ -210,12 +210,13 @@ export default function InstitucionalPage() {
             <span className="cena__dia">de uma terça-feira.</span>
           </h2>
           <div className="cena__corpo">
-          <div className="ins-col">
-            <p>
-              Você pergunta no grupo quanto a empresa fechou hoje. Três pessoas abrem quatro sistemas e voltam com dois
-              números diferentes.
-            </p>
-            <p>Os dois saíram da memória de alguém.</p>
+            <Acende
+              className="cena__manifesto"
+              texto="Você pergunta no grupo quanto a empresa fechou hoje. Três pessoas abrem quatro sistemas e voltam com dois números diferentes. Os dois saíram da memória de alguém."
+            />
+            <Conversa />
+          </div>
+          <div className="cena__jornada">
             <p className="cena__durante">Durante o dia foi parecido.</p>
             <ul className="cena__fila">
               <li>
@@ -231,76 +232,105 @@ export default function InstitucionalPage() {
                 <b className="is-uma">só uma pessoa sabe abrir.</b>
               </li>
             </ul>
-            <p className="ins-forte">
-              <strong>A sua empresa só sabe o que você lembra.</strong>
-            </p>
+          </div>
+          <div className="cena__fim">
+            <Acende className="ins-forte cena__lembra" texto="A sua empresa só sabe o que você lembra." forte />
             <p>Funciona, até alguém sair de férias. Ou sair de vez.</p>
-          </div>
-          <div className="cena__visual">
-            <figure className="cena__foto" aria-hidden="true">
-              <Image
-                src="/institucional/cena/cena.webp"
-                alt=""
-                width={960}
-                height={1200}
-                sizes="(min-width: 1024px) 40vw, 92vw"
-              />
-            </figure>
-            <Conversa />
-          </div>
           </div>
         </section>
 
-        <section className="ins-sec ins-causa ins-split" data-marco="causa" data-tema="noite">
-          <div className="ins-col">
-            <h2>Quantas ferramentas de IA a sua empresa já assinou que hoje ninguém abre?</h2>
-            <p>Na primeira conversa a gente ouve muito a mesma história.</p>
-            <div className="causa__versoes">
-              <article className="causa__versao">
-                <Bot size={22} strokeWidth={1.6} aria-hidden="true" />
+        <section className="ins-sec ins-causa rasgo" data-marco="causa" data-tema="noite" data-rasgo="">
+          <div className="rasgo__painel">
+            <div className="rasgo__ceu" aria-hidden="true">
+              <canvas className="rasgo__gl" />
+            </div>
+            <div className="rasgo__texto">
+              <h2>Quantas ferramentas de IA a sua empresa já assinou que hoje ninguém abre?</h2>
+              <p>Na primeira conversa a gente ouve muito a mesma história.</p>
+              <p className="ins-forte">Existe uma ordem que funciona. A gente deu um nome a ela.</p>
+            </div>
+            <div className="rasgo__pilha">
+              <article className="rasgo__card">
+                <Bot size={20} strokeWidth={1.6} aria-hidden="true" />
                 <h3>Um chatbot, um sistema novo, um assistente.</h3>
                 <p>Funcionou no começo e caiu em desuso.</p>
                 <p className="causa__golpe">Em cima de processo bagunçado, entrega bagunça mais rápido.</p>
               </article>
-              <article className="causa__versao">
-                <FileText size={22} strokeWidth={1.6} aria-hidden="true" />
+              <article className="rasgo__card">
+                <FileText size={20} strokeWidth={1.6} aria-hidden="true" />
                 <h3>O diagnóstico bonito.</h3>
-                <p>Alguém mapeia a empresa, entrega um PDF e vai embora.</p>
-                <p>Às vezes o diagnóstico até acerta.</p>
+                <p>Alguém mapeia a empresa, entrega um PDF e vai embora. Às vezes o diagnóstico até acerta.</p>
                 <p className="causa__golpe">Mas ninguém ficou para construir, e muito menos para manter.</p>
               </article>
+              <p className="rasgo__card rasgo__card--fim">
+                Nos dois casos a culpa caiu na sua equipe, ou na IA. <strong>O problema estava na ordem.</strong>
+              </p>
             </div>
-            <p>Nos dois casos a culpa caiu na sua equipe, ou na IA. O problema estava na ordem.</p>
-            <p className="ins-forte">Existe uma ordem que funciona. A gente deu um nome a ela.</p>
+            <ol className="rasgo__linha" aria-label="Os cinco movimentos">
+              {MOVIMENTOS.map((m) => (
+                <li key={m.passo}>
+                  <span>
+                    <b>{m.numero}</b> {m.nome}
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
-          <Quadro nome="causa" />
         </section>
 
         <section id="protocolo" className="ins-protocolo">
-          <div className="ins-sec ins-proto-intro ins-split" data-marco="proto" data-tema="noite">
-            <div className="ins-col">
-              <p className="ins-rotulo">PROTOCOLO CATALISADOR</p>
-              <h2>A IA não é o primeiro passo.</h2>
-              <p>
-                No Protocolo Catalisador, o nosso jeito de pôr IA num processo, ela é o terceiro movimento de cinco. Os
-                dois primeiros são olhar o processo e arrumar o processo.
-              </p>
-            </div>
-            <div className="proto__escolha">
-              <fieldset className="ins-sits">
-                <legend>Veja acontecer. Escolha a situação mais parecida com a sua:</legend>
-                <Situacoes
-                  legenda="Veja acontecer. Escolha a situação mais parecida com a sua:"
-                  itens={SITUACOES.map(({ id, fala }) => ({ id, fala }))}
-                />
-                {SITUACOES.map((s) => (
-                  <label key={s.id} className="ins-sit">
-                    <input type="radio" name="situacao" id={`sit-${s.id}`} defaultChecked={s.id === 1} />
-                    <span>{s.fala}</span>
-                  </label>
-                ))}
-              </fieldset>
-              <p className="ins-ficticio">Exemplo com empresa e dados fictícios.</p>
+          <div className="ins-sec abas" data-marco="proto" data-tema="noite" data-abas="">
+            <div className="abas__grade">
+              <div className="abas__texto">
+                <p className="ins-rotulo">PROTOCOLO CATALISADOR</p>
+                <h2>A IA não é o primeiro passo.</h2>
+                <p>
+                  No Protocolo Catalisador, o nosso jeito de pôr IA num processo, ela é o terceiro movimento de cinco.
+                  Os dois primeiros são olhar o processo e arrumar o processo.
+                </p>
+                <fieldset className="abas__escolha">
+                  <legend>Veja acontecer. Escolha a situação mais parecida com a sua:</legend>
+                  <div className="abas__barra">
+                    {SITUACOES.map((s) => (
+                      <label key={s.id} className="aba">
+                        <input type="radio" name="situacao" id={`sit-${s.id}`} defaultChecked={s.id === 1} />
+                        <span>{s.rotulo}</span>
+                        <i className="aba__tempo" aria-hidden="true" />
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <div className="por-sit abas__fala">
+                  {SITUACOES.map((s) => (
+                    <p key={s.id} data-sit={s.id}>
+                      “{s.fala}”
+                    </p>
+                  ))}
+                </div>
+                <p className="ins-ficticio">Exemplo com empresa e dados fictícios.</p>
+              </div>
+              <div className="abas__visual">
+                <div className="por-sit abas__fotos" aria-hidden="true">
+                  {SITUACOES.map((s) => (
+                    <Image
+                      key={s.id}
+                      data-sit={s.id}
+                      src={`/institucional/situacoes/sit-${s.id}.webp`}
+                      alt=""
+                      width={540}
+                      height={810}
+                      sizes="(min-width: 1024px) 44vw, 92vw"
+                    />
+                  ))}
+                </div>
+                <div className="abas__cartao">
+                  <p className="abas__cartao-topo">
+                    <span>Hoje</span>
+                    <span>É assim que o processo acontece agora.</span>
+                  </p>
+                  <Tela passo="hoje" />
+                </div>
+              </div>
             </div>
           </div>
 
@@ -315,18 +345,46 @@ export default function InstitucionalPage() {
               </ol>
             </div>
 
-            <article className="ins-sec ins-mov ins-split" data-marco="hoje" data-tema="noite">
-              <div className="ins-col">
-                <h3>
-                  <span className="ins-mov-t">Hoje</span>
-                </h3>
-                <p>É assim que o processo acontece agora.</p>
-                <Tela passo="hoje" />
-              </div>
-              <Quadro nome="hoje" />
-            </article>
+            <section className="ins-sec passos-sec" data-tema="noite" aria-label="Os dois primeiros movimentos">
+              <ol className="passos">
+                {MOVIMENTOS.filter((m) => m.passo === "m1" || m.passo === "m2").map((m) => (
+                  <li key={m.passo} className="passo" data-marco={m.passo} data-revela="">
+                    <figure className="passo__img" aria-hidden="true">
+                      <Image
+                        src={`/institucional/quadros/${m.passo}.webp`}
+                        alt=""
+                        width={960}
+                        height={1200}
+                        sizes="(min-width: 1024px) 42vw, 92vw"
+                      />
+                    </figure>
+                    <div className="passo__cab">
+                      <span className="passo__icone" aria-hidden="true">
+                        {m.passo === "m1" ? (
+                          <ScanSearch size={24} strokeWidth={1.7} />
+                        ) : (
+                          <PencilRuler size={24} strokeWidth={1.7} />
+                        )}
+                      </span>
+                      <span className="passo__num">0{m.numero}</span>
+                    </div>
+                    <h3>
+                      <span className="ins-mov-n">
+                        {m.numero}. {m.nome}
+                      </span>
+                      <span className="ins-mov-t">{m.titulo}</span>
+                    </h3>
+                    <p>{m.texto}</p>
+                    <p className="ins-recebe">
+                      <strong>O que você recebe:</strong> {m.recebe}
+                    </p>
+                    <Tela passo={m.passo} />
+                  </li>
+                ))}
+              </ol>
+            </section>
 
-            {MOVIMENTOS.map((m) =>
+            {MOVIMENTOS.filter((m) => m.passo !== "m1" && m.passo !== "m2").map((m) =>
               m.passo === "m3" ? (
                 <Enxame key={m.passo} m={m} />
               ) : m.passo === "m4" ? (
@@ -334,11 +392,11 @@ export default function InstitucionalPage() {
               ) : (
               <article
                 key={m.passo}
-                className={m.passo === "m5" ? "ins-sec ins-mov ins-mov--conecta" : "ins-sec ins-mov ins-split"}
+                className="ins-sec ins-mov ins-mov--conecta"
                 data-marco={m.passo}
                 data-tema={TEMA_DO_MARCO[m.passo]}
               >
-                <div className={m.passo === "m5" ? "ins-col conecta__texto" : "ins-col"}>
+                <div className="ins-col conecta__texto">
                   <h3>
                     <span className="ins-mov-n">
                       {m.numero}. {m.nome}
@@ -351,11 +409,7 @@ export default function InstitucionalPage() {
                   </p>
                   <Tela passo={m.passo} />
                 </div>
-                {m.passo === "m5" ? (
-                  <Integracoes />
-                ) : (
-                  (m.passo === "m1" || m.passo === "m2") && <Quadro nome={m.passo} />
-                )}
+                <Integracoes />
               </article>
               ),
             )}

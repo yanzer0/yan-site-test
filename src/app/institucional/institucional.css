@@ -214,8 +214,7 @@
 .ins-btn:active {
   transform: scale(0.98);
 }
-.ins a:focus-visible,
-.ins-sit:has(input:focus-visible) {
+.ins a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
@@ -299,49 +298,6 @@
   font-size: 13px;
   letter-spacing: 0.14em;
   color: var(--teal-300);
-}
-.ins-sits {
-  display: grid;
-  gap: 10px;
-  margin: 28px 0 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-.ins-sits legend {
-  margin-bottom: 14px;
-  padding: 0;
-  font-weight: 600;
-  font-size: 17px;
-}
-.ins-sit {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 52px;
-  padding: 12px 18px;
-  border: 1px solid rgba(240, 240, 228, 0.3);
-  border-radius: 14px;
-  cursor: pointer;
-  font-size: 16px;
-  line-height: 1.35;
-  transition: transform 180ms var(--ease);
-}
-.ins-sit:hover {
-  transform: translateX(3px);
-}
-.ins-sit input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-}
-.ins-sit:has(input:checked) {
-  background: var(--warm);
-  border-color: var(--warm);
-  color: var(--teal-900);
-  font-weight: 600;
 }
 .ins .ins-ficticio {
   margin-top: 16px;
@@ -520,10 +476,7 @@
   .ins-abertura .ins-col:first-child {
     max-width: min(620px, 44vw);
   }
-  .ins-cena,
-  .ins-causa,
-  .ins-mov,
-  .ins-proto-intro {
+  .ins-mov {
     min-height: 92vh;
     display: flex;
     align-items: center;

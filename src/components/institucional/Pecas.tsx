@@ -7,6 +7,9 @@ import { useEffect } from "react";
  *
  * - Sky (Ceru): the opening is a night landscape drawn in pixel cells by a shader; it resolves from big blocks while
  *   the copy rises and dissolves into the 22h07 scene on scroll. The gas (WebGL2) lights the dot grid of that scene.
+ * - Manifesto, torn sky and tabs (Ceru): the scene lights its words as they pass the middle of the screen, the
+ *   night sky of the cause tears open on the dawn while the five movements light up, and the situation tabs turn by
+ *   themselves while the protocol is on screen.
  * - Swarm (Kairo): agents build movement 3 on screen.
  * - Dawn (Trami): in movement 4 the panel rises from behind the canopy.
  * - Reveal: the pictures and the 22h07 group chat rise into place when they reach the screen.
@@ -30,17 +33,31 @@ export function Pecas() {
 
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       // nothing moves, but the integration wires are drawn by script, so the stage is laid out still
-      void Promise.all([import("./motion/integracoes"), import("./motion/ceu")]).then(([{ integracoes }, { ceu }]) => {
+      void Promise.all([import("./motion/integracoes"), import("./motion/ceu"), import("./motion/rasgo")]).then(
+        ([{ integracoes }, { ceu }, { rasgo }]) => {
         if (!vivo) return;
+        raiz.querySelectorAll<HTMLElement>("[data-rasgo]").forEach((el) => paradas.push(rasgo(el, { parado: true })));
         raiz.querySelectorAll<HTMLElement>("[data-integracoes]").forEach((el) => paradas.push(integracoes(el, { parado: true })));
         raiz.querySelectorAll<HTMLElement>("[data-ceu]").forEach((el) => paradas.push(ceu(el, { parado: true })));
-      });
+        },
+      );
       return para;
     }
 
     void (async () => {
-      const [{ ajustarTudo }, { ceu }, { campo }, { enxame }, { amanhecer }, { integracoes }, { revela }, { fecho }] =
-        await Promise.all([
+      const [
+        { ajustarTudo },
+        { ceu },
+        { campo },
+        { enxame },
+        { amanhecer },
+        { integracoes },
+        { revela },
+        { fecho },
+        { acende },
+        { rasgo },
+        { abas },
+      ] = await Promise.all([
         import("./motion/ajuste"),
         import("./motion/ceu"),
         import("./motion/campo"),
@@ -49,6 +66,9 @@ export function Pecas() {
         import("./motion/integracoes"),
         import("./motion/revela"),
         import("./motion/fecho"),
+        import("./motion/acende"),
+        import("./motion/rasgo"),
+        import("./motion/abas"),
       ]);
       if (!vivo) return;
       raiz.classList.add("tem-pecas");
@@ -67,6 +87,9 @@ export function Pecas() {
       if (elAmanhecer) paradas.push(amanhecer(elAmanhecer));
       raiz.querySelectorAll<HTMLElement>("[data-integracoes]").forEach((el) => paradas.push(integracoes(el)));
       paradas.push(revela(raiz));
+      paradas.push(acende(raiz));
+      raiz.querySelectorAll<HTMLElement>("[data-rasgo]").forEach((el) => paradas.push(rasgo(el)));
+      raiz.querySelectorAll<HTMLElement>("[data-abas]").forEach((el) => paradas.push(abas(el)));
       raiz.querySelectorAll<HTMLElement>("[data-fecho]").forEach((el) => paradas.push(fecho(el)));
     })();
 

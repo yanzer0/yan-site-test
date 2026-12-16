@@ -324,44 +324,79 @@
   width: 100%;
   aspect-ratio: 2.9;
 }
-/* the copy and the 22h07 picture (Codex) side by side, the group chat over the corner of the picture */
+/* manifesto (Ceru "manifesto") beside the 22h07 group chat */
 .cena__corpo {
   display: grid;
   gap: 40px;
+  padding: 0 20px;
 }
-.cena__visual {
-  position: relative;
-  margin: 0 20px;
-}
-.cena__foto {
+.ins .cena__manifesto {
   margin: 0;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 40px 80px -30px rgba(0, 13, 8, 0.7);
+  max-width: 21em;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(27px, 3.2vw, 50px);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: var(--warm);
+  text-wrap: pretty;
 }
-.cena__foto img {
-  display: block;
-  width: 100%;
-  height: auto;
+.cena__corpo .conversa {
+  margin: 0;
+  width: min(400px, 100%);
+  justify-self: end;
 }
-/* the day, as a list: what happened on the left, where it ended up on the right */
+/* the words light up one by one while the motion runs; without it they are already lit */
+.tem-pecas .acende .ac__p {
+  opacity: 0.24;
+  transition: opacity 0.6s var(--ease);
+}
+.tem-pecas .acende .ac__p.is-on {
+  opacity: 1;
+}
+/* the day, as three cards: what happened on top, where it ended up underneath */
+.cena__jornada {
+  margin-top: 64px;
+  padding: 0 20px;
+}
+.ins .cena__fim {
+  margin-top: 56px;
+  padding: 0 20px;
+}
+.ins .cena__lembra {
+  margin: 0 0 14px;
+  max-width: 16em;
+  font-size: clamp(30px, 4vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--lime);
+}
+.ins .cena__fim p:last-child {
+  font-size: 19px;
+}
 .ins .cena__durante {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-300);
 }
 .cena__fila {
   display: grid;
-  gap: 8px;
-  margin: 0 0 8px;
+  gap: 12px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 .cena__fila li {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-  padding: 12px 16px;
-  border-radius: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px;
+  border-radius: 18px;
   border: 1px solid rgba(240, 240, 228, 0.14);
   background: rgba(240, 240, 228, 0.06);
   font-size: 16px;
@@ -369,7 +404,7 @@
   color: var(--warm);
 }
 .cena__fila li span {
-  flex: 1 1 220px;
+  font-size: 17px;
 }
 .cena__fila b {
   flex: none;
@@ -481,36 +516,27 @@
   transition-delay: calc(0.2s + var(--i) * 0.55s);
 }
 @media (min-width: 1024px) {
-  .ins-cena {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: center;
-  }
-  .cena__titulo {
+  .cena__corpo,
+  .cena__jornada,
+  .cena__fim {
     padding: 0 clamp(32px, 5vw, 80px);
   }
   .cena__corpo {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
     gap: clamp(40px, 6vw, 112px);
     align-items: center;
-    padding: 0 clamp(32px, 5vw, 80px) 8vh;
   }
-  .cena__corpo > .ins-col {
-    max-width: 620px;
-    margin: 0;
-    padding: 0;
+  .cena__fila {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .cena__visual {
-    justify-self: end;
-    width: min(100%, calc(76svh * 0.8));
-    margin: 0;
+  .cena__fila li {
+    min-height: 168px;
   }
-  /* on desktop the chat hangs off the left edge of the picture, over its lower corner */
-  .conversa {
-    position: absolute;
-    left: -128px;
-    bottom: -28px;
-    margin: 0;
+}
+@media (max-width: 1023px) {
+  .cena__corpo .conversa {
+    justify-self: stretch;
+    width: auto;
   }
 }
 
@@ -1399,61 +1425,6 @@
   }
 }
 
-/* ══════════ situation picker (ProfitizeBuild Glassy Coverflow) ══════════
-   Without JS the radios are the picker and the deck stays hidden. With JS the deck is the picker and the radios
-   stay in the page, visually hidden, still read by the page CSS and by screen readers. */
-.ins:not(.is-js) .ins-sits-car {
-  display: none;
-}
-.ins.is-js .ins-sits .ins-sit {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  min-height: 0;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-.ins-sits-car {
-  margin: 4px -12px 0;
-}
-.ins-sits-car .gc-shell {
-  grid-template-rows: 0 minmax(0, 1fr) auto;
-  height: min(600px, 72svh);
-  min-height: 480px;
-  max-height: none;
-  padding-bottom: 6px;
-}
-.ins-sits-car .gc-active-info h2 {
-  font-size: clamp(19px, 1.6vw, 23px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  max-width: 30ch;
-  margin-inline: auto;
-}
-.ins-sits-car .gc-active-info p:empty {
-  display: none;
-}
-.ins-sits-car .gc-card {
-  background: var(--ink);
-}
-/* the deck plays by itself: no transport dock under it */
-.ins-sits-car .gc-dock {
-  display: none;
-}
-.ins-sits-car .gc-poster-shade {
-  background: #000d08;
-}
-@media (max-width: 600px) {
-  .ins-sits-car .gc-shell {
-    height: min(560px, 74svh);
-    min-height: 460px;
-  }
-}
-
 /* ══════════ reveal (motion/revela.ts) ══════════ */
 .tem-pecas .ins-figura {
   opacity: 0;
@@ -1467,64 +1438,557 @@
     transform 1.1s var(--ease);
 }
 
-/* ══════════ the cause, as two versions of the same story ══════════ */
-.causa__versoes {
+/* ══════════ the cause (Ceru "pesquisa", motion/rasgo.ts) ══════════ */
+/* a night sky in pixel cells that tears open on the dawn; copy on the left, the two stories stacked in the middle,
+   the five movements on the right, each one lighting up when the tear reaches it */
+.ins-sec.rasgo {
+  padding: 32px 12px;
+}
+.rasgo__painel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: 28px;
+  padding: 32px 20px;
+  border-radius: 24px;
+  background: var(--teal-900);
+  box-shadow: 0 40px 80px -40px rgba(0, 13, 8, 0.8);
+}
+.rasgo__ceu {
+  --celula: 3;
+  --px-0: #f0f0e4;
+  --px-1: #c9e6d6;
+  --px-2: #3bd0a0;
+  --px-3: #2fa084;
+  --px-4: #1f6f5f;
+  --px-5: #143a31;
+  --px-6: #5f7f74;
+  --px-7: #0b2420;
+  --px-fundo: #143a31;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--teal-900) url("/institucional/ceu/ceu-poster.webp") center / cover;
+}
+.rasgo.is-gl .rasgo__ceu {
+  background-image: none;
+}
+.rasgo__gl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.rasgo__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ins .rasgo__texto h2 {
+  margin-bottom: 18px;
+  font-size: clamp(30px, 3vw, 46px);
+  text-shadow: 0 2px 24px rgba(7, 26, 22, 0.8);
+}
+.ins .rasgo__texto p {
+  color: var(--warm);
+  text-shadow: 0 1px 14px rgba(7, 26, 22, 0.9);
+}
+.ins .rasgo__texto .ins-forte {
+  margin: 8px 0 0;
+  color: var(--lime);
+}
+.rasgo__pilha {
   display: grid;
   gap: 12px;
-  margin: 8px 0 26px;
 }
-.causa__versao {
+.rasgo__card {
   display: grid;
   grid-template-columns: auto 1fr;
   column-gap: 14px;
-  padding: 18px 20px;
+  padding: 16px 18px;
   border-radius: 18px;
-  border: 1px solid rgba(240, 240, 228, 0.14);
-  background: rgba(240, 240, 228, 0.05);
+  border: 1px solid rgba(240, 240, 228, 0.16);
+  background: rgba(11, 36, 32, 0.86);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 48px -28px rgba(0, 13, 8, 0.9);
 }
-.causa__versao > svg {
-  grid-row: span 4;
-  width: 40px;
-  height: 40px;
+.rasgo__card > svg {
+  grid-row: span 3;
+  width: 38px;
+  height: 38px;
   padding: 9px;
-  border-radius: 12px;
-  background: rgba(59, 208, 160, 0.14);
+  border-radius: 11px;
+  background: rgba(59, 208, 160, 0.16);
   color: var(--teal-300);
 }
-.ins .causa__versao h3 {
+.ins .rasgo__card h3 {
   margin: 0 0 6px;
-  font-size: 19px;
+  font-size: 18px;
   line-height: 1.25;
   letter-spacing: -0.015em;
   color: var(--warm);
 }
-.ins .causa__versao p {
+.ins .rasgo__card p {
   margin: 0;
-  font-size: 15.5px;
+  max-width: none;
+  font-size: 15px;
   line-height: 1.5;
+  color: rgba(240, 240, 228, 0.88);
 }
-.ins .causa__versao p.causa__golpe {
+.ins .rasgo__card p.causa__golpe {
   margin-top: 8px;
   font-weight: 600;
   color: var(--lime);
 }
-@media (max-width: 600px) {
-  .causa__versao {
-    grid-template-columns: 1fr;
+.ins .rasgo p.rasgo__card--fim {
+  display: block;
+  margin: 0;
+  max-width: none;
+  border-color: var(--warm);
+  background: var(--warm);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.rasgo__card--fim strong {
+  font-weight: 700;
+  color: var(--teal-900);
+}
+.rasgo__linha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rasgo__linha span {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(7, 26, 22, 0.62);
+  font: 500 13px/1.1 var(--f-mono);
+  color: var(--warm);
+}
+.rasgo__linha span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--lime);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.rasgo__linha b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(240, 240, 228, 0.18);
+  font-size: 11px;
+  transition: transform 0.4s var(--ease);
+}
+.rasgo__linha li.is-on span {
+  color: var(--ink);
+}
+.rasgo__linha li.is-on span::before {
+  opacity: 1;
+}
+.rasgo__linha li.is-on b {
+  background: var(--ink);
+  color: var(--lime);
+  transform: scale(1.08);
+}
+@media (min-width: 1024px) {
+  .ins-sec.rasgo {
+    padding: 48px clamp(20px, 3vw, 40px);
   }
-  .causa__versao > svg {
-    grid-row: auto;
-    margin-bottom: 12px;
+  .rasgo__painel {
+    display: block;
+    height: min(860px, calc(100svh - 40px));
+    min-height: 680px;
+    padding: 0;
+  }
+  .rasgo__texto {
+    position: absolute;
+    left: clamp(28px, 3vw, 48px);
+    top: clamp(28px, 3vw, 48px);
+    bottom: clamp(28px, 3vw, 48px);
+    width: min(30%, 420px);
+  }
+  .ins .rasgo__texto .ins-forte {
+    margin-top: auto;
+  }
+  .rasgo__pilha {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(420px, 32%);
+    transform: translate(-44%, -50%);
+  }
+  .rasgo__linha {
+    position: absolute;
+    right: clamp(28px, 3vw, 48px);
+    top: 72px;
+    bottom: 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .rasgo__linha::before {
+    content: "";
+    position: absolute;
+    right: 18px;
+    top: 16px;
+    bottom: 16px;
+    width: 1px;
+    background: rgba(240, 240, 228, 0.4);
+  }
+  .rasgo__linha li {
+    position: relative;
+  }
+  .rasgo__linha span {
+    flex-direction: row-reverse;
+    padding: 8px 8px 8px 14px;
+    font-size: 14px;
   }
 }
 
-/* ══════════ protocol intro: copy and situation picker side by side ══════════ */
-@media (min-width: 1024px) {
-  .ins-proto-intro.ins-split {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+/* ══════════ protocol and today (Ceru "recursos": the situations as tabs) ══════════ */
+.ins-sec.abas {
+  padding: 72px 0;
+}
+.abas__grade {
+  display: grid;
+  gap: 36px;
+  padding: 0 20px;
+}
+.abas__texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.abas__escolha {
+  min-width: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+}
+.abas__escolha legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-weight: 600;
+  font-size: 16px;
+}
+.abas__barra {
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--teal-700);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.abas__barra::-webkit-scrollbar {
+  display: none;
+}
+.aba {
+  position: relative;
+  flex: 1 0 auto;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgba(240, 240, 228, 0.86);
+}
+.aba input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .aba:not(:has(input:checked)):hover {
+    background: rgba(240, 240, 228, 0.1);
   }
-  .proto__escolha {
-    min-width: 0;
+}
+.aba:has(input:checked) {
+  background: var(--warm);
+  color: var(--teal-900);
+}
+.aba:has(input:focus-visible) {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+.aba__tempo {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--teal-500);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.abas.is-girando .aba:has(input:checked) .aba__tempo {
+  animation: aba-tempo 6s linear forwards;
+}
+@keyframes aba-tempo {
+  to {
+    transform: scaleX(1);
+  }
+}
+.ins .abas__fala p {
+  margin: 28px 0 0;
+  max-width: 17em;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(26px, 2.6vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--warm);
+}
+.abas__fala [data-sit] {
+  display: none;
+}
+.abas__fala [data-sit="1"] {
+  display: block;
+}
+.ins:has(#sit-2:checked) .abas__fala [data-sit="1"],
+.ins:has(#sit-3:checked) .abas__fala [data-sit="1"],
+.ins:has(#sit-4:checked) .abas__fala [data-sit="1"] {
+  display: none;
+}
+.ins:has(#sit-2:checked) .abas__fala [data-sit="2"],
+.ins:has(#sit-3:checked) .abas__fala [data-sit="3"],
+.ins:has(#sit-4:checked) .abas__fala [data-sit="4"] {
+  display: block;
+}
+.abas__visual {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--teal-700);
+  box-shadow: 0 40px 80px -40px rgba(0, 13, 8, 0.8);
+}
+.abas__fotos {
+  position: absolute;
+  inset: 0;
+}
+.abas__fotos img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 1.2s var(--ease);
+}
+.abas__fotos [data-sit="1"] {
+  opacity: 1;
+  transform: none;
+}
+.ins:has(#sit-2:checked) .abas__fotos [data-sit="1"],
+.ins:has(#sit-3:checked) .abas__fotos [data-sit="1"],
+.ins:has(#sit-4:checked) .abas__fotos [data-sit="1"] {
+  opacity: 0;
+  transform: scale(1.04);
+}
+.ins:has(#sit-2:checked) .abas__fotos [data-sit="2"],
+.ins:has(#sit-3:checked) .abas__fotos [data-sit="3"],
+.ins:has(#sit-4:checked) .abas__fotos [data-sit="4"] {
+  opacity: 1;
+  transform: none;
+}
+.abas__cartao {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(240, 240, 228, 0.16);
+  background: rgba(11, 36, 32, 0.88);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.ins .abas__cartao-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 0 10px;
+  max-width: none;
+  font-size: 13px;
+  color: rgba(240, 240, 228, 0.78);
+}
+.abas__cartao-topo span:first-child {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.abas__cartao .ins-tela {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+@media (min-width: 1024px) {
+  .ins-sec.abas {
+    padding: 112px 0;
+  }
+  .abas__grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+    padding: 0 clamp(32px, 5vw, 80px);
+  }
+  .abas__visual {
+    aspect-ratio: auto;
+    height: min(76svh, 700px);
+  }
+  .abas__cartao {
+    left: auto;
+    right: 20px;
+    top: 20px;
+    bottom: auto;
+    width: min(380px, calc(100% - 40px));
+  }
+}
+
+/* phone: the picture keeps its own box and the card of today sits under it, so neither covers the other */
+@media (max-width: 1023px) {
+  .abas__visual {
+    aspect-ratio: auto;
+    display: grid;
+  }
+  .abas__fotos {
+    position: relative;
+    aspect-ratio: 4 / 3;
+  }
+  .abas__cartao {
+    position: static;
+    border-radius: 0;
+    border-width: 1px 0 0;
+  }
+}
+
+/* ══════════ movements 1 and 2 (Ceru "como": a panel of steps) ══════════ */
+.ins-sec.passos-sec {
+  padding: 32px 12px;
+}
+.passos {
+  display: grid;
+  gap: 48px;
+  margin: 0;
+  padding: 32px 20px 40px;
+  list-style: none;
+  border-radius: 24px;
+  border: 1px solid rgba(240, 240, 228, 0.1);
+  background: rgba(7, 26, 22, 0.55);
+}
+.passo {
+  position: relative;
+  padding-top: 24px;
+  border-top: 1px solid rgba(240, 240, 228, 0.16);
+}
+/* the wire draws itself over each step when it reaches the screen */
+.passo::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--lime);
+  transform-origin: left;
+}
+.tem-pecas .passo::before {
+  transform: scaleX(0);
+  transition: transform 1.2s var(--ease);
+}
+.tem-pecas .passo.entrou::before {
+  transform: scaleX(1);
+}
+.passo__img {
+  margin: 0 0 22px;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.passo__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.passo__cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.passo__icone {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--teal-500);
+  color: var(--white);
+  box-shadow: 0 0 0 6px rgba(47, 160, 132, 0.2);
+}
+.passo__num {
+  font: 500 13px/1 var(--f-mono);
+  color: rgba(240, 240, 228, 0.6);
+}
+.passo h3 {
+  margin-bottom: 16px;
+}
+.passo .ins-mov-n {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--teal-300);
+}
+.passo .ins-mov-t {
+  font-size: clamp(24px, 2.2vw, 32px);
+}
+@media (min-width: 1024px) {
+  .ins-sec.passos-sec {
+    padding: 48px clamp(20px, 3vw, 40px);
+  }
+  .passos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 64px);
+    padding: clamp(40px, 4vw, 64px);
   }
 }
 
