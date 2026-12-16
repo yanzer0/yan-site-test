@@ -6,7 +6,7 @@ import { Integracoes } from "@/components/institucional/Integracoes";
 import { Palco } from "@/components/institucional/Palco";
 import { Pecas } from "@/components/institucional/Pecas";
 import { Rolagem } from "@/components/institucional/Rolagem";
-import { Sala } from "@/components/institucional/Sala";
+import { Abertura, Pergunta } from "@/components/institucional/Abertura";
 import { Situacoes } from "@/components/institucional/Situacoes";
 import {
   CTA,
@@ -188,25 +188,27 @@ export default function InstitucionalPage() {
       </header>
 
       <main>
-        <Sala>
-          <div className="sala__hero">
-            <h1>IA trabalhando nos processos da sua empresa. Na ordem certa.</h1>
-            <p className="ins-apoio">
-              Primeiro a gente assiste o processo acontecer. Depois arruma. Só então a IA entra, numa tela só,
-              conectada ao que a empresa já usa. Esse caminho tem nome: Protocolo Catalisador.
+        <Abertura
+          prova={
+            <p className="ins-prova">
+              <span className="ins-definir">[DEFINIR: número]</span> empresas atendidas no Brasil e nos Estados
+              Unidos · indústria, revenda de veículos, advocacia, clínica, terceiro setor e comércio online
             </p>
-            <div className="ins-acoes">
-              <Botao />
-              <a className="ins-link" href="#protocolo">
-                Ver como funciona ↓
-              </a>
-            </div>
-          </div>
-          <p className="ins-prova">
-            <span className="ins-definir">[DEFINIR: número]</span> empresas atendidas no Brasil e nos Estados Unidos ·
-            indústria, revenda de veículos, advocacia, clínica, terceiro setor e comércio online
+          }
+        >
+          <h1>IA trabalhando nos processos da sua empresa. Na ordem certa.</h1>
+          <p className="ins-apoio">
+            Primeiro a gente assiste o processo acontecer. Depois arruma. Só então a IA entra, numa tela só,
+            conectada ao que a empresa já usa. Esse caminho tem nome: Protocolo Catalisador.
           </p>
-        </Sala>
+          <Pergunta />
+          <div className="ins-acoes">
+            <Botao />
+            <a className="ins-link" href="#protocolo">
+              Ver como funciona ↓
+            </a>
+          </div>
+        </Abertura>
 
         <section className="ins-sec ins-cena" data-marco="cena" data-tema="noite">
           <div className="fundo__arte cena__arte" data-arte="" aria-hidden="true">

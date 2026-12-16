@@ -1,6 +1,6 @@
 /*
  * The three library pieces of the institutional page, ported from the Profitize templates and re-skinned in v2:
- *   Room (Hook)    .sala, .cena__*   the opening is a room whose walls carry the noise of the operation
+ *   Sky (Ceru)     .ceu, .cena__*    the opening is a night landscape drawn in pixel cells
  *   Swarm (Kairo)  .enx, .ag, .cx    agents build movement 3 on screen
  *   Dawn (Trami)   .am               the panel rises from behind the canopy in movement 4
  *
@@ -9,14 +9,7 @@
  * Only transform and opacity animate.
  */
 
-.ins {
-  --sala-tinta: var(--teal-900);
-  --sala-papel: var(--paper);
-  --sala-destaque: var(--lime);
-  --sala-cinza: var(--teal-700);
-}
-
-/* ══════════ stretched type (shared by the room and the 22h07 scene) ══════════ */
+/* ══════════ stretched type (the 22h07 scene) ══════════ */
 .aj {
   position: relative;
   display: block;
@@ -43,7 +36,7 @@
   visibility: hidden;
 }
 .aj--destaque {
-  color: var(--sala-destaque);
+  color: var(--lime);
 }
 
 /* dot grid: the CSS draws it; with the gas running, the shader draws it and lights it under the cursor */
@@ -65,281 +58,192 @@
   pointer-events: none;
 }
 
-/* ══════════ the room (opening) ══════════ */
-.sala {
-  --p: 820px;
-  --d: 1040px;
-  position: relative;
-  z-index: 1;
-  background: var(--ink);
-}
-.sala__palco {
-  position: relative;
-  overflow: hidden;
-  background: var(--ink);
-}
-.sala__camera {
-  position: relative;
-}
-.parede {
-  overflow: hidden;
-  backface-visibility: hidden;
-  background: var(--ink);
-  color: var(--sala-papel);
-}
-/* flat (no JS, reduced motion): only the back wall, as an ordinary first screen */
-.parede:not(.parede--fundo) {
-  display: none;
-}
-.parede--fundo {
-  position: relative;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  background: var(--teal-900);
-}
 .fundo__arte {
   position: absolute;
   inset: 0;
   overflow: hidden;
 }
-.fundo__conteudo {
+
+/* ══════════ the sky (opening, Ceru) ══════════ */
+/* the shader prints the video with these eight tones (teal ramp of v2) and dissolves into --px-fundo, the colour of
+   the 22h07 scene below */
+.ceu {
+  --celula: 3;
+  --px-0: #f0f0e4;
+  --px-1: #c9e6d6;
+  --px-2: #3bd0a0;
+  --px-3: #2fa084;
+  --px-4: #1f6f5f;
+  --px-5: #143a31;
+  --px-6: #5f7f74;
+  --px-7: #0b2420;
+  --px-fundo: #143a31;
   position: relative;
   z-index: 1;
-  flex: 1 1 auto;
+  min-height: 100svh;
   display: grid;
   grid-template-rows: 1fr auto;
-  gap: 32px;
-  padding: 48px 20px 104px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--teal-900);
+}
+.ceu__fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+/* the canvas has the exact size of the cell grid (a bit larger than the box) and is enlarged without smoothing */
+.ceu__gl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.ceu.is-gl .ceu__gl {
+  opacity: 1;
+}
+/* the video only feeds the texture: behind, invisible (display none would stop Safari decoding it) */
+.ceu__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
   pointer-events: none;
 }
-.fundo__conteudo :is(a, button) {
-  pointer-events: auto;
-}
-.sala__hero {
+.ceu__miolo {
   align-self: center;
-  max-width: 820px;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 104px 20px 24px;
+  text-align: center;
 }
-.sala__hero h1 {
+.ceu h1 {
   margin: 0;
   font-family: var(--f-display);
   font-weight: 650;
-  font-size: clamp(38px, 6.2vw, 92px);
+  font-size: clamp(38px, 5.4vw, 80px);
   line-height: 0.98;
   letter-spacing: -0.035em;
   color: var(--warm);
   text-wrap: balance;
 }
-.sala__hero .ins-apoio {
-  max-width: 54ch;
-  margin-top: 24px;
+.ceu .ins-apoio {
+  max-width: 56ch;
+  margin: 22px auto 0;
+  text-wrap: balance;
 }
-.sala .ins-prova {
+/* the sky is busy under the small copy: a dark halo keeps it readable over the light clouds */
+.ceu :is(h1, .ins-apoio, .ins-link),
+.ceu .ins-prova {
+  text-shadow: 0 0 2px rgba(11, 36, 32, 0.9), 0 1px 14px rgba(11, 36, 32, 0.85);
+}
+/* the question box: hard corners, warm card, it only types (decorative) */
+.ceu__pergunta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(640px, 100%);
+  min-height: 92px;
+  margin-top: 36px;
+  padding: 18px 14px 14px 22px;
+  background: var(--warm);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 0 0 1px rgba(12, 12, 10, 0.08), 0 30px 60px -30px rgba(0, 13, 8, 0.7);
+}
+.ceu__demo {
+  align-self: flex-start;
   margin: 0;
+  font-family: var(--f-corpo);
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgba(12, 12, 10, 0.62);
+}
+.ceu__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  margin-left: 1px;
+  vertical-align: -0.2em;
+  background: var(--teal-700);
+  animation: ceu-caret 1s steps(1) infinite;
+}
+@keyframes ceu-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.ceu__enviar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  background: var(--lime);
+  color: var(--ink);
+}
+.ceu__enviar svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: square;
+}
+.ceu .ins-acoes {
+  justify-content: center;
+  margin-top: 22px;
+}
+.ceu .ins-prova {
+  margin: 0 auto;
   max-width: 70ch;
+  padding: 0 20px 28px;
   font-family: var(--f-mono);
   font-size: 12px;
   line-height: 1.6;
   letter-spacing: 0.02em;
-  color: rgba(240, 240, 228, 0.7);
+  text-align: center;
+  color: rgba(240, 240, 228, 0.78);
 }
-
-/* 3D: the stage sticks to the screen while the camera walks into the back wall (motion/sala.ts writes --p, --d,
-   --zoom-dist, the camera transform, the wall clips and the perspective origin). Wall sizes are "wall px": the
-   perspective is what shrinks what is far. */
-.tem-pecas .sala {
-  height: calc(100lvh + var(--zoom-dist, 115lvh));
+/* opening: the inline script (Abertura.tsx) hides the copy before the first paint and motion/ceu.ts lifts it; if
+   that never happens, this keyframe shows the copy anyway after 3 s */
+@keyframes ceu-mostra {
+  to {
+    opacity: 1;
+  }
 }
-.tem-pecas .sala__palco {
-  position: sticky;
-  top: 0;
-  height: 100lvh;
-  perspective: var(--p);
-}
-.tem-pecas .sala__camera {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-}
-.tem-pecas .parede {
-  position: absolute;
-}
-.tem-pecas .parede--fundo {
-  inset: 0;
-  min-height: 0;
-  transform: translateZ(calc(var(--d) * -1));
-}
-.tem-pecas .parede--teto,
-.tem-pecas .parede--chao,
-.tem-pecas .parede--esq,
-.tem-pecas .parede--dir {
-  display: grid;
-}
-.parede--teto {
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: var(--d);
-  transform-origin: 50% 0;
-  transform: rotateX(-90deg);
-  grid-template-rows: 1fr 1.55fr;
-  gap: calc(var(--d) * 0.012);
-}
-.parede--chao {
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: var(--d);
-  transform-origin: 50% 100%;
-  transform: rotateX(90deg);
-  grid-template-rows: repeat(4, 1fr);
-  gap: calc(var(--d) * 0.012);
-}
-.parede--esq {
-  left: 0;
-  top: 0;
-  width: var(--d);
-  height: 100%;
-  transform-origin: 0 50%;
-  transform: rotateY(90deg);
-}
-.parede--dir {
-  right: 0;
-  top: 0;
-  width: var(--d);
-  height: 100%;
-  transform-origin: 100% 50%;
-  transform: rotateY(-90deg);
-  grid-template-columns: 0.3fr 0.7fr;
-  gap: calc(var(--d) * 0.012);
-}
-/* back wall full: the side walls are off screen, stop painting them */
-.sala.is-cheia .parede:not(.parede--fundo) {
-  visibility: hidden;
-}
-
-.bloco {
-  position: relative;
-  overflow: hidden;
-}
-.bloco--tinta {
-  background: var(--sala-tinta);
-  color: var(--sala-papel);
-}
-.bloco--destaque {
-  background: var(--sala-destaque);
-  color: var(--ink);
-}
-.bloco--papel {
-  background: var(--sala-papel);
-  color: var(--sala-tinta);
-}
-.rotulos {
-  display: flex;
-  justify-content: space-between;
-  gap: 2em;
-  margin: 0;
-  font: 500 var(--rotulo, 22px) / 1 var(--f-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-}
-
-.teto__nome {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  padding: 18px 2.2% 2%;
-  --rotulo: 13px;
-}
-.teto__faixa {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  padding: 3.2% 2.6% 2.4%;
-  --rotulo: 21px;
-}
-.teto__linhas {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 3%;
-  padding-top: 2.2%;
-}
-
-.faixa {
-  overflow: hidden;
-}
-.faixa--destaque {
-  background: var(--sala-destaque);
-  color: var(--ink);
-}
-.faixa--cinza {
-  background: var(--sala-cinza);
-  color: var(--sala-papel);
-}
-.faixa--papel {
-  background: var(--sala-papel);
-  color: var(--sala-tinta);
-}
-.faixa--cinza-destaque {
-  background: var(--sala-cinza);
-  color: var(--sala-destaque);
-}
-
-.esq__bloco {
-  position: absolute;
-  inset: 0;
-  padding: 2.6% 2.4% 0;
-  --rotulo: 20px;
-}
-.esq__linhas {
-  position: absolute;
-  left: 3%;
-  right: 2.4%;
-  top: 10%;
-  bottom: 5%;
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 4%;
-}
-
-.dir__selos {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: calc(var(--d) * 0.012);
-}
-.selo {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  padding: 8% 7% 9%;
-  --rotulo: 19px;
-}
-.selo__linhas {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 6%;
-  padding-top: 14%;
-}
-.dir__frase-bloco {
-  padding: 3% 3.2%;
-  --rotulo: 17px;
-}
-.dir__frase {
-  position: absolute;
-  left: 4%;
-  right: 4%;
-  top: 14%;
-  bottom: 8%;
-  display: grid;
-  grid-template-rows: 1fr 1.25fr 1fr;
-  gap: 3%;
-}
-
 @media (min-width: 1024px) {
-  /* the room starts at the top of the screen, under the translucent nav */
-  .ins main > .sala:first-child {
+  /* the sky starts at the top of the screen, under the translucent nav */
+  .ins main > .ceu:first-child {
     margin-top: calc(var(--nav-h) * -1);
   }
-  .fundo__conteudo {
-    padding: calc(var(--nav-h) + 6vh) clamp(48px, 7vw, 120px) 5vh;
+  .ceu__miolo {
+    padding-top: calc(var(--nav-h) + 6vh);
+  }
+}
+@media (max-width: 760px) {
+  .ceu {
+    --celula: 2.67;
+  }
+  .ceu__miolo {
+    padding-top: 56px;
+  }
+  .ceu__pergunta {
+    min-height: 80px;
+    margin-top: 28px;
+    padding: 14px 10px 10px 16px;
+  }
+  .ceu__demo {
+    font-size: 16px;
   }
 }
 
