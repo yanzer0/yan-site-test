@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04]
-  stop_when: [AC-01, AC-02, AC-03, AC-04]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -42,6 +42,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-01: `/institucional` responde 200 com `noindex`, um H1 só e todo o texto da copy no HTML; testes em `tests/institucional` verdes.
 - AC-02: lint dos arquivos da rota e build de produção sem erro.
 - AC-03: prévia da Vercel com console sem erro e prints em 1440 e 375; nada rola para o lado no celular.
+- AC-05: a cena das 22h07 sem metade vazia no desktop e o carrossel das situações passando sozinho, 2 s por card, sem o menu de baixo, na prévia.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
 
 ## Evidência (16/12)
