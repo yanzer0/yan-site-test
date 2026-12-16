@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -25,7 +25,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09]
   stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09]
-  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08]
+  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
 
@@ -86,3 +86,5 @@ Evidência AC-08 (commits 7cdc71e e o fix seguinte): quadro fixo removido, cada 
 ## Rodada 7 (16/12 noite)
 
 Yan aprovou a abertura e do movimento 3 para baixo. Reprovou cena, causa, Protocolo, hoje, Mapear e Redesenhar (sem hierarquia, soltas, sem contexto) e escolheu a opção 1: seções do Ceru (manifesto, pesquisa, recursos e como), sem o carrossel.
+
+Evidência AC-09 (commit ec02188): cena como manifesto que acende palavra a palavra ao lado da conversa das 22h07, o dia em três cartões e o fecho forte, foto da cena removida; causa no painel do céu que rasga (shader do Ceru, noite rasgando no amanhecer) com os dois cartões empilhados, o cartão da ordem e os cinco movimentos acendendo conforme o rasgo abre; Protocolo e hoje em abas das quatro situações (rádios #sit-N seguem a fonte), trocando a cada 6 s com barra de tempo e parando no clique ou teclado, foto da situação e cartão do hoje (no celular o cartão vai para baixo da foto); Mapear e Redesenhar como painel de passos com fio que se desenha. Saíram o carrossel (Situacoes.tsx e o coverflow) e os quadros causa e hoje. Rótulos novos das abas: Pedidos, Conferência, Aprovação, Informação. Do movimento 3 para baixo sem mudança. Local 1440 e 375: 1 H1, sem rolagem lateral, zero travessão, console sem erro da página; abas trocaram de sit-1 para sit-3 em 7 s. Vitest 6/6, eslint 0 erros, build ok. Prévia success (https://yan-site-test-9qys8u48a-ybotossi-5702s-projects.vercel.app/institucional): noindex, 1 H1, frases da cena e da causa no HTML do servidor, sem carrossel.
