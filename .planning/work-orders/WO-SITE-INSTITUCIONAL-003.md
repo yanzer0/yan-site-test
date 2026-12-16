@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -47,6 +47,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-07: rodada 5 na prévia: topo da Taveira & Sodré no lugar da nav; abertura com mais contraste; carrossel que começa a girar ao entrar na tela, sem a legenda de arraste e sem abrir prévia no clique (clicar num card lateral traz ele para a frente); as frases soltas da lateral trocadas por ilustrações do Codex; o indicador dos cinco movimentos centrado e sem sobrepor o conteúdo; contraste da cena das 22h07; movimento 5 já no fundo claro, com texto e card de integrações no mesmo eixo centrado (uma das duas opções do Yan); fecho com a chamada final no estilo da Colina, em 1440 e 375.
 - AC-08: rodada 6 na prévia: nenhum vão vazio ao lado ou abaixo do texto (cena, Protocolo, hoje e movimentos); cada ilustração mora na própria seção e nunca aparece por trás do fundo de outra; a esteira de cartões com bolinhas sai e a conversa das 22h07 vira uma peça visual; menos parágrafos na cena e na causa, trocados por elementos visuais com o texto já aprovado; contraste do texto do movimento 4 sobre o horizonte, em 1440 e 375.
 - AC-09: rodada 7 na prévia: cena, causa, Protocolo com hoje, Mapear e Redesenhar refeitos com as seções do Ceru (manifesto que acende palavra a palavra, céu que rasga com a linha dos cinco movimentos, abas das situações trocando sozinhas e painel de passos); o carrossel sai e os rádios #sit-N continuam a fonte da situação; do movimento 3 para baixo sem mudança; 1440 e 375 sem vão, sem rolagem lateral, 1 H1, zero travessão.
+- AC-10: rodada 8 na prévia: cena centrada sem vão entre título, manifesto e conversa; cartões do dia refeitos com ícone e desfecho em destaque; fecho da cena centrado; Protocolo Catalisador com o nome em destaque, a trilha dos cinco movimentos e escolha de situação que diz o que muda; passos simétricos em painel claro da v2; seções de texto e imagem sem vão no meio; movimento 3 preenchido com agentes gerados no Codex; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
 
 ## Evidência (16/12)
@@ -88,3 +89,7 @@ Evidência AC-08 (commits 7cdc71e e o fix seguinte): quadro fixo removido, cada 
 Yan aprovou a abertura e do movimento 3 para baixo. Reprovou cena, causa, Protocolo, hoje, Mapear e Redesenhar (sem hierarquia, soltas, sem contexto) e escolheu a opção 1: seções do Ceru (manifesto, pesquisa, recursos e como), sem o carrossel.
 
 Evidência AC-09 (commit ec02188): cena como manifesto que acende palavra a palavra ao lado da conversa das 22h07, o dia em três cartões e o fecho forte, foto da cena removida; causa no painel do céu que rasga (shader do Ceru, noite rasgando no amanhecer) com os dois cartões empilhados, o cartão da ordem e os cinco movimentos acendendo conforme o rasgo abre; Protocolo e hoje em abas das quatro situações (rádios #sit-N seguem a fonte), trocando a cada 6 s com barra de tempo e parando no clique ou teclado, foto da situação e cartão do hoje (no celular o cartão vai para baixo da foto); Mapear e Redesenhar como painel de passos com fio que se desenha. Saíram o carrossel (Situacoes.tsx e o coverflow) e os quadros causa e hoje. Rótulos novos das abas: Pedidos, Conferência, Aprovação, Informação. Do movimento 3 para baixo sem mudança. Local 1440 e 375: 1 H1, sem rolagem lateral, zero travessão, console sem erro da página; abas trocaram de sit-1 para sit-3 em 7 s. Vitest 6/6, eslint 0 erros, build ok. Prévia success (https://yan-site-test-9qys8u48a-ybotossi-5702s-projects.vercel.app/institucional): noindex, 1 H1, frases da cena e da causa no HTML do servidor, sem carrossel.
+
+## Rodada 8 (16/12 noite)
+
+Yan com 8 prints: cartões do dia fracos; vãos na cena e texto do fecho solto à esquerda; texto à esquerda e imagem à direita com vão no meio (val); cartões dos passos com alturas diferentes e fundo escuro (pediu o claro da v2); movimento 3 aprovado mas vazio (agentes gerados no Codex, componentes da Profitize só com escolha dele); abas do Protocolo estranhas, o nome do Protocolo sem destaque e sem dizer o que muda ao trocar de situação.
