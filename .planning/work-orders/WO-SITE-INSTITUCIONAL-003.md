@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -48,6 +48,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-08: rodada 6 na prévia: nenhum vão vazio ao lado ou abaixo do texto (cena, Protocolo, hoje e movimentos); cada ilustração mora na própria seção e nunca aparece por trás do fundo de outra; a esteira de cartões com bolinhas sai e a conversa das 22h07 vira uma peça visual; menos parágrafos na cena e na causa, trocados por elementos visuais com o texto já aprovado; contraste do texto do movimento 4 sobre o horizonte, em 1440 e 375.
 - AC-09: rodada 7 na prévia: cena, causa, Protocolo com hoje, Mapear e Redesenhar refeitos com as seções do Ceru (manifesto que acende palavra a palavra, céu que rasga com a linha dos cinco movimentos, abas das situações trocando sozinhas e painel de passos); o carrossel sai e os rádios #sit-N continuam a fonte da situação; do movimento 3 para baixo sem mudança; 1440 e 375 sem vão, sem rolagem lateral, 1 H1, zero travessão.
 - AC-10: rodada 8 na prévia: cena centrada sem vão entre título, manifesto e conversa; cartões do dia refeitos com ícone e desfecho em destaque; fecho da cena centrado; Protocolo Catalisador com o nome em destaque, a trilha dos cinco movimentos e escolha de situação que diz o que muda; passos simétricos em painel claro da v2; seções de texto e imagem sem vão no meio; movimento 3 preenchido com agentes gerados no Codex; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
+- AC-11: rodada 9 na prévia: número de clientes ativos no lugar do marcador; logo com contraste; conversa das 22h07 como print de WhatsApp gerado no Codex, com o texto no HTML; Protocolo com o branco claro, trilha dos cinco movimentos refeita e a frase da escolha sem bolinha; sem os avisos de exemplo fictício; barra antiga dos movimentos de volta e centralizada; cartão do movimento 3 e telas de Mapear e Redesenhar refeitos; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
 
 ## Evidência (16/12)
@@ -95,3 +96,7 @@ Evidência AC-09 (commit ec02188): cena como manifesto que acende palavra a pala
 Yan com 8 prints: cartões do dia fracos; vãos na cena e texto do fecho solto à esquerda; texto à esquerda e imagem à direita com vão no meio (val); cartões dos passos com alturas diferentes e fundo escuro (pediu o claro da v2); movimento 3 aprovado mas vazio (agentes gerados no Codex, componentes da Profitize só com escolha dele); abas do Protocolo estranhas, o nome do Protocolo sem destaque e sem dizer o que muda ao trocar de situação.
 
 Evidência AC-10 (commit 1586cce): cena numa coluna centrada (título, manifesto e conversa lado a lado, dia, fecho centrado); cartões do dia com ilustração do Codex, texto e desfecho em destaque, mesma altura; cartões da causa com ilustração do Codex (empilhada no celular); Protocolo com o nome em display, a trilha dos cinco movimentos com a IA em lime e a escolha em 2 x 2 de cartões com ícone, rótulo e a fala, mais a frase nova "A situação que você escolher vira o exemplo dos cinco movimentos logo abaixo."; passos em painel claro (paper da v2) com subgrid, telas medidas no mesmo topo e fundo (222 a 336 px); val e movimento 3 em coluna centrada de 1200 px; seis agentes do Codex flutuando no movimento 3 (fila pequena no celular). Local 1680 e 375: 1 H1, sem rolagem lateral, zero travessão. Vitest 6/6, eslint 0 erros, build ok. Prévia success (https://yan-site-test-4grgavcy1-ybotossi-5702s-projects.vercel.app/institucional): noindex, 1 H1, frases no HTML do servidor, imagens novas respondem 200.
+
+## Rodada 9 (16/12 noite)
+
+Pedido do Yan em 9 prints: número real de clientes ativos (14, CRM), logo mais contrastado, conversa virando print de WhatsApp gerado no Codex com nomes fictícios, frase da escolha sem a bolinha, sem avisos de fictício, barra antiga dos movimentos centralizada, cartão do movimento 3, telas de Mapear e Redesenhar, branco do Protocolo e trilha dos movimentos.
