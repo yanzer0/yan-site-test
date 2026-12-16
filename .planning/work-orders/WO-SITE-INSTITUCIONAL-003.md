@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -45,6 +45,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-06: a abertura vira o céu em pixel da Ceru (shader, abertura em blocos, saída pela rolagem) com a copy aprovada da abertura, sem a sala, na prévia, em 1440 e 375.
 - AC-05: a cena das 22h07 sem metade vazia no desktop e o carrossel das situações passando sozinho, 2 s por card, sem o menu de baixo, na prévia.
 - AC-07: rodada 5 na prévia: topo da Taveira & Sodré no lugar da nav; abertura com mais contraste; carrossel que começa a girar ao entrar na tela, sem a legenda de arraste e sem abrir prévia no clique (clicar num card lateral traz ele para a frente); as frases soltas da lateral trocadas por ilustrações do Codex; o indicador dos cinco movimentos centrado e sem sobrepor o conteúdo; contraste da cena das 22h07; movimento 5 já no fundo claro, com texto e card de integrações no mesmo eixo centrado (uma das duas opções do Yan); fecho com a chamada final no estilo da Colina, em 1440 e 375.
+- AC-08: rodada 6 na prévia: nenhum vão vazio ao lado ou abaixo do texto (cena, Protocolo, hoje e movimentos); cada ilustração mora na própria seção e nunca aparece por trás do fundo de outra; a esteira de cartões com bolinhas sai e a conversa das 22h07 vira uma peça visual; menos parágrafos na cena e na causa, trocados por elementos visuais com o texto já aprovado; contraste do texto do movimento 4 sobre o horizonte, em 1440 e 375.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
 
 ## Evidência (16/12)
@@ -74,3 +75,7 @@ AC-06 conferido na prévia `7658fa9` (https://yan-site-test-p3g7qtz0j-ybotossi-5
 Pedido do Yan com 10 prints: trocar o menu por um da Profitize, contraste da abertura e da cena, carrossel sem atraso, sem legenda de arraste e sem prévia no clique, nada de frases soltas na lateral, indicador do Protocolo centrado, movimento 5 já claro, integrações ao lado do texto e uma chamada final dedicada. Cópias: topo da Taveira & Sodré e fecho da Colina, 1 cada (restam 8 de 15).
 
 AC-07 conferido. Local (dev, 1440 e 375): topo da Taveira transparente na abertura, vira barra e some ao descer; abertura e cena com véu escuro atrás do texto; carrossel gira 0,6 s depois de aparecer, clique no centro não abre nada e clique na lateral traz o card para a frente, legenda de arraste removida; palco de palavras removido e trocado por 5 ilustrações do Codex em quadro fixo (causa, hoje, m1, m2, val), sem quadro no carrossel; indicador numa linha centrada sob o topo (medido: 367 a 1057 px numa tela de 1425); m5 com papel próprio desde a entrada e texto centrado sobre o card; fecho da Colina com paisagem do Codex, painel de vidro, marca gigante atrás da colina e linha legal sem dado inventado. 1 H1, sem rolagem lateral em 375, zero travessão, console sem erro nesta carga. Testes 6/6, lint 0 erros, build ok. Prévia `8e12546` (https://yan-site-test-5basbadcx-ybotossi-5702s-projects.vercel.app/institucional): noindex, 1 H1, topo, 5 quadros e fecho no HTML, as 7 imagens respondem 200, console sem erro.
+
+## Rodada 6 (16/12 noite)
+
+Pedido do Yan com 7 prints: vãos vazios na cena, no Protocolo e no hoje; a imagem da causa surgindo por trás do fundo da cena; texto demais na causa; a esteira de cartões com bolinhas genérica e por cima da imagem; contraste do texto do movimento 4 no horizonte.
