@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -53,4 +53,8 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-04: barra removida; enxame preso no trilho (top 0 durante a rolagem) e montando conforme rola (1, 4, 7, 9 camadas, pronta só no fim); caixas alinhadas ao texto; amanhecer sem corte, com fundo e copa do Codex; movimento 5 com o card de integrações do Trami; seletor de situações com o Glassy Coverflow e quatro ilustrações do Codex; esteira (Profitize, cópia gasta) com as palavras da operação.
 - Limite: reduced-motion conferido pelo caminho do código (`Pecas.tsx` não inicia motion; integrações desenhadas paradas), não por emulação no navegador.
 - Causa do sticky que não prendia: o filho sticky fica preso à caixa de conteúdo do pai, e o trilho usava padding-bottom; virou um `::after` com a altura da pista.
+
+## Ajuste 16/12 tarde
+
+Pedido do Yan: a metade direita da cena das 22h07 vazia "não rola"; o carrossel das situações passa sozinho ao chegar na seção, 2 s por card, sem o menu de baixo. Feito: cena em duas colunas com ilustração do Codex (`public/institucional/cena/`), autoplay de 2 s ligado por IntersectionObserver, dock escondido. Testes 6/6, lint 0 erros, build ok. A troca da abertura espera a escolha do Yan entre Lavri, Bilda e Ceru.
 
