@@ -260,7 +260,6 @@ export default function InstitucionalPage() {
                 <Bot size={22} strokeWidth={1.6} aria-hidden="true" />
                 <h3>Um chatbot, um sistema novo, um assistente.</h3>
                 <p>Funcionou no começo e caiu em desuso.</p>
-                <p>Ela chegou antes de alguém olhar como o trabalho acontece de verdade.</p>
                 <p className="causa__golpe">Em cima de processo bagunçado, entrega bagunça mais rápido.</p>
               </article>
               <article className="causa__versao">
