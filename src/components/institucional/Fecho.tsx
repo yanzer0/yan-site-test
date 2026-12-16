@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
  * Closing call, from the ProfitizeBuild "Colina" template (section "rodape"): the landscape in full daylight ends the
  * night-to-day story, the closing copy sits on the calm sky, a glass panel carries the links and the giant Infuser
  * mark, and the front hill hides the foot of the mark. Landscape: Codex, day grade of the v2 palette.
+ * The front hill is served as the original WebP: the image optimizer may answer JPEG, which drops its alpha.
  * motion/fecho.ts only lifts the copy and raises the mark from behind the hill when the section arrives.
  */
 const LINKS = [
@@ -50,7 +51,7 @@ export function Fecho({ cta }: { cta: ReactNode }) {
       </footer>
 
       <div className="fim__frente" aria-hidden="true">
-        <Image src="/institucional/fecho/fim-frente.webp" alt="" width={1920} height={720} sizes="100vw" />
+        <Image src="/institucional/fecho/fim-frente.webp" alt="" width={1920} height={720} unoptimized />
       </div>
       <p className="fim__legal">© 2026 Infuser</p>
     </section>
