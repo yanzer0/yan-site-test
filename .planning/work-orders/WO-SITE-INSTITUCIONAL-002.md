@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-002
 created: 2026-12-16
 updated: 2026-12-16
-status: active
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -44,3 +44,10 @@ Fora: trocar a home, `/diagnostico`, outras seções, migração de SEO, merge d
 - AC-02: lint dos arquivos da rota e build de produção sem erro.
 - AC-03: prévia da Vercel com console sem erro e prints em 1440 e 375; nada rola para o lado no celular.
 - AC-04: animação em transform e opacity (o gás desenha num canvas), reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
+
+## Evidências (16/12/2026)
+
+- AC-01: `npx vitest run tests/institucional` 6/6; prévia com `noindex, nofollow` e 1 H1.
+- AC-02: `tsc` sem erro nos arquivos da rota, eslint limpo, `npm run build` verde (`/institucional` estática).
+- AC-03: prévia `https://yan-site-test-hjstfh0oi-ybotossi-5702s-projects.vercel.app/institucional` (commit 4397d4f) com console sem erro; prints em 1440 e 375 no build de produção local; `scrollWidth == clientWidth` em 375.
+- AC-04: movimento só em transform e opacity (gás em canvas); sem JS ou com reduced-motion a `.tem-pecas` não entra e tudo abre plano; PR 2 atualizado, rascunho, sem merge.
