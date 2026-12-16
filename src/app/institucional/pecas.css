@@ -1,0 +1,937 @@
+/*
+ * The three library pieces of the institutional page, ported from the Profitize templates and re-skinned in v2:
+ *   Room (Hook)    .sala, .cena__*   the opening is a room whose walls carry the noise of the operation
+ *   Swarm (Kairo)  .enx, .ag, .cx    agents build movement 3 on screen
+ *   Dawn (Trami)   .am               the panel rises from behind the canopy in movement 4
+ *
+ * Everything here is gated by .tem-pecas, which Pecas.tsx adds only when JavaScript runs and the reader does not
+ * ask for reduced motion. Without it each piece renders flat and complete: the text is the same server HTML.
+ * Only transform and opacity animate.
+ */
+
+.ins {
+  --sala-tinta: var(--teal-900);
+  --sala-papel: var(--paper);
+  --sala-destaque: var(--lime);
+  --sala-cinza: var(--teal-700);
+}
+
+/* ══════════ stretched type (shared by the room and the 22h07 scene) ══════════ */
+.aj {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+}
+.aj__t {
+  display: block;
+  white-space: nowrap;
+  font-family: var(--f-corpo);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+.tem-pecas .aj__t {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 100px;
+  transform-origin: 0 0;
+}
+.tem-pecas .aj:not(.is-ajustado) .aj__t {
+  visibility: hidden;
+}
+.aj--destaque {
+  color: var(--sala-destaque);
+}
+
+/* dot grid: the CSS draws it; with the gas running, the shader draws it and lights it under the cursor */
+.fundo__arte {
+  --ponto: #1f6f5f;
+  --destaque: #c6ff34;
+  background-image: radial-gradient(circle at 50% 50%, var(--ponto) 0 1.05px, transparent 1.35px);
+  background-size: 7px 7px;
+  background-position: center;
+}
+.fundo__arte.is-gas {
+  background-image: none;
+}
+.campo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ══════════ the room (opening) ══════════ */
+.sala {
+  --p: 820px;
+  --d: 1040px;
+  position: relative;
+  z-index: 1;
+  background: var(--ink);
+}
+.sala__palco {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+}
+.sala__camera {
+  position: relative;
+}
+.parede {
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: var(--ink);
+  color: var(--sala-papel);
+}
+/* flat (no JS, reduced motion): only the back wall, as an ordinary first screen */
+.parede:not(.parede--fundo) {
+  display: none;
+}
+.parede--fundo {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--teal-900);
+}
+.fundo__arte {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.fundo__conteudo {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 32px;
+  padding: 48px 20px 104px;
+  pointer-events: none;
+}
+.fundo__conteudo :is(a, button) {
+  pointer-events: auto;
+}
+.sala__hero {
+  align-self: center;
+  max-width: 820px;
+}
+.sala__hero h1 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 650;
+  font-size: clamp(38px, 6.2vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--warm);
+  text-wrap: balance;
+}
+.sala__hero .ins-apoio {
+  max-width: 54ch;
+  margin-top: 24px;
+}
+.sala .ins-prova {
+  margin: 0;
+  max-width: 70ch;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: rgba(240, 240, 228, 0.7);
+}
+
+/* 3D: the stage sticks to the screen while the camera walks into the back wall (motion/sala.ts writes --p, --d,
+   --zoom-dist, the camera transform, the wall clips and the perspective origin). Wall sizes are "wall px": the
+   perspective is what shrinks what is far. */
+.tem-pecas .sala {
+  height: calc(100lvh + var(--zoom-dist, 115lvh));
+}
+.tem-pecas .sala__palco {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  perspective: var(--p);
+}
+.tem-pecas .sala__camera {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.tem-pecas .parede {
+  position: absolute;
+}
+.tem-pecas .parede--fundo {
+  inset: 0;
+  min-height: 0;
+  transform: translateZ(calc(var(--d) * -1));
+}
+.tem-pecas .parede--teto,
+.tem-pecas .parede--chao,
+.tem-pecas .parede--esq,
+.tem-pecas .parede--dir {
+  display: grid;
+}
+.parede--teto {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: var(--d);
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+  grid-template-rows: 1fr 1.55fr;
+  gap: calc(var(--d) * 0.012);
+}
+.parede--chao {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--d);
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+  grid-template-rows: repeat(4, 1fr);
+  gap: calc(var(--d) * 0.012);
+}
+.parede--esq {
+  left: 0;
+  top: 0;
+  width: var(--d);
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+.parede--dir {
+  right: 0;
+  top: 0;
+  width: var(--d);
+  height: 100%;
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+  grid-template-columns: 0.3fr 0.7fr;
+  gap: calc(var(--d) * 0.012);
+}
+/* back wall full: the side walls are off screen, stop painting them */
+.sala.is-cheia .parede:not(.parede--fundo) {
+  visibility: hidden;
+}
+
+.bloco {
+  position: relative;
+  overflow: hidden;
+}
+.bloco--tinta {
+  background: var(--sala-tinta);
+  color: var(--sala-papel);
+}
+.bloco--destaque {
+  background: var(--sala-destaque);
+  color: var(--ink);
+}
+.bloco--papel {
+  background: var(--sala-papel);
+  color: var(--sala-tinta);
+}
+.rotulos {
+  display: flex;
+  justify-content: space-between;
+  gap: 2em;
+  margin: 0;
+  font: 500 var(--rotulo, 22px) / 1 var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.teto__nome {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 18px 2.2% 2%;
+  --rotulo: 13px;
+}
+.teto__faixa {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 3.2% 2.6% 2.4%;
+  --rotulo: 21px;
+}
+.teto__linhas {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 3%;
+  padding-top: 2.2%;
+}
+
+.faixa {
+  overflow: hidden;
+}
+.faixa--destaque {
+  background: var(--sala-destaque);
+  color: var(--ink);
+}
+.faixa--cinza {
+  background: var(--sala-cinza);
+  color: var(--sala-papel);
+}
+.faixa--papel {
+  background: var(--sala-papel);
+  color: var(--sala-tinta);
+}
+.faixa--cinza-destaque {
+  background: var(--sala-cinza);
+  color: var(--sala-destaque);
+}
+
+.esq__bloco {
+  position: absolute;
+  inset: 0;
+  padding: 2.6% 2.4% 0;
+  --rotulo: 20px;
+}
+.esq__linhas {
+  position: absolute;
+  left: 3%;
+  right: 2.4%;
+  top: 10%;
+  bottom: 5%;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 4%;
+}
+
+.dir__selos {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: calc(var(--d) * 0.012);
+}
+.selo {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 8% 7% 9%;
+  --rotulo: 19px;
+}
+.selo__linhas {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 6%;
+  padding-top: 14%;
+}
+.dir__frase-bloco {
+  padding: 3% 3.2%;
+  --rotulo: 17px;
+}
+.dir__frase {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 14%;
+  bottom: 8%;
+  display: grid;
+  grid-template-rows: 1fr 1.25fr 1fr;
+  gap: 3%;
+}
+
+@media (min-width: 1024px) {
+  /* the room starts at the top of the screen, under the translucent nav */
+  .ins main > .sala:first-child {
+    margin-top: calc(var(--nav-h) * -1);
+  }
+  .fundo__conteudo {
+    padding: calc(var(--nav-h) + 6vh) clamp(48px, 7vw, 120px) 5vh;
+  }
+}
+
+/* ══════════ 22h07 scene ══════════ */
+.ins-cena {
+  position: relative;
+  overflow: hidden;
+  background: var(--teal-900);
+}
+.ins-cena .cena__arte {
+  --ponto: #1f6f5f;
+  z-index: 0;
+}
+.ins-cena > :not(.cena__arte) {
+  position: relative;
+  z-index: 1;
+}
+.cena__titulo {
+  margin: 0 0 32px;
+  padding: 0 20px;
+  font-family: var(--f-display);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--warm);
+}
+.cena__hora .aj__t {
+  color: var(--lime);
+  text-transform: none;
+}
+.ins:not(.tem-pecas) .cena__hora .aj__t {
+  font-size: clamp(88px, 24vw, 340px);
+  line-height: 0.9;
+}
+.cena__dia {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(28px, 4vw, 56px);
+}
+.tem-pecas .cena__hora {
+  width: 100%;
+  aspect-ratio: 2.9;
+}
+@media (min-width: 1024px) {
+  .ins-cena {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+  }
+  .cena__titulo {
+    padding: 0 clamp(32px, 5vw, 80px);
+  }
+}
+
+/* nav and CTA stay on top of every piece; on phones the nav follows the reader too */
+.ins .ins-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.ins .ins-cta-fixo {
+  z-index: 20;
+}
+@media (min-width: 1024px) {
+  .ins .ins-nav {
+    position: fixed;
+  }
+}
+
+/* the old right-half stage steps aside while a library piece owns the screen */
+.ins-palco--fixo {
+  transition: opacity var(--dur) var(--ease);
+}
+.ins-palco--fixo:is([data-estado="abertura"], [data-estado="cena"], [data-estado="m3"], [data-estado="m4"]) {
+  opacity: 0;
+}
+@media (min-width: 1024px) {
+  .ins-ind-wrap {
+    z-index: 6;
+  }
+}
+
+/* ══════════ swarm (movement 3) ══════════ */
+.enx {
+  --sel: var(--lime);
+  --sel-etiqueta: var(--ink);
+  --marcador: rgba(240, 240, 228, 0.1);
+  --marcador-grande: rgba(240, 240, 228, 0.07);
+  position: relative;
+  overflow: clip;
+}
+.enx__grade {
+  display: grid;
+  gap: 28px;
+  width: 100%;
+}
+.enx .ins-tela {
+  margin-top: 0;
+  padding: 28px 26px;
+  border-radius: 16px;
+  font-size: 18px;
+}
+.ins .enx .ins-tela p {
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.45;
+}
+@media (min-width: 1024px) {
+  .enx__grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(40px, 6vw, 96px);
+    padding: 0 clamp(32px, 5vw, 80px);
+  }
+  .enx .ins-tela {
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    padding: 40px;
+  }
+}
+
+/* while the section builds, what is not built yet is invisible but in place: the agents measure the final layout */
+.enx.monta [data-camada]:not(.c-pronta):not(.c-viva):not(:has([data-camada])),
+.enx.monta [data-camada="texto"]:not(.c-pronta):not(.c-viva) {
+  opacity: 0;
+}
+/* a layer with layers inside (the screen box): only its fill and border wait */
+.enx.monta [data-camada]:not(.c-pronta):has([data-camada]) {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.enx.monta [data-camada]:has([data-camada]) {
+  transition:
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+.enx.monta [data-camada="titulo"].c-viva .letra {
+  opacity: 0;
+}
+.enx .ch {
+  opacity: 0;
+}
+.enx .ch.on {
+  opacity: 1;
+}
+
+.enx__palco {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: clip;
+  pointer-events: none;
+}
+.ag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.ag svg {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  max-width: none;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgba(12, 12, 10, 0.6));
+}
+.ag__seta {
+  left: -3.6px;
+  top: -2.4px;
+}
+.ag__seta path {
+  fill: var(--c);
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.ag__mira,
+.ag__ibeam {
+  left: -10px;
+  top: -10px;
+  display: none;
+}
+.ag__mira path {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.ag__mira path.f {
+  stroke: var(--ink);
+  stroke-width: 4.8;
+}
+.ag__ibeam path {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.ag__ibeam path.f {
+  stroke: rgba(12, 12, 10, 0.75);
+  stroke-width: 3.8;
+}
+.ag.is-mira .ag__seta,
+.ag.is-texto .ag__seta {
+  display: none;
+}
+.ag.is-mira .ag__mira,
+.ag.is-texto .ag__ibeam {
+  display: block;
+}
+.clique {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 1.5px solid var(--c);
+  border-radius: 50%;
+}
+.cx {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 1px solid var(--sel);
+}
+.cx__fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--marcador);
+  opacity: 0;
+}
+.cx__fill--grande {
+  background: var(--marcador-grande);
+}
+.cx__fill svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: rgba(240, 240, 228, 0.5);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cx__h {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--white);
+  border: 1px solid var(--sel);
+  opacity: 0;
+}
+.cx__h:nth-of-type(1) {
+  left: -3.5px;
+  top: -3.5px;
+}
+.cx__h:nth-of-type(2) {
+  right: -3.5px;
+  top: -3.5px;
+}
+.cx__h:nth-of-type(3) {
+  left: -3.5px;
+  bottom: -3.5px;
+}
+.cx__h:nth-of-type(4) {
+  right: -3.5px;
+  bottom: -3.5px;
+}
+.cx.fixa .cx__h {
+  opacity: 1;
+}
+.cx__tam {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: 3px 5px;
+  border-radius: 3px;
+  background: var(--sel-etiqueta);
+  color: var(--lime);
+  font: 500 11px / 1 var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cx.digitando .cx__tam,
+.cx.digitando .cx__h,
+.cx.sem-medida .cx__tam {
+  opacity: 0;
+}
+.caret {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  background: var(--lime);
+  animation: enx-caret 0.9s steps(1) infinite;
+}
+@keyframes enx-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.guia {
+  position: absolute;
+  background: var(--teal-300);
+}
+
+/* the agents bar: tool chrome, inside the section, bottom centre */
+.enx__barra {
+  display: none;
+}
+.enx.monta .enx__barra {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 42px;
+  padding: 0 5px 0 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(240, 240, 228, 0.12);
+  background: rgba(12, 12, 10, 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font: 500 12px / 1 var(--f-mono);
+  color: rgba(240, 240, 228, 0.72);
+  white-space: nowrap;
+}
+.enx__barra b {
+  color: var(--warm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.enx__bolas {
+  display: flex;
+  padding-left: 6px;
+}
+.enx__bolas i {
+  width: 16px;
+  height: 16px;
+  margin-left: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--c);
+}
+.enx__camadas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.enx__prog {
+  position: relative;
+  display: block;
+  width: 56px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(240, 240, 228, 0.12);
+  overflow: hidden;
+}
+.enx__prog > i {
+  position: absolute;
+  inset: 0;
+  background: var(--lime);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.enx__estado {
+  display: none;
+}
+.enx__barra.is-pronta .enx__estado {
+  display: inline;
+  color: var(--warm);
+}
+.enx__barra.is-pronta .enx__camadas {
+  display: none;
+}
+.enx__refazer {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-left: 1px solid rgba(240, 240, 228, 0.12);
+  border-radius: 0 9px 9px 0;
+  background: transparent;
+  color: var(--lime);
+  font: inherit;
+  cursor: pointer;
+}
+.enx__refazer:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .enx__refazer:hover {
+    background: rgba(198, 255, 52, 0.1);
+  }
+}
+@media (max-width: 760px) {
+  .enx.monta .enx__barra {
+    bottom: 88px;
+    gap: 10px;
+  }
+  .enx__bolas {
+    display: none;
+  }
+}
+
+/* ══════════ dawn (movement 4) ══════════
+   --hu is 1 design px of a 1440 x 880 screen and follows the limiting side. The landscape fills the width; its top
+   comes from the canopy crest (the valley is 373 design px below the top of the panel), so canopy and panel keep
+   the same relation at any width. */
+.ins-mov.am {
+  --hu: min(calc(100vw / 1440), calc(100svh / 880));
+  --palco-h: calc(100vw * 941 / 1672);
+  --painel-topo: calc(var(--hu) * 532);
+  --crista: calc(var(--painel-topo) + var(--hu) * 373);
+  --palco-topo: calc(var(--crista) - var(--palco-h) * 0.6854);
+  position: relative;
+  display: block;
+  min-height: 0;
+  height: calc(var(--palco-topo) + var(--palco-h));
+  padding: 0;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--teal-900);
+  color: var(--warm);
+}
+.am__camada {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.am__fundo {
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    var(--teal-900) 0%,
+    var(--teal-700) 22%,
+    #151927 var(--palco-topo),
+    #151927 100%
+  );
+}
+.am__palco {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: var(--palco-topo);
+  height: var(--palco-h);
+}
+.am__paisagem {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 16%);
+}
+.am__painel {
+  z-index: 2;
+  pointer-events: none;
+}
+.am__painel-sobe {
+  position: absolute;
+  left: 50%;
+  top: var(--painel-topo);
+  width: calc(var(--hu) * 1040);
+  margin-left: calc(var(--hu) * -520);
+  pointer-events: auto;
+}
+/* the panel is born behind the canopy: 330 design px lower (only its tip in the valley), then it rises */
+.tem-pecas .am__painel-sobe {
+  transform: translateY(calc(var(--hu) * 330));
+  opacity: 0;
+}
+.tem-pecas .am.entrou .am__painel-sobe {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 2.1s var(--ease) 0.3s,
+    opacity 0.35s linear 0.3s;
+}
+.am__copa {
+  z-index: 4;
+  pointer-events: none;
+}
+.am__copa-img {
+  position: absolute;
+  left: 0;
+  top: 54.84%;
+  width: 100%;
+  height: 45.16%;
+}
+/* the foot of the scene always ends in the paper of the next movement */
+.ins-mov.am::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 5;
+  height: calc(var(--hu) * 140);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(238, 244, 239, 0) 0%, rgba(238, 244, 239, 0.7) 55%, var(--paper) 100%);
+}
+.am__texto {
+  position: relative;
+  z-index: 3;
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: calc(var(--hu) * 120) 20px 0;
+}
+.ins .am__texto p {
+  max-width: 58ch;
+  text-wrap: balance;
+}
+.am__janela {
+  overflow: hidden;
+  border-radius: calc(var(--hu) * 18);
+  border: 1px solid rgba(240, 240, 228, 0.16);
+  background: rgba(12, 12, 10, 0.88);
+  box-shadow: 0 30px 80px rgba(12, 12, 10, 0.45);
+}
+.am__janela-barra {
+  margin: 0;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(240, 240, 228, 0.1);
+  font: 500 12px / 1 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.am__corpo {
+  display: grid;
+  gap: 18px;
+  padding: calc(var(--hu) * 28);
+  min-height: calc(var(--hu) * 420);
+  align-content: start;
+}
+.am .ins-tela {
+  margin-top: 0;
+}
+.am__marcador {
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--hu) * 260);
+  margin: 0;
+  padding: 24px;
+  border: 1.5px dashed rgba(198, 255, 52, 0.45);
+  border-radius: 12px;
+  font: 500 13px / 1.5 var(--f-mono);
+  text-align: center;
+  color: rgba(240, 240, 228, 0.75);
+}
+
+@media (max-width: 760px) {
+  .ins-mov.am {
+    --hu: calc(100vw / 390);
+    --palco-h: calc(var(--hu) * 640);
+    --painel-topo: calc(var(--hu) * 574);
+    --crista: calc(var(--painel-topo) + var(--hu) * 190);
+    --palco-topo: calc(var(--crista) - var(--palco-h) * 0.6854);
+  }
+  .am__palco {
+    left: 50%;
+    width: calc(var(--palco-h) * 1672 / 941);
+    margin-left: calc(var(--palco-h) * -836 / 941);
+  }
+  .am__texto {
+    padding-top: calc(var(--hu) * 72);
+  }
+  .am__painel-sobe {
+    left: 0;
+    width: calc(100vw - 40px);
+    margin-left: 20px;
+  }
+}
+
+/* reduced motion: every piece shows its final state, nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  .am__camada,
+  .am__texto {
+    transform: none !important;
+  }
+}

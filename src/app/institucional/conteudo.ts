@@ -35,7 +35,7 @@ export const TEMA_DO_MARCO: Record<Marco, Tema> = {
   m1: "noite",
   m2: "noite",
   m3: "aurora",
-  m4: "dia",
+  m4: "aurora",
   m5: "dia",
   val: "dia",
   resto: "dia",

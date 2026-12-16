@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 import { Palco } from "@/components/institucional/Palco";
+import { Pecas } from "@/components/institucional/Pecas";
 import { Rolagem } from "@/components/institucional/Rolagem";
+import { Sala } from "@/components/institucional/Sala";
 import {
   CTA,
   CTA_HREF,
   MOVIMENTOS,
   SITUACOES,
   TEMA_DO_MARCO,
+  type Movimento,
   type Passo,
 } from "./conteudo";
 import "./institucional.css";
+import "./pecas.css";
 
 /**
  * Institutional site, slice 1: navigation, opening, the 22h07 scene, the cause
@@ -40,16 +45,131 @@ function Botao() {
   );
 }
 
-/** What the example screen shows at this step, one paragraph per situation. */
-function Tela({ passo }: { passo: Passo }) {
+/**
+ * What the example screen shows at this step, one paragraph per situation.
+ * `montada` marks it as layers for the swarm in movement 3 (the box is born out of place and an agent drags it in).
+ */
+function Tela({ passo, montada = false }: { passo: Passo; montada?: boolean }) {
   return (
-    <div className="ins-tela">
+    <div
+      className="ins-tela"
+      data-camada={montada ? "bloco" : undefined}
+      data-ajusta={montada ? "70,34" : undefined}
+    >
       {SITUACOES.map((s) => (
-        <p key={s.id} data-sit={s.id}>
+        <p key={s.id} data-sit={s.id} data-camada={montada ? "texto" : undefined}>
           {s.tela[passo]}
         </p>
       ))}
     </div>
+  );
+}
+
+/** Movement 3 as the Kairo swarm: agents build the section on screen (motion/enxame.ts). */
+function Enxame({ m }: { m: Movimento }) {
+  return (
+    <article className="ins-sec ins-mov enx" data-marco={m.passo} data-tema={TEMA_DO_MARCO[m.passo]} data-enxame="">
+      <div className="enx__grade">
+        <div className="enx__texto">
+          <h3>
+            <span className="ins-mov-n" data-camada="texto">
+              {m.numero}. {m.nome}
+            </span>
+            <span className="ins-mov-t" data-camada="titulo">
+              {m.titulo}
+            </span>
+          </h3>
+          <p data-camada="texto">{m.texto}</p>
+          <p className="ins-recebe" data-camada="texto">
+            <strong>O que você recebe:</strong> {m.recebe}
+          </p>
+        </div>
+        <Tela passo={m.passo} montada />
+      </div>
+      <div className="enx__palco" data-enxame-palco="" aria-hidden="true" />
+      <div className="enx__barra" data-barra="">
+        <span className="enx__bolas" data-bolas="" aria-hidden="true" />
+        <span aria-hidden="true">
+          <b data-n="">0</b> agentes
+        </span>
+        <span className="enx__camadas" aria-hidden="true">
+          camadas <b data-c="">0</b>/<b data-t="">0</b>
+          <i className="enx__prog">
+            <i data-prog="" />
+          </i>
+        </span>
+        <span className="enx__estado" data-estado="">
+          Esperando a seção
+        </span>
+        <button type="button" className="enx__refazer" data-refazer="">
+          Montar de novo
+        </button>
+      </div>
+    </article>
+  );
+}
+
+/**
+ * Movement 4 as the Trami dawn: the panel rises from behind the canopy (motion/amanhecer.ts). The panel is a labelled
+ * placeholder until there is a real capture of the Painel OS demo environment. Landscape: Trami library images,
+ * provisional.
+ */
+function Amanhecer({ m }: { m: Movimento }) {
+  return (
+    <article className="ins-mov am" data-marco={m.passo} data-tema={TEMA_DO_MARCO[m.passo]} data-amanhecer="">
+      <div className="am__camada am__fundo" data-am="fundo" aria-hidden="true">
+        <div className="am__palco">
+          <Image
+            className="am__paisagem"
+            src="/institucional/amanhecer/hero-fundo.webp"
+            alt=""
+            width={1672}
+            height={941}
+            sizes="(max-width: 760px) 1100px, 100vw"
+          />
+        </div>
+      </div>
+
+      <div className="am__texto" data-am="texto">
+        <h3>
+          <span className="ins-mov-n">
+            {m.numero}. {m.nome}
+          </span>
+          <span className="ins-mov-t">{m.titulo}</span>
+        </h3>
+        <p>{m.texto}</p>
+        <p className="ins-recebe">
+          <strong>O que você recebe:</strong> {m.recebe}
+        </p>
+      </div>
+
+      <div className="am__camada am__painel" data-am="painel">
+        <div className="am__painel-sobe">
+          <div className="am__janela">
+            <p className="am__janela-barra">Painel OS</p>
+            <div className="am__corpo">
+              <Tela passo={m.passo} />
+              <p className="am__marcador">
+                Captura real do Painel OS, no ambiente de demonstração: a fila do processo de exemplo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="am__camada am__copa" data-am="copa" aria-hidden="true">
+        <div className="am__palco">
+          <Image
+            className="am__copa-img"
+            src="/institucional/amanhecer/hero-copa.webp"
+            alt=""
+            width={1672}
+            height={425}
+            sizes="(max-width: 760px) 1100px, 100vw"
+          />
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -78,8 +198,8 @@ export default function InstitucionalPage() {
       </header>
 
       <main>
-        <section id="topo" className="ins-sec ins-abertura" data-marco="abertura" data-tema="noite">
-          <div className="ins-col">
+        <Sala>
+          <div className="sala__hero">
             <h1>IA trabalhando nos processos da sua empresa. Na ordem certa.</h1>
             <p className="ins-apoio">
               Primeiro a gente assiste o processo acontecer. Depois arruma. Só então a IA entra, numa tela só,
@@ -92,18 +212,23 @@ export default function InstitucionalPage() {
               </a>
             </div>
           </div>
-          <Palco estado="abertura" variante="inline" />
-          <p className="ins-col ins-prova">
+          <p className="ins-prova">
             <span className="ins-definir">[DEFINIR: número]</span> empresas atendidas no Brasil e nos Estados Unidos ·
             indústria, revenda de veículos, advocacia, clínica, terceiro setor e comércio online
           </p>
-        </section>
+        </Sala>
 
         <section className="ins-sec ins-cena" data-marco="cena" data-tema="noite">
+          <div className="fundo__arte cena__arte" data-arte="" aria-hidden="true">
+            <canvas className="campo" data-campo="" />
+          </div>
+          <h2 className="cena__titulo">
+            <span className="aj cena__hora" data-ajuste="" data-enche="0.92">
+              <span className="aj__t">22h07</span>
+            </span>{" "}
+            <span className="cena__dia">de uma terça-feira.</span>
+          </h2>
           <div className="ins-col">
-            <h2>
-              <span className="ins-hora">22h07</span> de uma terça-feira.
-            </h2>
             <p>
               Você pergunta no grupo quanto a empresa fechou hoje. Três pessoas abrem quatro sistemas e voltam com dois
               números diferentes.
@@ -118,7 +243,6 @@ export default function InstitucionalPage() {
             </p>
             <p>Funciona, até alguém sair de férias. Ou sair de vez.</p>
           </div>
-          <Palco estado="cena" variante="inline" />
         </section>
 
         <section className="ins-sec ins-causa" data-marco="causa" data-tema="noite">
@@ -190,7 +314,12 @@ export default function InstitucionalPage() {
               </div>
             </article>
 
-            {MOVIMENTOS.map((m) => (
+            {MOVIMENTOS.map((m) =>
+              m.passo === "m3" ? (
+                <Enxame key={m.passo} m={m} />
+              ) : m.passo === "m4" ? (
+                <Amanhecer key={m.passo} m={m} />
+              ) : (
               <article
                 key={m.passo}
                 className="ins-sec ins-mov"
@@ -212,7 +341,8 @@ export default function InstitucionalPage() {
                 </div>
                 <Palco estado={m.passo} variante="inline" />
               </article>
-            ))}
+              ),
+            )}
 
             <article className="ins-sec ins-mov" data-marco="val" data-tema="dia">
               <div className="ins-col">
@@ -256,6 +386,7 @@ export default function InstitucionalPage() {
         <Botao />
       </div>
       <Rolagem />
+      <Pecas />
     </div>
   );
 }
