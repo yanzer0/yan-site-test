@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -25,7 +25,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05]
   stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05]
-  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04]
+  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
 
@@ -59,3 +59,4 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 
 Pedido do Yan: a metade direita da cena das 22h07 vazia "não rola"; o carrossel das situações passa sozinho ao chegar na seção, 2 s por card, sem o menu de baixo. Feito: cena em duas colunas com ilustração do Codex (`public/institucional/cena/`), autoplay de 2 s ligado por IntersectionObserver, dock escondido. Testes 6/6, lint 0 erros, build ok. A troca da abertura espera a escolha do Yan entre Lavri, Bilda e Ceru.
 
+AC-05 conferido na prévia `a64fea9` (https://yan-site-test-k9doohm8f-ybotossi-5702s-projects.vercel.app/institucional): ilustração da cena carrega, carrossel troca a cada 2 s e marca a situação, dock escondido, console sem erro.
