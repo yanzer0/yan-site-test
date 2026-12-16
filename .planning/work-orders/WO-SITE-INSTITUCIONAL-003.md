@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -25,7 +25,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06]
   stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06]
-  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05]
+  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
 
@@ -65,3 +65,5 @@ AC-05 conferido na prévia `a64fea9` (https://yan-site-test-k9doohm8f-ybotossi-5
 ## Ajuste 16/12 noite
 
 Yan escolheu a Ceru para a abertura. Pegar a Ceru custou 1 cópia (restam 10 de 15).
+
+AC-06 conferido na prévia `7658fa9` (https://yan-site-test-p3g7qtz0j-ybotossi-5702s-projects.vercel.app/institucional): céu em pixel com WebGL, vídeo tocando, 1 H1, noindex, sem rolagem lateral, console sem erro; 375 conferido no local. Testes 6/6, lint 0 erros, build ok. Vídeo e pôster do céu são os da demo da Ceru, recoloridos pelo shader.
