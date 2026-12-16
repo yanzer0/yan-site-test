@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -44,6 +44,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-03: prévia da Vercel com console sem erro e prints em 1440 e 375; nada rola para o lado no celular.
 - AC-06: a abertura vira o céu em pixel da Ceru (shader, abertura em blocos, saída pela rolagem) com a copy aprovada da abertura, sem a sala, na prévia, em 1440 e 375.
 - AC-05: a cena das 22h07 sem metade vazia no desktop e o carrossel das situações passando sozinho, 2 s por card, sem o menu de baixo, na prévia.
+- AC-07: rodada 5 na prévia: topo da Taveira & Sodré no lugar da nav; abertura com mais contraste; carrossel que começa a girar ao entrar na tela, sem a legenda de arraste e sem abrir prévia no clique (clicar num card lateral traz ele para a frente); as frases soltas da lateral trocadas por ilustrações do Codex; o indicador dos cinco movimentos centrado e sem sobrepor o conteúdo; contraste da cena das 22h07; movimento 5 já no fundo claro, com o card de integrações ao lado do texto; fecho com a chamada final no estilo da Colina, em 1440 e 375.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
 
 ## Evidência (16/12)
@@ -67,3 +68,7 @@ AC-05 conferido na prévia `a64fea9` (https://yan-site-test-k9doohm8f-ybotossi-5
 Yan escolheu a Ceru para a abertura. Pegar a Ceru custou 1 cópia (restam 10 de 15).
 
 AC-06 conferido na prévia `7658fa9` (https://yan-site-test-p3g7qtz0j-ybotossi-5702s-projects.vercel.app/institucional): céu em pixel com WebGL, vídeo tocando, 1 H1, noindex, sem rolagem lateral, console sem erro; 375 conferido no local. Testes 6/6, lint 0 erros, build ok. Vídeo e pôster do céu são os da demo da Ceru, recoloridos pelo shader.
+
+## Rodada 5 (16/12 noite)
+
+Pedido do Yan com 10 prints: trocar o menu por um da Profitize, contraste da abertura e da cena, carrossel sem atraso, sem legenda de arraste e sem prévia no clique, nada de frases soltas na lateral, indicador do Protocolo centrado, movimento 5 já claro, integrações ao lado do texto e uma chamada final dedicada. Cópias: topo da Taveira & Sodré e fecho da Colina, 1 cada (restam 8 de 15).
