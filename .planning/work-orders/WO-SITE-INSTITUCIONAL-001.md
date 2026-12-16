@@ -23,7 +23,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04]
   stop_when: [AC-01, AC-02, AC-03, AC-04]
-  passed_acceptance_ids: [AC-01, AC-02, AC-03]
+  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04]
 ---
 # Site institucional, fatia 1
 
@@ -41,5 +41,5 @@ Fora: trocar a home, mexer em `/diagnostico`, as outras seções do site e a mig
 - AC-01: `npx vitest run tests/institucional` 6/6; na prévia, 1 H1 e `noindex, nofollow`.
 - AC-02: lint dos arquivos novos limpo; `npm run build` verde, `/institucional` estática.
 - AC-03: prévia `yan-site-test-km9us3ho4-ybotossi-5702s-projects.vercel.app` com status success; console sem erro em 1440 e 375; largura de rolagem 375 em 375.
-- AC-04 pendente de decisão do Yan: o botão fixo embaixo no celular (pedido pela copy) é o único elemento preso; o resto está ok (palco fixo desligado, transições só em transform e opacity, bloco de reduced-motion). PR yanzer0/yan-site-test#2 em rascunho, sem merge.
+- AC-04: o Yan decidiu em 16/12 que o botão fixo embaixo no celular fica (menu e botão importante devem ficar ao alcance); o resto está ok (palco fixo desligado, transições só em transform e opacity, bloco de reduced-motion). PR yanzer0/yan-site-test#2 em rascunho, sem merge.
 - O componente de integrações ficou dentro de `Palco.tsx`; não existe `Integracoes.tsx` separado.
