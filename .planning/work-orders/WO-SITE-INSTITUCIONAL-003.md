@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -42,6 +42,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-01: `/institucional` responde 200 com `noindex`, um H1 só e todo o texto da copy no HTML; testes em `tests/institucional` verdes.
 - AC-02: lint dos arquivos da rota e build de produção sem erro.
 - AC-03: prévia da Vercel com console sem erro e prints em 1440 e 375; nada rola para o lado no celular.
+- AC-06: a abertura vira o céu em pixel da Ceru (shader, abertura em blocos, saída pela rolagem) com a copy aprovada da abertura, sem a sala, na prévia, em 1440 e 375.
 - AC-05: a cena das 22h07 sem metade vazia no desktop e o carrossel das situações passando sozinho, 2 s por card, sem o menu de baixo, na prévia.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
 
@@ -60,3 +61,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 Pedido do Yan: a metade direita da cena das 22h07 vazia "não rola"; o carrossel das situações passa sozinho ao chegar na seção, 2 s por card, sem o menu de baixo. Feito: cena em duas colunas com ilustração do Codex (`public/institucional/cena/`), autoplay de 2 s ligado por IntersectionObserver, dock escondido. Testes 6/6, lint 0 erros, build ok. A troca da abertura espera a escolha do Yan entre Lavri, Bilda e Ceru.
 
 AC-05 conferido na prévia `a64fea9` (https://yan-site-test-k9doohm8f-ybotossi-5702s-projects.vercel.app/institucional): ilustração da cena carrega, carrossel troca a cada 2 s e marca a situação, dock escondido, console sem erro.
+
+## Ajuste 16/12 noite
+
+Yan escolheu a Ceru para a abertura. Pegar a Ceru custou 1 cópia (restam 10 de 15).
