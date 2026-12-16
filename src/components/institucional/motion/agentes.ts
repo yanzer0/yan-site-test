@@ -3,6 +3,8 @@
 // One ticker draws them all. Colours are the v2 tokens that read on the dawn teal instead of the template's pastels.
 import { gsap } from "gsap";
 
+import { relogio } from "./relogio";
+
 export const CORES = ["#c6ff34", "#3bd0a0", "#fbfcfa", "#f0f0e4", "#eef4ef"] as const;
 
 const SVG = `
@@ -68,7 +70,7 @@ export function vai(a: Agente, x: number, y: number, o: { curva?: number; dur?: 
   const p = { t: 0 };
   a.mov?.kill();
   return new Promise((res) => {
-    a.mov = gsap.to(p, {
+    a.mov = relogio.to(p, {
       t: 1,
       duration: dur,
       ease: o.ease ?? "power2.inOut",
@@ -91,7 +93,7 @@ export function clique(a: Agente, palco: HTMLElement): void {
   el.style.setProperty("--c", a.cor);
   el.style.transform = `translate(${a.x}px, ${a.y}px)`;
   palco.append(el);
-  gsap.fromTo(
+  relogio.fromTo(
     el,
     { scale: 0.2, opacity: 1 },
     { scale: 1, opacity: 0, duration: 0.42, ease: "power2.out", onComplete: () => el.remove(), onInterrupt: () => el.remove() },

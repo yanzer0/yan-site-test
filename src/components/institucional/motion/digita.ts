@@ -1,7 +1,7 @@
 // Typing, ported from the Kairo template (motion/digita.js): the layer's text becomes one element per character (the
 // layout stays final, just invisible) and the agent reveals them in bursts, with a blinking caret at the end. When it
 // finishes, the original text nodes come back.
-import { gsap } from "gsap";
+import { relogio } from "./relogio";
 
 import type { Agente } from "./agentes";
 
@@ -100,7 +100,7 @@ export function digita(
       caret.remove();
       res(ok);
     };
-    gsap.to(p, {
+    relogio.to(p, {
       t: total,
       duration: total,
       ease: "none",

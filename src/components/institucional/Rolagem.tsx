@@ -14,8 +14,6 @@ const isMarco = (valor: string | undefined): valor is Marco => !!valor && MARCOS
  *   viewport and writes the moment on the page root (`data-fase`, `data-tema`,
  *   `data-passo`) and on the fixed stage (`data-estado`). Everything visual
  *   reacts in CSS; no scroll listener, no per-frame work.
- * - Plays the integration lights only while they are on screen, and never
- *   under prefers-reduced-motion.
  *
  * Without JavaScript the page keeps its static per-section colours and the
  * fixed stage stays hidden, so nothing depends on this to be read.
@@ -48,24 +46,8 @@ export function Rolagem() {
     );
     raiz.querySelectorAll<HTMLElement>("[data-marco]").forEach((el) => fases.observe(el));
 
-    const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const svgs = Array.from(raiz.querySelectorAll<SVGSVGElement>(".palco-integra"));
-    svgs.forEach((svg) => svg.pauseAnimations());
-    const luzes = new IntersectionObserver(
-      (entradas) => {
-        for (const entrada of entradas) {
-          const svg = entrada.target as SVGSVGElement;
-          if (entrada.isIntersecting && !movimentoReduzido.matches) svg.unpauseAnimations();
-          else svg.pauseAnimations();
-        }
-      },
-      { threshold: 0.25 },
-    );
-    svgs.forEach((svg) => luzes.observe(svg));
-
     return () => {
       fases.disconnect();
-      luzes.disconnect();
       raiz.classList.remove("is-js");
     };
   }, []);

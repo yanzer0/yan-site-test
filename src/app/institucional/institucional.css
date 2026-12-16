@@ -522,25 +522,6 @@
   max-width: 560px;
   margin: 36px auto 0;
 }
-.ins-palco--inline[data-estado="m5"] {
-  height: 380px;
-}
-
-.palco-fio {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.palco-fio polyline {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-  opacity: 0;
-  transition: opacity var(--dur) var(--ease);
-}
 
 .w {
   --x: var(--sx);
@@ -674,10 +655,6 @@
 .ins-palco:is([data-estado="m1"], [data-estado="m2"], [data-estado="m3"]) .w-n {
   opacity: 0.1;
 }
-.ins-palco[data-estado="m1"] .fio-a,
-.ins-palco:is([data-estado="m2"], [data-estado="m3"]) .fio-b {
-  opacity: 0.6;
-}
 .ins-palco:is([data-estado="m2"], [data-estado="m3"]) .is-corta::after {
   transform: scaleX(1);
 }
@@ -751,73 +728,6 @@
 .ins-palco[data-estado="m4"] .palco-painel {
   opacity: 1;
   transform: none;
-}
-
-/* integrations (Trami "integracoes" mechanic, adapted) for movement 5 */
-.palco-integra {
-  position: absolute;
-  left: 4%;
-  top: 2%;
-  width: 92%;
-  height: 96%;
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity var(--dur) var(--ease),
-    transform var(--dur) var(--ease);
-}
-.ins-palco[data-estado="m5"] .palco-integra {
-  opacity: 1;
-  transform: none;
-}
-.integra-fio {
-  fill: none;
-  stroke: var(--teal-700);
-  stroke-width: 2;
-  opacity: 0.4;
-}
-.integra-hub {
-  fill: var(--white);
-  stroke: var(--teal-700);
-  stroke-width: 2;
-  stroke-dasharray: 8 6;
-}
-.integra-hub-t {
-  font-family: var(--f-display);
-  font-weight: 700;
-  font-size: 28px;
-  fill: var(--ink);
-}
-.integra-hub-s {
-  font-family: var(--f-mono);
-  font-size: 16px;
-  fill: var(--muted);
-}
-.integra-tile {
-  fill: var(--white);
-  stroke: var(--line);
-  stroke-width: 1.5;
-}
-.integra-tile-t {
-  font-family: var(--f-corpo);
-  font-weight: 500;
-  font-size: 23px;
-  fill: var(--ink);
-}
-.integra-luz > circle {
-  fill: var(--lime);
-  stroke: var(--ink);
-  stroke-width: 2;
-}
-.integra-ok {
-  fill: var(--teal-500);
-}
-.integra-ok-v {
-  fill: none;
-  stroke: var(--white);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 /* ══ desktop: split layout, fixed stage on the right half ══ */

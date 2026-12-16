@@ -8,13 +8,15 @@
 //   2. content: an agent (another one, sometimes) comes back and applies the layer: types the text, lights the title
 //      letters, shows the block.
 // [data-ajusta="dx,dy"]: the element is born out of place and an agent drags it back; it snaps with a guide line.
-// The section starts building when its top passes 62% of the screen. If it leaves the screen mid-build it closes at
-// once, so nobody comes back to a piece no one is watching.
+// The build runs on the scroll: the section pins inside a taller track and the swarm clock (relogio.ts) only moves
+// while the reader scrolls through it. At the end of the track everything still open closes at once, so the section
+// never leaves the screen half-built. After that the clock runs on real time and the agents wander.
 import { gsap } from "gsap";
 
-import { CORES, desenhaAgentes, modo, novoAgente, vai, clique, type Agente } from "./agentes";
-import { caixa, limpaEtiquetas, type Caixa, type Retangulo } from "./caixas";
+import { desenhaAgentes, modo, novoAgente, vai, clique, type Agente } from "./agentes";
+import { caixa, type Caixa, type Retangulo } from "./caixas";
 import { divide, digita, junta, type Divisao } from "./digita";
+import { relogio } from "./relogio";
 
 type Tipo = "texto" | "titulo" | "bloco";
 type Estado = "oculta" | "esqueleto" | "pronta";
@@ -40,20 +42,22 @@ interface Tarefa {
 }
 
 const rand = (a: number, b: number): number => a + Math.random() * (b - a);
-const relogio = (): number => gsap.globalTimeline.time();
 const espera = (s: number): Promise<boolean> =>
   new Promise((res) => {
-    gsap.to({}, { duration: s, onComplete: () => res(true), onInterrupt: () => res(false) });
+    relogio.to({}, { duration: s, onComplete: () => res(true), onInterrupt: () => res(false) });
   });
 const anima = (alvo: object, vars: gsap.TweenVars): Promise<boolean> =>
   new Promise((res) => {
-    gsap.to(alvo, { ...vars, onComplete: () => res(true), onInterrupt: () => res(false) });
+    relogio.to(alvo, { ...vars, onComplete: () => res(true), onInterrupt: () => res(false) });
   });
+
+/** Seconds of swarm work one full pass of the track pays for; the rest closes at the end of the track. */
+const DURACAO = 15;
 
 export function enxame(sec: HTMLElement): () => void {
   const palco = sec.querySelector<HTMLElement>("[data-enxame-palco]");
-  const barra = sec.querySelector<HTMLElement>("[data-barra]");
-  if (!palco) return () => {};
+  const trilho = sec.closest<HTMLElement>("[data-enxame-trilho]");
+  if (!palco || !trilho) return () => {};
   const celular = matchMedia("(max-width: 760px)").matches;
 
   const camadas: Camada[] = Array.from(sec.querySelectorAll<HTMLElement>("[data-camada]")).map((el) => ({
@@ -73,32 +77,13 @@ export function enxame(sec: HTMLElement): () => void {
     c.pai = p ? porEl.get(p) ?? null : null;
   }
 
-  // ---------- the bar ----------
-  const nAg = barra?.querySelector<HTMLElement>("[data-n]");
-  const nFeitas = barra?.querySelector<HTMLElement>("[data-c]");
-  const nTotal = barra?.querySelector<HTMLElement>("[data-t]");
-  const prog = barra?.querySelector<HTMLElement>("[data-prog]");
-  const fala = barra?.querySelector<HTMLElement>("[data-estado]");
-  const bolas = barra?.querySelector<HTMLElement>("[data-bolas]");
-  const refazer = barra?.querySelector<HTMLButtonElement>("[data-refazer]");
-  const mostraCamadas = (n: number): void => {
-    if (nFeitas) nFeitas.textContent = String(n);
-    if (prog) prog.style.transform = `scaleX(${camadas.length ? n / camadas.length : 1})`;
-  };
-  const mostraAgentes = (n: number): void => {
-    if (nAg) nAg.textContent = String(n);
-    if (bolas) bolas.innerHTML = Array.from({ length: Math.min(n, 6) }, (_, i) => `<i style="--c:${CORES[i % CORES.length]}"></i>`).join("");
-  };
-  if (nTotal) nTotal.textContent = String(camadas.length);
-
   // ---------- agents ----------
   const ags: Agente[] = [];
   const paraDesenho = desenhaAgentes(ags);
   let geracao = 0;
   let fila: Tarefa[] = [];
-  let feitas = 0;
   let estadoSecao: "espera" | "montando" | "pronta" = "espera";
-  let inicio = 0;
+  let livre = false; // build done: the clock runs on real time
   let sinal: () => void = () => {};
   let novidade = new Promise<void>((r) => (sinal = r));
   const avisa = (): void => {
@@ -128,7 +113,6 @@ export function enxame(sec: HTMLElement): () => void {
       ags.push(a);
       void vida(a, geracao);
     }
-    mostraAgentes(ags.length);
   }
 
   function finaliza(c: Camada, rapido = false): void {
@@ -149,8 +133,6 @@ export function enxame(sec: HTMLElement): () => void {
     el.classList.add("c-pronta");
     c.caixa?.some(rapido);
     c.caixa = null;
-    feitas++;
-    mostraCamadas(feitas);
     if (camadas.every((x) => x.estado === "pronta")) fim();
     else avisa();
   }
@@ -159,18 +141,14 @@ export function enxame(sec: HTMLElement): () => void {
     if (estadoSecao === "pronta") return;
     estadoSecao = "pronta";
     fila = [];
-    const s = Math.round((performance.now() - inicio) / 100) / 10;
-    if (fala) fala.textContent = `Montada por ${ags.length} agentes em ${String(s).replace(".", ",")} s`;
-    barra?.classList.add("is-pronta");
+    livre = true;
+    sec.classList.add("pronta");
     avisa();
   }
 
   function inicia(): void {
     if (estadoSecao !== "espera") return;
     estadoSecao = "montando";
-    inicio = performance.now();
-    if (fala) fala.textContent = "Montando a tela…";
-    barra?.classList.remove("is-pronta");
     for (const c of camadas) {
       if (c.estado === "pronta") continue;
       const aj = c.el.dataset.ajusta;
@@ -203,12 +181,14 @@ export function enxame(sec: HTMLElement): () => void {
   // ---------- queue ----------
   // the title jumps the queue; then every skeleton; then the contents
   function disponiveis(): Tarefa[] {
-    const t0 = relogio();
+    const t0 = relogio.agora();
     const urgente: Tarefa[] = [];
     const esq: Tarefa[] = [];
     const con: Tarefa[] = [];
     for (const t of fila) {
       if (t.em > t0) continue;
+      // a layer inside a block that is still out of place waits for the block, or its box would be left behind
+      if (t.c.pai?.ajuste && t.c.pai.estado !== "pronta") continue;
       if (t.fase === "esqueleto") {
         esq.push(t);
         continue;
@@ -265,8 +245,8 @@ export function enxame(sec: HTMLElement): () => void {
     cx.fixa();
     c.estado = "esqueleto";
     const atraso = rand(0.3, 0.9);
-    fila.push({ fase: "conteudo", c, em: relogio() + atraso, x: r.x + Math.min(r.w, 40), y: r.y + Math.min(r.h, 30) });
-    gsap.delayedCall(atraso, avisa);
+    fila.push({ fase: "conteudo", c, em: relogio.agora() + atraso, x: r.x + Math.min(r.w, 40), y: r.y + Math.min(r.h, 30) });
+    relogio.depois(atraso, avisa);
   }
 
   async function conteudo(a: Agente, c: Camada, gen: number): Promise<void> {
@@ -309,7 +289,7 @@ export function enxame(sec: HTMLElement): () => void {
     c.caixa?.some(false, 0.5);
     c.caixa = null;
     const letras = gsap.utils.shuffle(Array.from(el.querySelectorAll(".letra")));
-    const tl = gsap.timeline();
+    const tl = relogio.timeline();
     letras.forEach((l, i) => {
       tl.to(
         l,
@@ -351,8 +331,8 @@ export function enxame(sec: HTMLElement): () => void {
     if (vertical) Object.assign(el.style, { left: `${r.x}px`, top: `${r.y - 70}px`, width: "1px", height: `${r.h + 140}px` });
     else Object.assign(el.style, { left: `${r.x - 90}px`, top: `${r.y}px`, width: `${r.w + 180}px`, height: "1px" });
     palco!.append(el);
-    gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.08 });
-    gsap.to(el, { opacity: 0, duration: 0.35, delay: 0.55, onComplete: () => el.remove(), onInterrupt: () => el.remove() });
+    relogio.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.08 });
+    relogio.to(el, { opacity: 0, duration: 0.35, delay: 0.55, onComplete: () => el.remove(), onInterrupt: () => el.remove() });
   }
 
   async function ajusta(a: Agente, c: Camada, vivo: () => boolean): Promise<void> {
@@ -419,16 +399,42 @@ export function enxame(sec: HTMLElement): () => void {
     }
   }
 
-  // ---------- start, stop, rebuild ----------
+  // ---------- the scroll clock ----------
+  // The section pins inside the track ([data-enxame-trilho]); the scroll from "top at 62% of the screen" to the end
+  // of the pin buys DURACAO seconds of swarm work. The clock catches up at most 5x real time, so a fast flick still
+  // shows the agents moving instead of a jump cut.
+  const mestre = gsap.timeline({ paused: true });
+  relogio.usa(mestre);
+  let pago = 0;
+  const topoPreso = (): number => Math.min(0, innerHeight - sec.offsetHeight);
+  const mede = (): void => {
+    trilho.style.setProperty("--enx-topo", `${topoPreso()}px`);
+  };
+  const progresso = (): number => {
+    const r = trilho.getBoundingClientRect();
+    const comeco = innerHeight * 0.62;
+    const total = comeco - topoPreso() + (r.height - sec.offsetHeight);
+    return Math.min(1, Math.max(0, (comeco - r.top) / total));
+  };
+  const passo = (_t: number, dt: number): void => {
+    const s = dt / 1000;
+    if (livre) {
+      mestre.time(mestre.time() + s);
+      return;
+    }
+    const p = progresso();
+    if (p > 0) inicia();
+    pago = Math.max(pago, p * DURACAO);
+    const falta = pago - mestre.time();
+    if (falta > 0) mestre.time(mestre.time() + Math.min(falta, s * 5));
+    if (p >= 1) conclui();
+  };
+  mede();
+  addEventListener("resize", mede);
+  gsap.ticker.add(passo);
+
+  // ---------- start, stop ----------
   sec.classList.add("monta");
-  mostraCamadas(0);
-  const entra = new IntersectionObserver(
-    ([e]) => {
-      if (e.isIntersecting) inicia();
-    },
-    { rootMargin: "0px 0px -38% 0px" },
-  );
-  entra.observe(sec);
   const tela = new IntersectionObserver(([e]) => {
     naTela = e.isIntersecting;
     if (!naTela) conclui();
@@ -436,36 +442,19 @@ export function enxame(sec: HTMLElement): () => void {
   });
   tela.observe(sec);
 
-  const aoRefazer = (): void => {
-    for (const c of camadas) {
-      c.caixa?.some(true);
-      Object.assign(c, { estado: "oculta", caixa: null, div: null, ajuste: null });
-      if (c.html != null) {
-        c.el.innerHTML = c.html;
-        c.html = null;
-      }
-      c.el.classList.remove("c-pronta", "c-viva");
-    }
-    limpaEtiquetas();
-    feitas = 0;
-    fila = [];
-    estadoSecao = "espera";
-    mostraCamadas(0);
-    inicia();
-  };
-  refazer?.addEventListener("click", aoRefazer);
-
   return () => {
     geracao++;
-    entra.disconnect();
+    gsap.ticker.remove(passo);
+    removeEventListener("resize", mede);
     tela.disconnect();
-    refazer?.removeEventListener("click", aoRefazer);
     paraDesenho();
     for (const a of ags) {
       a.mov?.kill();
       a.el.remove();
     }
     for (const c of camadas) finaliza(c, true);
-    sec.classList.remove("monta");
+    mestre.kill();
+    relogio.usa(null);
+    sec.classList.remove("monta", "pronta");
   };
 }

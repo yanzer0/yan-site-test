@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import { Esteira } from "@/components/institucional/Esteira";
+import { Integracoes } from "@/components/institucional/Integracoes";
 import { Palco } from "@/components/institucional/Palco";
 import { Pecas } from "@/components/institucional/Pecas";
 import { Rolagem } from "@/components/institucional/Rolagem";
 import { Sala } from "@/components/institucional/Sala";
+import { Situacoes } from "@/components/institucional/Situacoes";
 import {
   CTA,
   CTA_HREF,
@@ -65,47 +68,34 @@ function Tela({ passo, montada = false }: { passo: Passo; montada?: boolean }) {
   );
 }
 
-/** Movement 3 as the Kairo swarm: agents build the section on screen (motion/enxame.ts). */
+/**
+ * Movement 3 as the Kairo swarm: agents build the section on screen (motion/enxame.ts). The track gives the scroll
+ * runway: the section pins inside it and the agents work while the reader scrolls.
+ */
 function Enxame({ m }: { m: Movimento }) {
   return (
-    <article className="ins-sec ins-mov enx" data-marco={m.passo} data-tema={TEMA_DO_MARCO[m.passo]} data-enxame="">
-      <div className="enx__grade">
-        <div className="enx__texto">
-          <h3>
-            <span className="ins-mov-n" data-camada="texto">
-              {m.numero}. {m.nome}
-            </span>
-            <span className="ins-mov-t" data-camada="titulo">
-              {m.titulo}
-            </span>
-          </h3>
-          <p data-camada="texto">{m.texto}</p>
-          <p className="ins-recebe" data-camada="texto">
-            <strong>O que você recebe:</strong> {m.recebe}
-          </p>
+    <div className="enx-trilho" data-enxame-trilho="">
+      <article className="ins-sec ins-mov enx" data-marco={m.passo} data-tema={TEMA_DO_MARCO[m.passo]} data-enxame="">
+        <div className="enx__grade">
+          <div className="enx__texto">
+            <h3>
+              <span className="ins-mov-n" data-camada="texto">
+                {m.numero}. {m.nome}
+              </span>
+              <span className="ins-mov-t" data-camada="titulo">
+                {m.titulo}
+              </span>
+            </h3>
+            <p data-camada="texto">{m.texto}</p>
+            <p className="ins-recebe" data-camada="texto">
+              <strong>O que você recebe:</strong> {m.recebe}
+            </p>
+          </div>
+          <Tela passo={m.passo} montada />
         </div>
-        <Tela passo={m.passo} montada />
-      </div>
-      <div className="enx__palco" data-enxame-palco="" aria-hidden="true" />
-      <div className="enx__barra" data-barra="">
-        <span className="enx__bolas" data-bolas="" aria-hidden="true" />
-        <span aria-hidden="true">
-          <b data-n="">0</b> agentes
-        </span>
-        <span className="enx__camadas" aria-hidden="true">
-          camadas <b data-c="">0</b>/<b data-t="">0</b>
-          <i className="enx__prog">
-            <i data-prog="" />
-          </i>
-        </span>
-        <span className="enx__estado" data-estado="">
-          Esperando a seção
-        </span>
-        <button type="button" className="enx__refazer" data-refazer="">
-          Montar de novo
-        </button>
-      </div>
-    </article>
+        <div className="enx__palco" data-enxame-palco="" aria-hidden="true" />
+      </article>
+    </div>
   );
 }
 
@@ -266,6 +256,8 @@ export default function InstitucionalPage() {
           </div>
         </section>
 
+        <Esteira />
+
         <section id="protocolo" className="ins-protocolo">
           <div className="ins-sec ins-proto-intro" data-marco="proto" data-tema="noite">
             <div className="ins-col">
@@ -277,6 +269,10 @@ export default function InstitucionalPage() {
               </p>
               <fieldset className="ins-sits">
                 <legend>Veja acontecer. Escolha a situação mais parecida com a sua:</legend>
+                <Situacoes
+                  legenda="Veja acontecer. Escolha a situação mais parecida com a sua:"
+                  itens={SITUACOES.map(({ id, fala }) => ({ id, fala }))}
+                />
                 {SITUACOES.map((s) => (
                   <label key={s.id} className="ins-sit">
                     <input type="radio" name="situacao" id={`sit-${s.id}`} defaultChecked={s.id === 1} />
@@ -322,7 +318,7 @@ export default function InstitucionalPage() {
               ) : (
               <article
                 key={m.passo}
-                className="ins-sec ins-mov"
+                className={m.passo === "m5" ? "ins-sec ins-mov ins-mov--conecta" : "ins-sec ins-mov"}
                 data-marco={m.passo}
                 data-tema={TEMA_DO_MARCO[m.passo]}
               >
@@ -339,7 +335,7 @@ export default function InstitucionalPage() {
                   </p>
                   <Tela passo={m.passo} />
                 </div>
-                <Palco estado={m.passo} variante="inline" />
+                {m.passo === "m5" ? <Integracoes /> : <Palco estado={m.passo} variante="inline" />}
               </article>
               ),
             )}

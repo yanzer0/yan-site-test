@@ -1,6 +1,6 @@
 // Selection box an agent draws around a layer, ported from the Kairo template (motion/caixas.js): thin line, handles
 // at the corners, a size tag and the draft placeholder.
-import { gsap } from "gsap";
+import { relogio } from "./relogio";
 
 const ICONE =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m4.5 16.5 4.8-4.8 3.7 3.7 2.4-2.4 4.1 4.1"/><circle cx="15.6" cy="9.4" r="1.5"/></svg>';
@@ -55,12 +55,12 @@ export function caixa(palco: HTMLElement, r: Retangulo, { icone = false, grande 
     fixa() {
       if (!viva) return;
       el.classList.add("fixa");
-      gsap.to(fill, { opacity: 1, duration: 0.22, ease: "power1.out" });
+      relogio.to(fill, { opacity: 1, duration: 0.22, ease: "power1.out" });
     },
     digitando() {
       if (!viva) return;
       el.classList.add("digitando");
-      gsap.to(fill, { opacity: 0, duration: 0.18, ease: "power1.out" });
+      relogio.to(fill, { opacity: 0, duration: 0.18, ease: "power1.out" });
     },
     some(rapido = false, dur = 0.3) {
       if (!viva) return;
@@ -68,7 +68,7 @@ export function caixa(palco: HTMLElement, r: Retangulo, { icone = false, grande 
       etiquetas.delete(ponto);
       const tira = (): void => el.remove();
       if (rapido) return tira();
-      gsap.to(el, { opacity: 0, duration: dur, ease: "power1.out", onComplete: tira, onInterrupt: tira });
+      relogio.to(el, { opacity: 0, duration: dur, ease: "power1.out", onComplete: tira, onInterrupt: tira });
     },
   };
   api.tamanho(0, 0);

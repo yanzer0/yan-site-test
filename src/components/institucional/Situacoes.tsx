@@ -1,0 +1,78 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+
+import GlassyCarousel, { type GlassyCarouselItem } from "./ui/glassy-coverflow-carousel";
+
+interface Situacao {
+  id: number;
+  fala: string;
+}
+
+/**
+ * The situation picker. The radios stay the source of truth (the page CSS reads `#sit-N:checked`) and keep working
+ * without JavaScript; with it, the ProfitizeBuild Glassy Coverflow shows one Codex illustration per situation and
+ * checks the matching radio. A change made on the radios themselves (keyboard, screen reader) re-centres the deck.
+ */
+export function Situacoes({ legenda, itens }: { legenda: string; itens: readonly Situacao[] }) {
+  const [centro, setCentro] = useState(0);
+  const deCarrossel = useRef(false);
+
+  const cartoes: GlassyCarouselItem[] = itens.map((s) => ({
+    id: String(s.id),
+    title: s.fala,
+    subtitle: "",
+    image: `/institucional/situacoes/sit-${s.id}.webp`,
+  }));
+
+  const escolhe = useCallback((_item: GlassyCarouselItem, indice: number) => {
+    const radio = document.getElementById(`sit-${indice + 1}`) as HTMLInputElement | null;
+    if (!radio || radio.checked) return;
+    deCarrossel.current = true;
+    radio.checked = true;
+    radio.dispatchEvent(new Event("change", { bubbles: true }));
+  }, []);
+
+  useEffect(() => {
+    const radios = itens.map((s) => document.getElementById(`sit-${s.id}`) as HTMLInputElement | null);
+    const muda = (e: Event): void => {
+      if (deCarrossel.current) {
+        deCarrossel.current = false;
+        return;
+      }
+      const i = radios.indexOf(e.target as HTMLInputElement);
+      if (i >= 0) setCentro(i);
+    };
+    radios.forEach((r) => r?.addEventListener("change", muda));
+    return () => radios.forEach((r) => r?.removeEventListener("change", muda));
+  }, [itens]);
+
+  return (
+    <div className="ins-sits-car">
+      <GlassyCarousel
+        key={centro}
+        items={cartoes}
+        initialIndex={centro}
+        layout="poster"
+        label={legenda}
+        className="dark"
+        onSelect={escolhe}
+        style={
+          {
+            "--carousel-background": "transparent",
+            "--color-foreground": "var(--warm)",
+            "--color-card": "var(--ink)",
+            "--color-card-foreground": "var(--warm)",
+            "--color-muted-foreground": "rgba(240, 240, 228, 0.6)",
+            "--color-border": "rgba(240, 240, 228, 0.16)",
+            "--color-primary": "var(--lime)",
+            "--color-primary-foreground": "var(--ink)",
+            "--carousel-shadow-color": "#000d08",
+            "--carousel-font-display": "var(--f-display)",
+            "--carousel-font-body": "var(--f-corpo)",
+          } as CSSProperties
+        }
+      />
+    </div>
+  );
+}

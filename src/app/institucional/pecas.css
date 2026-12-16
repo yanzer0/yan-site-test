@@ -413,7 +413,7 @@
 .ins-palco--fixo {
   transition: opacity var(--dur) var(--ease);
 }
-.ins-palco--fixo:is([data-estado="abertura"], [data-estado="cena"], [data-estado="m3"], [data-estado="m4"]) {
+.ins-palco--fixo:is([data-estado="abertura"], [data-estado="cena"], [data-estado="m3"], [data-estado="m4"], [data-estado="m5"]) {
   opacity: 0;
 }
 @media (min-width: 1024px) {
@@ -651,105 +651,23 @@
   background: var(--teal-300);
 }
 
-/* the agents bar: tool chrome, inside the section, bottom centre */
-.enx__barra {
-  display: none;
-}
-.enx.monta .enx__barra {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  bottom: 18px;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 42px;
-  padding: 0 5px 0 12px;
-  border-radius: 13px;
-  border: 1px solid rgba(240, 240, 228, 0.12);
-  background: rgba(12, 12, 10, 0.82);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  font: 500 12px / 1 var(--f-mono);
-  color: rgba(240, 240, 228, 0.72);
-  white-space: nowrap;
-}
-.enx__barra b {
-  color: var(--warm);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-.enx__bolas {
-  display: flex;
-  padding-left: 6px;
-}
-.enx__bolas i {
-  width: 16px;
-  height: 16px;
-  margin-left: -6px;
-  border-radius: 50%;
-  border: 2px solid var(--ink);
-  background: var(--c);
-}
-.enx__camadas {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.enx__prog {
-  position: relative;
+/* the build runs on the scroll: the section pins inside its track while the agents work (motion/enxame.ts).
+   The runway is in-flow content: a sticky child is held inside its parent's content box, so padding would not count. */
+.tem-pecas .enx-trilho::after {
+  content: "";
   display: block;
-  width: 56px;
-  height: 3px;
-  border-radius: 2px;
-  background: rgba(240, 240, 228, 0.12);
-  overflow: hidden;
+  height: 170svh;
 }
-.enx__prog > i {
-  position: absolute;
-  inset: 0;
-  background: var(--lime);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-}
-.enx__estado {
-  display: none;
-}
-.enx__barra.is-pronta .enx__estado {
-  display: inline;
-  color: var(--warm);
-}
-.enx__barra.is-pronta .enx__camadas {
-  display: none;
-}
-.enx__refazer {
-  height: 32px;
-  padding: 0 12px;
-  border: 0;
-  border-left: 1px solid rgba(240, 240, 228, 0.12);
-  border-radius: 0 9px 9px 0;
-  background: transparent;
-  color: var(--lime);
-  font: inherit;
-  cursor: pointer;
-}
-.enx__refazer:focus-visible {
-  outline: 2px solid var(--lime);
-  outline-offset: 2px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .enx__refazer:hover {
-    background: rgba(198, 255, 52, 0.1);
-  }
+.tem-pecas .enx-trilho > .enx {
+  position: sticky;
+  top: var(--enx-topo, 0px);
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
 }
 @media (max-width: 760px) {
-  .enx.monta .enx__barra {
-    bottom: 88px;
-    gap: 10px;
-  }
-  .enx__bolas {
-    display: none;
+  .tem-pecas .enx-trilho::after {
+    height: 130svh;
   }
 }
 
@@ -770,7 +688,7 @@
   padding: 0;
   overflow: clip;
   isolation: isolate;
-  background: var(--teal-900);
+  background: var(--teal-700);
   color: var(--warm);
 }
 .am__camada {
@@ -778,15 +696,20 @@
   inset: 0;
   will-change: transform;
 }
+/* the sky continues the teal of movement 3 above and melts into the top of the landscape (#033a38, sampled from the
+   image), and the layer carries teal above its own top so the parallax never opens a band of another colour */
 .am__fundo {
   z-index: 1;
-  background: linear-gradient(
-    180deg,
-    var(--teal-900) 0%,
-    var(--teal-700) 22%,
-    #151927 var(--palco-topo),
-    #151927 100%
-  );
+  background: linear-gradient(180deg, var(--teal-700) 0%, #033a38 var(--palco-topo), #000d08 100%);
+}
+.am__fundo::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 120svh;
+  background: var(--teal-700);
 }
 .am__palco {
   position: absolute;
@@ -800,8 +723,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 16%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
 }
 .am__painel {
   z-index: 2;
@@ -933,5 +856,395 @@
   .am__camada,
   .am__texto {
     transform: none !important;
+  }
+}
+
+/* ══════════ integrations (movement 5) ══════════
+   Trami section 04: a wide card with the Painel OS in the middle and the systems around it, wires drawn from the
+   design positions (1200 x 480, standing 600 x 700 on phones) and scaled whole like a print (--escala, set by
+   motion/integracoes.ts). The forest of movement 4 climbs the foot of the card. */
+.ins-mov--conecta {
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(28px, 4vw, 48px);
+}
+.itg {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.itg__card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1200 / 480;
+  border-radius: 24px;
+  background:
+    radial-gradient(70% 60% at 50% 110%, rgba(59, 208, 160, 0.22) 0%, rgba(20, 58, 49, 0.25) 45%, transparent 75%),
+    radial-gradient(60% 70% at 50% 40%, #171a18 0%, var(--ink) 70%);
+  box-shadow: inset 0 0 0 1px rgba(240, 240, 228, 0.08);
+}
+.itg__palco {
+  --escala: 1;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1200px;
+  height: 480px;
+  transform: scale(var(--escala));
+  transform-origin: 0 0;
+}
+.itg__fios {
+  position: absolute;
+  inset: 0;
+  width: 1200px;
+  height: 480px;
+  overflow: visible;
+}
+.itg__fios path {
+  fill: none;
+  stroke: rgba(240, 240, 228, 0.24);
+  stroke-width: 1.6;
+  transition: stroke 0.5s var(--ease);
+}
+.itg__fios path.aceso {
+  stroke: var(--lime);
+  stroke-width: 2;
+}
+.itg__fios circle {
+  fill: var(--lime);
+  filter: drop-shadow(0 0 6px rgba(198, 255, 52, 0.95));
+}
+.itg__apps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.itg__app {
+  position: absolute;
+  z-index: 1;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  margin: -35px 0 0 -35px;
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset,
+    0 16px 30px -14px rgba(0, 0, 0, 0.7);
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+.itg__app > svg {
+  width: 30px;
+  height: 30px;
+}
+.itg__nome {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--warm);
+  box-shadow: 0 0 0 1px rgba(240, 240, 228, 0.14);
+  font: 500 13px / 1.2 var(--f-corpo);
+  white-space: nowrap;
+  transform: translate(-50%, -4px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.3s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .itg__app:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.5) inset,
+      0 22px 36px -14px rgba(0, 0, 0, 0.8),
+      0 0 0 4px rgba(198, 255, 52, 0.28);
+  }
+  .itg__app:hover .itg__nome {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+.itg__ok {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--teal-500, #29a383);
+  color: var(--white);
+  box-shadow: 0 0 0 2.5px var(--ink);
+  transform: scale(0);
+  transition: transform 0.5s var(--ease);
+}
+.itg__ok svg {
+  width: 15px;
+  height: 15px;
+}
+.itg__app.feito .itg__ok {
+  transform: scale(1);
+}
+.itg__hub {
+  position: absolute;
+  z-index: 2;
+  left: 600px;
+  top: 218px;
+  display: grid;
+  place-items: center;
+  width: 126px;
+  height: 126px;
+  margin: -63px 0 0 -63px;
+  border-radius: 32px;
+  background: var(--ink);
+  box-shadow:
+    0 0 0 1px rgba(198, 255, 52, 0.35) inset,
+    0 30px 60px -20px rgba(0, 0, 0, 0.8),
+    0 0 80px -10px rgba(198, 255, 52, 0.25);
+}
+.itg__hub i {
+  display: block;
+  width: 70px;
+  height: 51px;
+  background: var(--lime);
+  -webkit-mask: url("/institucional/icone.svg") no-repeat center / contain;
+  mask: url("/institucional/icone.svg") no-repeat center / contain;
+}
+.itg__hub.recebe {
+  animation: itg-hub 0.9s var(--ease);
+}
+@keyframes itg-hub {
+  30% {
+    transform: scale(1.05);
+  }
+}
+.itg__copa {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  left: 50%;
+  width: 112%;
+  max-width: none;
+  height: auto;
+  bottom: -58%;
+  transform: translateX(-50%) scaleX(-1);
+}
+@media (max-width: 760px) {
+  .itg__card {
+    aspect-ratio: 600 / 700;
+  }
+  .itg__palco {
+    width: 600px;
+    height: 700px;
+  }
+  .itg__fios {
+    width: 600px;
+    height: 700px;
+  }
+  .itg__hub {
+    left: 300px;
+    top: 300px;
+  }
+  .itg {
+    box-sizing: border-box;
+    padding-inline: 16px;
+  }
+  .itg__card {
+    border-radius: 20px;
+  }
+  .itg__copa {
+    width: 220%;
+    bottom: -36%;
+  }
+}
+/* before the script scales it (no JS), the stage fits by CSS: the viewport minus the page gutters */
+.itg__palco {
+  --escala: min(1, calc((100vw - 64px) / 1200px));
+}
+@media (max-width: 760px) {
+  .itg__palco {
+    --escala: calc((100vw - 32px) / 600px);
+  }
+  .itg__app {
+    left: var(--xm);
+    top: var(--ym);
+  }
+}
+
+/* ══════════ situation picker (ProfitizeBuild Glassy Coverflow) ══════════
+   Without JS the radios are the picker and the deck stays hidden. With JS the deck is the picker and the radios
+   stay in the page, visually hidden, still read by the page CSS and by screen readers. */
+.ins:not(.is-js) .ins-sits-car {
+  display: none;
+}
+.ins.is-js .ins-sits .ins-sit {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.ins-sits-car {
+  margin: 4px -12px 0;
+}
+.ins-sits-car .gc-shell {
+  grid-template-rows: 0 minmax(0, 1fr) auto;
+  height: min(600px, 72svh);
+  min-height: 480px;
+  max-height: none;
+  padding-bottom: 6px;
+}
+.ins-sits-car .gc-active-info h2 {
+  font-size: clamp(19px, 1.6vw, 23px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  max-width: 30ch;
+  margin-inline: auto;
+}
+.ins-sits-car .gc-active-info p:empty {
+  display: none;
+}
+.ins-sits-car .gc-card {
+  background: var(--ink);
+}
+.ins-sits-car .gc-poster-shade {
+  background: #000d08;
+}
+@media (max-width: 600px) {
+  .ins-sits-car .gc-shell {
+    height: min(560px, 74svh);
+    min-height: 460px;
+  }
+}
+
+/* ══════════ Esteira (ProfitizeBuild): the words of the operation on a conveyor ══════════
+   Template CSS kept (mask at the ends, grain, card shape, hover lift); colours moved to v2 and the cards resized
+   for one short line each. The page around is the night teal, so the section background follows it. */
+.esteira {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 72px 0;
+  overflow: hidden;
+  background: var(--teal-900);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.esteira::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px;
+}
+.esteira__row {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  will-change: transform;
+}
+.esteira-card {
+  flex: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 340px;
+  height: 92px;
+  padding: 0 24px;
+  border: 1px solid rgba(240, 240, 228, 0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(240, 240, 228, 0.07), rgba(240, 240, 228, 0.02));
+  color: var(--warm);
+  cursor: default;
+  transition:
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+  content-visibility: auto;
+  contain-intrinsic-size: 340px 92px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .esteira-card:hover {
+    border-color: rgba(240, 240, 228, 0.22);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 34px rgba(0, 13, 8, 0.45);
+  }
+}
+.esteira-avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal-500), var(--teal-900));
+  border: 1px solid rgba(240, 240, 228, 0.14);
+}
+.esteira-card--ruido .esteira-avatar {
+  background: linear-gradient(135deg, rgba(240, 240, 228, 0.3), rgba(240, 240, 228, 0.06));
+}
+.esteira-card.is-quente .esteira-avatar {
+  background: linear-gradient(135deg, var(--lime), var(--teal-700));
+}
+.esteira-post {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(240, 240, 228, 0.88);
+}
+.esteira-card--ruido .esteira-post {
+  font-family: var(--f-mono);
+  font-size: 15px;
+  color: rgba(240, 240, 228, 0.66);
+}
+@media (max-width: 900px) {
+  .esteira {
+    padding: 48px 0;
+    gap: 12px;
+  }
+  .esteira__row {
+    gap: 12px;
+  }
+  .esteira-card {
+    width: 250px;
+    height: 72px;
+    padding: 0 18px;
+    gap: 11px;
+    contain-intrinsic-size: 250px 72px;
+  }
+  .esteira-avatar {
+    width: 28px;
+    height: 28px;
+  }
+  .esteira-post {
+    font-size: 15px;
+  }
+  .esteira-card--ruido .esteira-post {
+    font-size: 13px;
   }
 }
