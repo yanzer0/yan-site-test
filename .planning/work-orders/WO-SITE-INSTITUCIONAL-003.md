@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -25,7 +25,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10]
   stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10]
-  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09]
+  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
 
@@ -93,3 +93,5 @@ Evidência AC-09 (commit ec02188): cena como manifesto que acende palavra a pala
 ## Rodada 8 (16/12 noite)
 
 Yan com 8 prints: cartões do dia fracos; vãos na cena e texto do fecho solto à esquerda; texto à esquerda e imagem à direita com vão no meio (val); cartões dos passos com alturas diferentes e fundo escuro (pediu o claro da v2); movimento 3 aprovado mas vazio (agentes gerados no Codex, componentes da Profitize só com escolha dele); abas do Protocolo estranhas, o nome do Protocolo sem destaque e sem dizer o que muda ao trocar de situação.
+
+Evidência AC-10 (commit 1586cce): cena numa coluna centrada (título, manifesto e conversa lado a lado, dia, fecho centrado); cartões do dia com ilustração do Codex, texto e desfecho em destaque, mesma altura; cartões da causa com ilustração do Codex (empilhada no celular); Protocolo com o nome em display, a trilha dos cinco movimentos com a IA em lime e a escolha em 2 x 2 de cartões com ícone, rótulo e a fala, mais a frase nova "A situação que você escolher vira o exemplo dos cinco movimentos logo abaixo."; passos em painel claro (paper da v2) com subgrid, telas medidas no mesmo topo e fundo (222 a 336 px); val e movimento 3 em coluna centrada de 1200 px; seis agentes do Codex flutuando no movimento 3 (fila pequena no celular). Local 1680 e 375: 1 H1, sem rolagem lateral, zero travessão. Vitest 6/6, eslint 0 erros, build ok. Prévia success (https://yan-site-test-4grgavcy1-ybotossi-5702s-projects.vercel.app/institucional): noindex, 1 H1, frases no HTML do servidor, imagens novas respondem 200.
