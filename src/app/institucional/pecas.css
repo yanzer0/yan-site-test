@@ -3240,8 +3240,9 @@ html:has(.tela-cheia[open]) {
     scroll-margin-top: var(--nav-h);
   }
   .ins .linha {
-    grid-template-columns: max-content 46% minmax(0, 1fr) 28px;
-    gap: 24px;
+    /* fixed tracks: every row is its own grid, so a content-sized column would start each segment at a different x */
+    grid-template-columns: 208px minmax(0, 1.5fr) minmax(0, 1fr) 28px;
+    gap: 20px;
     min-height: clamp(72px, 6vw, 92px);
     padding: 12px 0;
   }
@@ -3555,9 +3556,10 @@ html:has(.tela-cheia[open]) {
     break-inside: avoid;
   }
   .fluxo__trilho {
-    grid-template-columns: 140px repeat(var(--n), minmax(0, 1fr));
+    /* the first track is empty: the lane label sits on top of its band, so the cards get the whole width */
+    grid-template-columns: 0 repeat(var(--n), minmax(0, 1fr));
     grid-template-rows: auto auto;
-    column-gap: 32px;
+    column-gap: 16px;
     row-gap: 18px;
   }
   /* the lanes: a tinted band per row, its label in the first column */
@@ -3565,8 +3567,9 @@ html:has(.tela-cheia[open]) {
     display: flex;
     align-items: center;
     grid-column: 1 / -1;
+    align-items: flex-start;
     min-height: 140px;
-    padding-left: 18px;
+    padding: 14px 0 0 16px;
     border-radius: 22px;
     font-family: var(--f-mono);
     font-size: 12px;
@@ -3588,7 +3591,8 @@ html:has(.tela-cheia[open]) {
     grid-row: 2;
     align-self: center;
     width: auto;
-    margin: 14px 0;
+    min-width: 0;
+    margin: 42px 0 16px;
   }
   .fluxo__face {
     min-height: 112px;
@@ -4032,7 +4036,7 @@ html:has(.tela-cheia[open]) {
 /* case names stay whole: a segment fits on one line, or breaks with four words or more on the last (round 29) */
 @media (min-width: 901px) {
   .ins .linha__segmento {
-    font-size: clamp(22px, 1.95vw, 30px);
+    font-size: clamp(22px, 1.95vw, 28px);
   }
 }
 @media (min-width: 901px) {

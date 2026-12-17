@@ -35,6 +35,17 @@ function naUltimaLinha(el: HTMLElement): { ultima: number; total: number } {
   return { ultima: ps.filter((p) => Math.abs(p.topo - ultimo) < 4).length, total: ps.length };
 }
 
+/** Words per line, top to bottom. */
+function porLinha(el: HTMLElement): number[] {
+  const linhas: { topo: number; n: number }[] = [];
+  for (const p of palavras(el)) {
+    const l = linhas.find((x) => Math.abs(x.topo - p.topo) < 4);
+    if (l) l.n++;
+    else linhas.push({ topo: p.topo, n: 1 });
+  }
+  return linhas.sort((a, b) => a.topo - b.topo).map((l) => l.n);
+}
+
 function ultimoTexto(el: HTMLElement): Text | null {
   const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   let ultimo: Text | null = null;
@@ -67,6 +78,9 @@ function candidato(el: HTMLElement): boolean {
 function colaUm(el: HTMLElement): void {
   const { ultima, total } = naUltimaLinha(el);
   if (ultima === 0 || ultima >= MINIMO_NA_ULTIMA || total < 2) return;
+  // a glued group must not widen the block: in a grid or flex item the box grows to fit it instead of overflowing,
+  // which pushes the card past its column (round 30, the flow cards overlapped)
+  const largura = el.getBoundingClientRect().width;
   for (let n = MINIMO_NA_ULTIMA; n > ultima; n--) {
     const t = ultimoTexto(el);
     if (!t) return;
@@ -79,8 +93,11 @@ function colaUm(el: HTMLElement): void {
     span.style.whiteSpace = "nowrap";
     resto.replaceWith(span);
     span.append(resto);
-    // wider than the block would cut the text: undo and try one word fewer
-    if (el.scrollWidth <= el.clientWidth + 1) return;
+    // keep it only if it fits the block as it was and no earlier line is left shorter than the new last one
+    // (gluing three words of a four-word title would leave "Carro / comprado em leilão"); else try one word fewer
+    const linhas = porLinha(el);
+    const cabe = el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().width <= largura + 0.5;
+    if (cabe && Math.min(...linhas.slice(0, -1)) >= linhas[linhas.length - 1]) return;
     span.replaceWith(...span.childNodes);
     el.normalize();
   }
