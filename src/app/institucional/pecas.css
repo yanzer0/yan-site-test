@@ -1763,56 +1763,6 @@ html:has(.tela-cheia[open]) {
   font-weight: 700;
   color: var(--teal-900);
 }
-/* the five movements track only exists beside the tear on a wide screen; on a phone the pills were noise (round 22) */
-.rasgo__linha {
-  display: none;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.rasgo__linha span {
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px 8px 8px;
-  border-radius: 999px;
-  overflow: hidden;
-  background: rgba(7, 26, 22, 0.62);
-  font: 500 13px/1.1 var(--f-mono);
-  color: var(--warm);
-}
-.rasgo__linha span::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--lime);
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-}
-.rasgo__linha b {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: rgba(240, 240, 228, 0.18);
-  font-size: 11px;
-  transition: transform 0.4s var(--ease);
-}
-.rasgo__linha li.is-on span {
-  color: var(--ink);
-}
-.rasgo__linha li.is-on span::before {
-  opacity: 1;
-}
-.rasgo__linha li.is-on b {
-  background: var(--ink);
-  color: var(--lime);
-  transform: scale(1.08);
-}
 @media (min-width: 1024px) {
   .ins-sec.rasgo {
     padding: 48px clamp(20px, 3vw, 40px);
@@ -1839,33 +1789,6 @@ html:has(.tela-cheia[open]) {
     top: 50%;
     width: min(480px, 36%);
     transform: translate(-46%, -50%);
-  }
-  .rasgo__linha {
-    position: absolute;
-    right: clamp(28px, 3vw, 48px);
-    top: 72px;
-    bottom: 72px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: flex-end;
-  }
-  .rasgo__linha::before {
-    content: "";
-    position: absolute;
-    right: 18px;
-    top: 16px;
-    bottom: 16px;
-    width: 1px;
-    background: rgba(240, 240, 228, 0.4);
-  }
-  .rasgo__linha li {
-    position: relative;
-  }
-  .rasgo__linha span {
-    flex-direction: row-reverse;
-    padding: 8px 8px 8px 14px;
-    font-size: 14px;
   }
 }
 

@@ -388,15 +388,6 @@ export default function InstitucionalPage() {
                 </p>
               </div>
             </div>
-            <ol className="rasgo__linha" aria-label="Os cinco movimentos">
-              {MOVIMENTOS.map((m) => (
-                <li key={m.passo}>
-                  <span>
-                    <b>{m.numero}</b> {m.nome}
-                  </span>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
 
