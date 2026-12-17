@@ -78,14 +78,19 @@ export function digita(
   caret.style.height = `${altura}px`;
   palco.append(caret);
 
+  // Every caret stop is measured once, up front, in stage coordinates. Typing only flips opacity, so nothing moves;
+  // reading a rect inside onUpdate forced a full page layout per typist per frame (round 38: frames of 50 to 230 ms).
+  const o = origem();
+  const retangulos = unidades.map((u) => u.getBoundingClientRect());
+  const centro = (r: DOMRect): number => r.top + r.height / 2 - altura / 2 - o.y;
+  const paradas = retangulos.map((r) => ({ x: r.right - o.x, y: centro(r) }));
+  const inicio = retangulos[0] ? { x: retangulos[0].left - o.x, y: centro(retangulos[0]) } : null;
+
   let k = 0;
   const posiciona = (segue: boolean): void => {
-    const u = unidades[Math.max(0, k - 1)];
-    if (!u) return;
-    const r = u.getBoundingClientRect();
-    const o = origem();
-    const x = (k ? r.right : r.left) - o.x;
-    const y = r.top + r.height / 2 - altura / 2 - o.y;
+    const p = k ? paradas[k - 1] : inicio;
+    if (!p) return;
+    const { x, y } = p;
     caret.style.transform = `translate(${x}px, ${y}px)`;
     if (segue) {
       a.x += (x + 9 - a.x) * 0.35;

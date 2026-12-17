@@ -32,6 +32,7 @@ interface Camada {
   div: Divisao | null;
   html: string | null;
   ajuste: [number, number] | null;
+  r: Retangulo | null; // measured once at the start (round 38): a rect read per task forced a page layout each time
 }
 
 interface Tarefa {
@@ -73,6 +74,7 @@ export function enxame(sec: HTMLElement): () => void {
     div: null,
     html: null,
     ajuste: null,
+    r: null,
   }));
   const porEl = new Map(camadas.map((c) => [c.el, c]));
   for (const c of camadas) {
@@ -165,6 +167,7 @@ export function enxame(sec: HTMLElement): () => void {
     for (const c of camadas) {
       if (c.estado === "pronta") continue;
       const r = rect(c.el);
+      c.r = r;
       if (r.w < 1 || r.h < 1) {
         finaliza(c, true); // hidden at this size (the other situations)
         continue;
@@ -224,7 +227,7 @@ export function enxame(sec: HTMLElement): () => void {
   // ---------- tasks ----------
   async function esqueleto(a: Agente, c: Camada, gen: number): Promise<void> {
     const vivo = (): boolean => gen === geracao && estadoSecao === "montando" && c.estado !== "pronta";
-    const r = rect(c.el);
+    const r = c.r ?? rect(c.el);
     if (!(await vai(a, r.x, r.y)) || !vivo()) return;
     modo(a, "mira");
     const cx = caixa(palco!, r, {
@@ -273,7 +276,7 @@ export function enxame(sec: HTMLElement): () => void {
       if (ok && vivo()) finaliza(c);
       return;
     }
-    const r = rect(c.el);
+    const r = c.r ?? rect(c.el);
     const px = r.x + r.w * rand(0.3, 0.7);
     const py = r.y + Math.min(r.h, innerHeight * 0.8) * rand(0.3, 0.7);
     if (!(await vai(a, px, py)) || !vivo()) return;
@@ -347,7 +350,7 @@ export function enxame(sec: HTMLElement): () => void {
     c.caixa = null;
     const el = c.el;
     const [dx, dy] = c.ajuste;
-    const r = rect(el); // still out of place
+    const r = c.r ?? rect(el); // still out of place
     const ox = r.w * rand(0.35, 0.6);
     const oy = Math.min(r.h * 0.5, 60);
     if (!(await espera(rand(0.15, 0.35))) || !vivo()) return;
@@ -410,12 +413,21 @@ export function enxame(sec: HTMLElement): () => void {
   const mestre = gsap.timeline({ paused: true });
   relogio.usa(mestre);
   const ritmo = celular ? RITMO_CELULAR : RITMO;
+  // the start is watched by an observer, not by a rect read on every frame (round 38: that read forced a layout)
   const passo = (_t: number, dt: number): void => {
-    const s = dt / 1000;
-    if (!livre && trilho.getBoundingClientRect().top < innerHeight * 0.7) inicia();
-    if (estadoSecao !== "espera") mestre.time(mestre.time() + s * (livre ? 1 : ritmo));
+    if (estadoSecao !== "espera") mestre.time(mestre.time() + (dt / 1000) * (livre ? 1 : ritmo));
   };
   gsap.ticker.add(passo);
+  const largada = new IntersectionObserver(
+    ([e]) => {
+      if (e.isIntersecting || e.boundingClientRect.top < 0) {
+        largada.disconnect();
+        inicia();
+      }
+    },
+    { rootMargin: "0px 0px -30% 0px" },
+  );
+  largada.observe(trilho);
 
   // ---------- start, stop ----------
   sec.classList.add("monta");
@@ -429,6 +441,7 @@ export function enxame(sec: HTMLElement): () => void {
   return () => {
     geracao++;
     gsap.ticker.remove(passo);
+    largada.disconnect();
     tela.disconnect();
     paraDesenho();
     for (const a of ags) {
