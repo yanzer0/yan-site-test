@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-17
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -66,6 +66,8 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-26: rodada 23 na prévia: as pílulas dos cinco movimentos saem também no computador, sem sobrar espaço vazio ao lado do rasgo; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
 - AC-27: rodada 24 na prévia: cada caso aberto em /institucional/casos mostra, abaixo das entregas, um fluxograma de cards curtos com a IA destacada, linhas curvas e cantos arredondados; no computador em duas raias horizontais (IA em cima, equipe e sistemas embaixo), no celular em coluna; textos dos cards no HTML do servidor; 1440 e 375 sem rolagem lateral, zero travessão.
 - AC-28: rodada 25 na prévia: ao abrir um caso, o fluxo é desenhado por cursores card a card na ordem, com as linhas se ligando aos cards (só transform e opacity, nada sob reduced motion); cards numerados, inclinam sob o mouse como as janelas dos movimentos e viram no clique mostrando o detalhe da etapa; um caso aberto por vez; textos no HTML do servidor; 1440 e 375 sem rolagem lateral, zero travessão.
+
+Rodada 25 em d01cbab: AC-28 passou na prévia yan-site-test-pfuwbs8co (1440: cursores desenham card a card e as linhas se ligam aos cards, cards viram com o detalhe, abrir a clínica fechou a revenda, 1 h1, sem travessão, scrollWidth 1425; 375 verificado no local, sem rolagem lateral). vitest 22/22, build exit 0.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
 
 ## Evidência (16/12)
