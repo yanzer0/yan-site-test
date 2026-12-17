@@ -67,10 +67,10 @@ export interface Mensagem {
 
 export const CONVERSA: readonly Mensagem[] = [
   { de: "Você", texto: "quanto fechamos hoje?", hora: "22h07", voce: true },
-  { de: "Financeiro", texto: "R$ 48.210?", hora: "22h09", numero: true },
-  { de: "Comercial", texto: "R$ 51.930?", hora: "22h11", numero: true },
-  { de: "Financeiro", texto: "planilha_final_v3.xlsx", hora: "22h12", arquivo: true },
-  { de: "Atendimento", texto: "tá com a Bia, vou ver e te falo", hora: "22h14" },
+  { de: "Fernanda - Financeiro", texto: "R$ 48.210?", hora: "22h09", numero: true },
+  { de: "Rafael - Comercial", texto: "R$ 51.930?", hora: "22h11", numero: true },
+  { de: "Fernanda - Financeiro", texto: "planilha_final_v3.xlsx", hora: "22h12", arquivo: true },
+  { de: "Júlia - Atendimento", texto: "tá com a Bia, vou ver e te falo", hora: "22h14" },
 ];
 
 export type Passo = "hoje" | "m1" | "m2" | "m3" | "m4" | "m5" | "val";

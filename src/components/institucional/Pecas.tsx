@@ -57,6 +57,7 @@ export function Pecas() {
         { acende },
         { rasgo },
         { abas },
+        { inclina },
       ] = await Promise.all([
         import("./motion/ajuste"),
         import("./motion/ceu"),
@@ -69,6 +70,7 @@ export function Pecas() {
         import("./motion/acende"),
         import("./motion/rasgo"),
         import("./motion/abas"),
+        import("./motion/inclina"),
       ]);
       if (!vivo) return;
       raiz.classList.add("tem-pecas");
@@ -91,6 +93,7 @@ export function Pecas() {
       raiz.querySelectorAll<HTMLElement>("[data-rasgo]").forEach((el) => paradas.push(rasgo(el)));
       raiz.querySelectorAll<HTMLElement>("[data-abas]").forEach((el) => paradas.push(abas(el)));
       raiz.querySelectorAll<HTMLElement>("[data-fecho]").forEach((el) => paradas.push(fecho(el)));
+      raiz.querySelectorAll<HTMLElement>("[data-inclina]").forEach((el) => paradas.push(inclina(el)));
     })();
 
     return para;

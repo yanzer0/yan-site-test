@@ -346,8 +346,7 @@
   text-wrap: pretty;
 }
 .cena__corpo .conversa {
-  margin: 0;
-  width: 100%;
+  margin: 8px auto 0;
 }
 /* the words light up one by one while the motion runs; without it they are already lit */
 .tem-pecas .acende .ac__p {
@@ -445,100 +444,37 @@
   font-size: clamp(18px, 1.5vw, 22px);
 }
 
-/* ── the 22h07 group chat (Conversa.tsx) ── */
+/* ── the 22h07 group chat: a phone screenshot in a thin bezel, slightly turned (Conversa.tsx) ── */
 .conversa {
   position: relative;
   z-index: 2;
-  width: min(360px, 100%);
-  margin: -96px 0 0 auto;
-  padding: 14px 14px 16px;
-  border-radius: 20px;
-  border: 1px solid rgba(240, 240, 228, 0.16);
-  background: rgba(11, 36, 32, 0.82);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  backdrop-filter: blur(18px) saturate(1.2);
-  box-shadow: 0 30px 60px -24px rgba(0, 13, 8, 0.8);
-  color: var(--warm);
-  font-family: var(--f-corpo);
+  width: min(340px, 78vw);
+  margin: 0 auto;
+  padding: 7px;
+  border-radius: 34px;
+  background: #0b1714;
+  box-shadow:
+    inset 0 0 0 1px rgba(240, 240, 228, 0.16),
+    0 40px 80px -30px rgba(0, 13, 8, 0.9);
+  transform: rotate(2deg);
 }
-.ins .conversa__topo {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin: 0 4px 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(240, 240, 228, 0.12);
-  font-size: 13px;
+.conversa img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
 }
-.conversa__grupo {
-  font-weight: 600;
-}
-.conversa__hora {
-  font-family: var(--f-mono);
-  font-size: 11px;
-  opacity: 0.7;
-}
-.conversa__lista {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.conversa__msg {
-  justify-self: start;
-  display: grid;
-  gap: 2px;
-  max-width: 86%;
-  padding: 8px 12px 6px;
-  border-radius: 4px 14px 14px 14px;
-  background: rgba(240, 240, 228, 0.1);
-}
-.conversa__msg.is-voce {
-  justify-self: end;
-  border-radius: 14px 4px 14px 14px;
-  background: var(--teal-500);
-  color: var(--white);
-}
-.conversa__de {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--teal-300);
-}
-.conversa__texto {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 15px;
-  line-height: 1.35;
-}
-.conversa__msg.is-numero .conversa__texto {
-  font-family: var(--f-mono);
-  font-size: 16px;
-  color: var(--lime);
-}
-.conversa__msg.is-arquivo .conversa__texto {
-  font-family: var(--f-mono);
-  font-size: 13px;
-}
-.conversa__h {
-  justify-self: end;
-  font-family: var(--f-mono);
-  font-size: 10px;
-  opacity: 0.6;
-}
-/* the messages arrive one by one */
-.tem-pecas .conversa .conversa__msg {
+/* it rises into place when it reaches the screen (motion/revela.ts adds .entrou) */
+.tem-pecas .conversa {
   opacity: 0;
-  transform: translateY(10px) scale(0.98);
-}
-.tem-pecas .conversa.entrou .conversa__msg {
-  opacity: 1;
-  transform: none;
+  transform: translateY(28px) rotate(2deg);
   transition:
-    opacity 0.45s var(--ease),
-    transform 0.6s var(--ease);
-  transition-delay: calc(0.2s + var(--i) * 0.55s);
+    opacity 0.6s var(--ease),
+    transform 0.9s var(--ease);
+}
+.tem-pecas .conversa.entrou {
+  opacity: 1;
+  transform: rotate(2deg);
 }
 @media (min-width: 1024px) {
   .cena__corpo {
@@ -725,8 +661,8 @@
     padding: 0 8px;
     font-size: 13px;
   }
-  .ins-logo span {
-    width: 88px;
+  .ins-logo img {
+    width: 100px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1778,7 +1714,7 @@
   font-size: clamp(48px, 8.6vw, 148px);
   line-height: 0.92;
   letter-spacing: -0.05em;
-  color: var(--warm);
+  color: var(--white);
 }
 .proto__nome span {
   color: var(--lime);
@@ -1793,43 +1729,91 @@
   font-size: 18px;
   color: rgba(240, 240, 228, 0.86);
 }
+/* the five movements as a connected route: numbered stops on one line, the IA stop lit in lime */
 .proto__trilha {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: 32px 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 880px;
+  margin: 44px auto 0;
   padding: 0;
   list-style: none;
 }
 .proto__trilha li {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px 8px 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(240, 240, 228, 0.18);
-  background: rgba(11, 36, 32, 0.6);
-  font: 500 14px/1 var(--f-mono);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  font: 500 14px/1.2 var(--f-mono);
   color: var(--warm);
+}
+.proto__trilha li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: calc(50% + 32px);
+  right: calc(-50% + 32px);
+  height: 1px;
+  background: rgba(240, 240, 228, 0.32);
+}
+.proto__trilha li:nth-child(2)::before {
+  background: linear-gradient(90deg, rgba(240, 240, 228, 0.32), var(--lime));
+}
+.proto__trilha li.is-ia::before {
+  background: linear-gradient(90deg, var(--lime), rgba(240, 240, 228, 0.32));
 }
 .proto__trilha b {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  background: rgba(240, 240, 228, 0.14);
-  font-size: 12px;
+  border: 1px solid rgba(240, 240, 228, 0.36);
+  background: rgba(11, 36, 32, 0.72);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--white);
 }
 .proto__trilha li.is-ia {
+  color: var(--lime);
+}
+.proto__trilha li.is-ia b {
   border-color: var(--lime);
   background: var(--lime);
   color: var(--ink);
+  box-shadow: 0 0 0 7px rgba(198, 255, 52, 0.16);
 }
-.proto__trilha li.is-ia b {
-  background: var(--ink);
-  color: var(--lime);
+@media (max-width: 640px) {
+  .proto__trilha {
+    grid-template-columns: 1fr;
+    width: fit-content;
+    margin-top: 32px;
+  }
+  .proto__trilha li {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 16px;
+    font-size: 15px;
+  }
+  .proto__trilha li:last-child {
+    padding-bottom: 0;
+  }
+  .proto__trilha li:not(:last-child)::before {
+    top: 46px;
+    bottom: 0;
+    left: 22px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+  .proto__trilha li:nth-child(2)::before {
+    background: linear-gradient(180deg, rgba(240, 240, 228, 0.32), var(--lime));
+  }
+  .proto__trilha li.is-ia::before {
+    background: linear-gradient(180deg, var(--lime), rgba(240, 240, 228, 0.32));
+  }
 }
 
 .abas {
@@ -1847,11 +1831,22 @@
   border: 0;
 }
 .abas__escolha legend {
-  margin-bottom: 14px;
+  margin-bottom: 18px;
   padding: 0;
-  font-weight: 600;
+  max-width: 34em;
   font-size: 17px;
-  color: var(--warm);
+  line-height: 1.45;
+  color: rgba(240, 240, 228, 0.8);
+}
+.abas__escolha legend strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--white);
 }
 /* the four situations as a 2 x 2 of cards: icon and label on top, the sentence the reader recognizes underneath */
 .abas__opcoes {
@@ -1947,26 +1942,6 @@
   to {
     transform: scaleX(1);
   }
-}
-.ins .abas__muda {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 18px 0 0;
-  max-width: none;
-  font-size: 16px;
-  color: var(--warm);
-}
-.ins .abas__muda::before {
-  content: "";
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--lime);
-}
-.abas__escolha .ins-ficticio {
-  margin-top: 10px;
 }
 .abas__visual {
   position: relative;
@@ -2402,4 +2377,151 @@
     bottom: 14px;
     font-size: 11px;
   }
+}
+
+/* ══════════ example screens as app windows (ProfitizeBuild "Relevo", adapted) ══════════
+   Movements 1, 2 and 3: the example sentence sits in a product window with a bar (Infuser mark, movement, chosen
+   situation). The stage is in perspective and the window leans under the mouse (motion/inclina.ts, transform only). */
+.tela-palco {
+  perspective: 1400px;
+}
+.tela-inclina {
+  transform: rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+  transition: transform 0.3s var(--ease);
+}
+.ins .ins-tela--janela {
+  position: relative;
+  display: block;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(31, 111, 95, 0.22);
+  background: var(--white);
+  box-shadow: 0 30px 60px -34px rgba(20, 58, 49, 0.45);
+}
+/* a soft cold light from the top left corner, still */
+.ins-tela--janela::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at 18% 0%, rgba(31, 111, 95, 0.07), transparent 62%);
+}
+.tela__barra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(31, 111, 95, 0.14);
+  background: rgba(31, 111, 95, 0.04);
+  font: 500 13px/1 var(--f-mono);
+  color: var(--ink);
+}
+.tela__marca {
+  flex: none;
+  width: 22px;
+  height: auto;
+}
+.tela__marca--lime {
+  display: none;
+}
+.tela__nome {
+  letter-spacing: 0.02em;
+}
+.tela__sit {
+  margin-left: auto;
+}
+.tela__sit span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(31, 111, 95, 0.1);
+  color: var(--teal-700);
+}
+.ins .ins-tela--janela .tela__sit [data-sit] {
+  display: none;
+}
+.ins .ins-tela--janela .tela__sit [data-sit="1"],
+.ins:has(#sit-2:checked) .ins-tela--janela .tela__sit [data-sit="2"],
+.ins:has(#sit-3:checked) .ins-tela--janela .tela__sit [data-sit="3"],
+.ins:has(#sit-4:checked) .ins-tela--janela .tela__sit [data-sit="4"] {
+  display: inline-block;
+}
+.ins:is(:has(#sit-2:checked), :has(#sit-3:checked), :has(#sit-4:checked)) .ins-tela--janela .tela__sit [data-sit="1"] {
+  display: none;
+}
+.tela__corpo {
+  position: relative;
+  padding: 22px 24px 26px 28px;
+}
+.tela__corpo::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 28px;
+  left: 16px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--lime);
+}
+.ins .ins-tela--janela .tela__corpo p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+/* movement 3 is on the aurora: the window turns dark glass and the mark goes lime */
+.ins .enx .ins-tela--janela {
+  border-color: rgba(240, 240, 228, 0.18);
+  background: rgba(11, 36, 32, 0.78);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: 0 40px 90px -36px rgba(0, 13, 8, 0.85);
+}
+.enx .ins-tela--janela::after {
+  background: radial-gradient(520px circle at 18% 0%, rgba(198, 255, 52, 0.08), transparent 62%);
+}
+.enx .tela__barra {
+  border-bottom-color: rgba(240, 240, 228, 0.12);
+  background: rgba(240, 240, 228, 0.04);
+  color: var(--warm);
+}
+.enx .tela__marca--lime {
+  display: block;
+}
+.enx .tela__marca--teal {
+  display: none;
+}
+.enx .tela__sit span {
+  background: rgba(198, 255, 52, 0.14);
+  color: var(--lime);
+}
+.ins .enx .ins-tela--janela .tela__corpo p {
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 1.45;
+  color: var(--white);
+}
+@media (min-width: 1024px) {
+  .enx .tela__corpo {
+    padding: 36px 40px 40px 48px;
+  }
+  .enx .tela__corpo::before {
+    top: 40px;
+    bottom: 44px;
+    left: 26px;
+  }
+  .enx .ins-tela--janela {
+    min-height: 0;
+  }
+}
+@media (max-width: 380px) {
+  .tela__barra {
+    flex-wrap: wrap;
+  }
+}
+/* in the two steps the window fills its row, so both end at the same height */
+.passo .tela-palco,
+.passo .tela-inclina {
+  display: grid;
 }

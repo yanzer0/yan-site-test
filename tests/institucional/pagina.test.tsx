@@ -52,7 +52,6 @@ describe("/institucional", () => {
       "A rotina antiga só sai quando a nova provar que funciona.",
       "E o resto da empresa?",
       "Isso foi um exemplo. O próximo processo é o seu.",
-      "Exemplo com empresa e dados fictícios.",
     ];
     for (const trecho of trechos) expect(texto).toContain(trecho);
   });

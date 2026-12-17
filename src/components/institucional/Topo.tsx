@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
@@ -131,7 +132,9 @@ export function Topo({ cta }: { cta: ReactNode }) {
     <header className="topo" ref={raiz}>
       <div className="topo__barra">
         <a className="ins-logo topo__marca" href="#topo" aria-label="Infuser">
-          <span />
+          {/* v2 lockup: lime mark + warm wordmark at night, teal ink on the daylight bar */}
+          <Image className="ins-logo__noite" src="/institucional/logo-onyx.svg" alt="" width={124} height={26} priority />
+          <Image className="ins-logo__dia" src="/institucional/logo-claro.svg" alt="" width={124} height={26} />
         </a>
         <nav className="topo__nav" aria-label="Seções" ref={nav}>
           <span className="topo__realce" aria-hidden="true" />

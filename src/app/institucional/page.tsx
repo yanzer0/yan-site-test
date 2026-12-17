@@ -69,18 +69,44 @@ function Botao() {
  * What the example screen shows at this step, one paragraph per situation.
  * `montada` marks it as layers for the swarm in movement 3 (the box is born out of place and an agent drags it in).
  */
-function Tela({ passo, montada = false }: { passo: Passo; montada?: boolean }) {
+function Tela({ passo, montada = false, janela }: { passo: Passo; montada?: boolean; janela?: string }) {
+  const linhas = SITUACOES.map((s) => (
+    <p key={s.id} data-sit={s.id} data-camada={montada ? "texto" : undefined}>
+      {s.tela[passo]}
+    </p>
+  ));
+  if (!janela) {
+    return (
+      <div className="ins-tela" data-camada={montada ? "bloco" : undefined} data-ajusta={montada ? "70,34" : undefined}>
+        {linhas}
+      </div>
+    );
+  }
+  // Framed as an app window, from the ProfitizeBuild "Relevo" component: a stage in perspective that leans under the
+  // mouse (motion/inclina.ts). The bar names the movement and the situation chosen above.
   return (
-    <div
-      className="ins-tela"
-      data-camada={montada ? "bloco" : undefined}
-      data-ajusta={montada ? "70,34" : undefined}
-    >
-      {SITUACOES.map((s) => (
-        <p key={s.id} data-sit={s.id} data-camada={montada ? "texto" : undefined}>
-          {s.tela[passo]}
-        </p>
-      ))}
+    <div className="tela-palco" data-inclina="">
+      <div className="tela-inclina">
+        <div
+          className="ins-tela ins-tela--janela"
+          data-camada={montada ? "bloco" : undefined}
+          data-ajusta={montada ? "70,34" : undefined}
+        >
+          <div className="tela__barra" data-camada={montada ? "texto" : undefined} aria-hidden="true">
+            <Image className="tela__marca tela__marca--lime" src="/institucional/marca-lime.svg" alt="" width={22} height={16} />
+            <Image className="tela__marca tela__marca--teal" src="/institucional/marca-teal.svg" alt="" width={22} height={16} />
+            <span className="tela__nome">{janela}</span>
+            <span className="tela__sit">
+              {SITUACOES.map((s) => (
+                <span key={s.id} data-sit={s.id}>
+                  {s.rotulo}
+                </span>
+              ))}
+            </span>
+          </div>
+          <div className="tela__corpo">{linhas}</div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -108,7 +134,7 @@ function Enxame({ m }: { m: Movimento }) {
               <strong>O que você recebe:</strong> {m.recebe}
             </p>
           </div>
-          <Tela passo={m.passo} montada />
+          <Tela passo={m.passo} montada janela={m.nome} />
         </div>
         <div className="enx__agentes" aria-hidden="true">
           {[1, 2, 3, 4, 5, 6].map((n) => (
@@ -207,7 +233,7 @@ export default function InstitucionalPage() {
         <Abertura
           prova={
             <p className="ins-prova">
-              <span className="ins-definir">[DEFINIR: número]</span> empresas atendidas no Brasil e nos Estados
+              14 empresas atendidas no Brasil e nos Estados
               Unidos · indústria, revenda de veículos, advocacia, clínica, terceiro setor e comércio online
             </p>
           }
@@ -341,7 +367,10 @@ export default function InstitucionalPage() {
             <div className="abas" data-abas="">
               <div className="abas__grade">
                 <fieldset className="abas__escolha">
-                  <legend>Veja acontecer. Escolha a situação mais parecida com a sua:</legend>
+                  <legend>
+                    <strong>Veja acontecer.</strong>{" "}
+                    <span>Escolha a situação mais parecida com a sua. Ela vira o exemplo dos cinco movimentos logo abaixo.</span>
+                  </legend>
                   <div className="abas__opcoes">
                     {SITUACOES.map((s) => {
                       const Icone = ICONE_DA_SITUACAO[s.id];
@@ -360,10 +389,6 @@ export default function InstitucionalPage() {
                       );
                     })}
                   </div>
-                  <p className="abas__muda">
-                    A situação que você escolher vira o exemplo dos cinco movimentos logo abaixo.
-                  </p>
-                  <p className="ins-ficticio">Exemplo com empresa e dados fictícios.</p>
                 </fieldset>
                 <div className="abas__visual">
                   <div className="por-sit abas__fotos" aria-hidden="true">
@@ -393,6 +418,11 @@ export default function InstitucionalPage() {
 
           <div className="ins-movs">
             <div className="ins-ind-wrap">
+              <div className="ins-ind-num" aria-hidden="true">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <span key={n}>{n}</span>
+                ))}
+              </div>
               <ol className="ins-ind" aria-label="Os cinco movimentos">
                 {MOVIMENTOS.map((m) => (
                   <li key={m.passo}>
@@ -435,7 +465,7 @@ export default function InstitucionalPage() {
                     <p className="ins-recebe">
                       <strong>O que você recebe:</strong> {m.recebe}
                     </p>
-                    <Tela passo={m.passo} />
+                    <Tela passo={m.passo} janela={m.nome} />
                   </li>
                 ))}
               </ol>
