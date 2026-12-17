@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -25,7 +25,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19]
   stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19]
-  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18]
+  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
 
@@ -130,3 +130,5 @@ Rodada 14 entregue em 5f60065. Prévia do Git https://yan-site-test-ft9f6obit-yb
 Rodada 15 entregue em 88a909b. Prévia do Git https://yan-site-test-8ouzxit31-ybotossi-5702s-projects.vercel.app/institucional conferida: 4 passos e 4 frases e o comparador (role slider) no HTML do servidor, noindex, 1 H1, zero travessão; passos giram sozinhos (Pedidos para Conferência em 5,4 s) e param no clique; comparador faz a dica, arrasta e anda pelas teclas; 1440 e 375 sem rolagem lateral.
 
 Correção em f31bddc: a troca de classe do movimento 5 tinha tirado a classe passos da lista dos movimentos 1 e 2 (texto escuro no fundo escuro). Devolvida, com teste; conferida na prévia https://yan-site-test-efdx03izs-ybotossi-5702s-projects.vercel.app/institucional.
+
+Rodada 16 em b792bd2: captura real da página inicial do Painel OS no movimento 4 (empresa fictícia Trama Fina Uniformes, ambiente local), copa rebaixada para o painel aparecer inteiro; conferida na prévia https://yan-site-test-hwlz8eub4-ybotossi-5702s-projects.vercel.app/institucional.
