@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -25,7 +25,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12]
   stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12]
-  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11]
+  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
 
@@ -107,3 +107,5 @@ Rodada 9 entregue no commit 7df9bbe: vitest 6/6, eslint 0 erros, build ok; 1440 
 ## Rodada 10 (16/12 noite)
 
 Pedido do Yan com 6 prints: órfãs nos títulos, tirar a caixa do Integrar, logo do rodapé mais visível, mais contraste no logo do topo, chat do hero no modelo do nosso, opções de botões e de texto para o fechamento.
+
+Rodada 10 entregue em 6d9cc62. Prévia https://yan-site-test-ji3wir49n-ybotossi-5702s-projects.vercel.app/institucional conferida: noindex, 1 H1, 6 perguntas no HTML, sem caixa no movimento 5, zero travessão; 1440 e 375 sem rolagem lateral. Botões e frase final aguardam a escolha do Yan.
