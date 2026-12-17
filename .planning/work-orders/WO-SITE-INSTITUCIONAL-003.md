@@ -1,8 +1,8 @@
 ---
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
-updated: 2026-12-16
-status: in_progress
+updated: 2026-12-17
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -25,7 +25,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25]
   stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25]
-  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24]
+  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
 
@@ -148,3 +148,5 @@ Rodada 19 em 2abe8c7: print do Yan (Screenshot_2, 2554 x 1225) em WebP sem perda
 Rodada 20 em 8c0e8f4: auditoria mobile em 375, 360 e 414; botão fixo some no topo e no fim (conferido na prévia https://yan-site-test-nusced0po-ybotossi-5702s-projects.vercel.app/institucional), toque de 44 px nos links do topo, sem rolagem lateral, 1 H1, zero travessão, sem copy nova.
 
 Rodada 21 em c3c5fba: print do movimento 4 abre em tela cheia (botão com aria-label, dialog nativo); em pé a imagem deita e ocupa 375 x 812, deitado ocupa 812 x 375; fecha por X, Esc e toque fora; teclado testado; conferido na prévia https://yan-site-test-n21c2qwmf-ybotossi-5702s-projects.vercel.app/institucional.
+
+Rodada 22 em e051947: celular com o movimento 3 automático (textos antes dos cards, sem prender a rolagem), sem as pílulas dos cinco movimentos, página terminando no rodapé; seções Casos (template Margem) e Dúvidas (template Tona) no celular e no computador; página /institucional/casos com 11 casos anonimizados; menu salta direto para a seção; 19 testes verdes, build ok; conferido na prévia https://yan-site-test-rh2feii81-ybotossi-5702s-projects.vercel.app/institucional em 375 e 1440, sem rolagem lateral, 1 H1 por página, zero travessão.
