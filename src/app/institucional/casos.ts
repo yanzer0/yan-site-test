@@ -14,12 +14,19 @@ export const AREAS = {
 
 export type Area = keyof typeof AREAS;
 
+/** one card of a case flow: who acts (lane) and what happens, in a few words; the detail stays in the list above it */
+export interface Passo {
+  tipo: "entrada" | "ia" | "equipe" | "sistema";
+  titulo: string;
+}
+
 export interface Caso {
   id: string;
   area: Area;
   segmento: string;
   resumo: string;
   entregas: readonly string[];
+  fluxo: readonly Passo[];
   destaque: boolean;
 }
 
@@ -36,6 +43,13 @@ export const CASOS: readonly Caso[] = [
       "Alertas no Teams e resumo no fim do dia",
       "Cérebro com chat interno e painel por pessoa e por área",
     ],
+    fluxo: [
+      { tipo: "entrada", titulo: "Pedido novo chega" },
+      { tipo: "ia", titulo: "Confere pedido, proposta e ERP" },
+      { tipo: "ia", titulo: "Aponta a divergência e a fonte" },
+      { tipo: "equipe", titulo: "Uma pessoa aprova" },
+      { tipo: "sistema", titulo: "ERP atualizado e alerta no Teams" },
+    ],
     destaque: true,
   },
   {
@@ -51,6 +65,13 @@ export const CASOS: readonly Caso[] = [
       "Placar e funil por consultor, com o WhatsApp dentro do painel",
       "Revisão das conversas de atendimento pela IA",
     ],
+    fluxo: [
+      { tipo: "entrada", titulo: "Carro comprado em leilão" },
+      { tipo: "ia", titulo: "Agente cadastra o carro" },
+      { tipo: "sistema", titulo: "Estoque nos dois sistemas" },
+      { tipo: "ia", titulo: "Relatório de receita e cobrança" },
+      { tipo: "equipe", titulo: "Consultores no placar e no funil" },
+    ],
     destaque: true,
   },
   {
@@ -65,6 +86,13 @@ export const CASOS: readonly Caso[] = [
       "Alertas no Telegram e relatório de recompra",
       "Painel com login pelo Google",
     ],
+    fluxo: [
+      { tipo: "entrada", titulo: "Cliente pergunta no marketplace" },
+      { tipo: "ia", titulo: "Busca no catálogo de 255 produtos" },
+      { tipo: "ia", titulo: "Sugere a resposta com a fonte" },
+      { tipo: "equipe", titulo: "Uma pessoa confirma" },
+      { tipo: "sistema", titulo: "Resposta enviada" },
+    ],
     destaque: true,
   },
   {
@@ -78,6 +106,13 @@ export const CASOS: readonly Caso[] = [
       "Resultado por profissional",
       "Chat que cita a fonte de cada resposta",
     ],
+    fluxo: [
+      { tipo: "entrada", titulo: "Dados de cada unidade" },
+      { tipo: "ia", titulo: "Calcula faltas, cancelamentos e ocupação" },
+      { tipo: "ia", titulo: "Mede a receita perdida" },
+      { tipo: "sistema", titulo: "Painel por unidade e profissional" },
+      { tipo: "equipe", titulo: "Gestão pergunta no chat" },
+    ],
     destaque: true,
   },
   {
@@ -90,6 +125,13 @@ export const CASOS: readonly Caso[] = [
       "Painel com acesso por área",
       "Resumo diário para cada pessoa",
       "Fila diária de acompanhamento dos processos de busca e apreensão no sistema judicial",
+    ],
+    fluxo: [
+      { tipo: "entrada", titulo: "Processos de busca e apreensão" },
+      { tipo: "ia", titulo: "Monta a fila do dia" },
+      { tipo: "ia", titulo: "Resumo diário para cada pessoa" },
+      { tipo: "sistema", titulo: "Painel com acesso por área" },
+      { tipo: "equipe", titulo: "Equipe acompanha cada processo" },
     ],
     destaque: true,
   },
@@ -105,6 +147,13 @@ export const CASOS: readonly Caso[] = [
       "Painel de vendas para a diretoria",
       "Motor de cálculo de comissão",
     ],
+    fluxo: [
+      { tipo: "entrada", titulo: "CRM e financeiro, só leitura" },
+      { tipo: "ia", titulo: "Calcula a comissão" },
+      { tipo: "sistema", titulo: "Painel de vendas da diretoria" },
+      { tipo: "equipe", titulo: "Pergunta em linguagem natural" },
+      { tipo: "ia", titulo: "Responde com os dados da empresa" },
+    ],
     destaque: false,
   },
   {
@@ -118,6 +167,13 @@ export const CASOS: readonly Caso[] = [
       "Lote diário de criativos feito a partir da foto real do produto",
       "Textos por país, que só saem com aprovação",
     ],
+    fluxo: [
+      { tipo: "entrada", titulo: "Meta, Google, Shopify e Klaviyo" },
+      { tipo: "ia", titulo: "Ações do dia por campanha" },
+      { tipo: "ia", titulo: "Criativos a partir da foto real" },
+      { tipo: "ia", titulo: "Textos para cada país" },
+      { tipo: "equipe", titulo: "Nada sai sem aprovação" },
+    ],
     destaque: false,
   },
   {
@@ -130,6 +186,12 @@ export const CASOS: readonly Caso[] = [
       "Painel por pessoa",
       "Conexão com as ferramentas de IA que a equipe já usa",
     ],
+    fluxo: [
+      { tipo: "entrada", titulo: "Conhecimento da equipe" },
+      { tipo: "sistema", titulo: "Base de conhecimento" },
+      { tipo: "ia", titulo: "Ferramentas de IA consultam a base" },
+      { tipo: "equipe", titulo: "Painel para cada pessoa" },
+    ],
     destaque: false,
   },
   {
@@ -138,6 +200,12 @@ export const CASOS: readonly Caso[] = [
     segmento: "Incorporadora imobiliária",
     resumo: "Segundo cérebro e painel que lê o CRM",
     entregas: ["Segundo cérebro da empresa", "Painel que lê o CRM"],
+    fluxo: [
+      { tipo: "entrada", titulo: "CRM da empresa" },
+      { tipo: "sistema", titulo: "Painel que lê o CRM" },
+      { tipo: "equipe", titulo: "Equipe pergunta" },
+      { tipo: "ia", titulo: "Segundo cérebro responde" },
+    ],
     destaque: false,
   },
   {
@@ -149,6 +217,11 @@ export const CASOS: readonly Caso[] = [
       "Estúdio de criação de carrosséis e criativos",
       "Cada peça sai na identidade do produto, sem depender de designer para cada uma",
     ],
+    fluxo: [
+      { tipo: "entrada", titulo: "Identidade de cada produto" },
+      { tipo: "ia", titulo: "Cria carrossel e criativo" },
+      { tipo: "sistema", titulo: "Peça pronta, sem designer por peça" },
+    ],
     destaque: false,
   },
   {
@@ -157,6 +230,12 @@ export const CASOS: readonly Caso[] = [
     segmento: "Consultoria",
     resumo: "Cérebro e CRM dentro do painel, já em uso",
     entregas: ["Cérebro da consultoria", "CRM dentro do painel, já em uso pela equipe"],
+    fluxo: [
+      { tipo: "entrada", titulo: "Conhecimento da consultoria" },
+      { tipo: "ia", titulo: "Cérebro da consultoria" },
+      { tipo: "sistema", titulo: "CRM dentro do painel" },
+      { tipo: "equipe", titulo: "Equipe usa no dia a dia" },
+    ],
     destaque: false,
   },
 ];

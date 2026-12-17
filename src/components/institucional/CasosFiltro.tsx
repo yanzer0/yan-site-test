@@ -4,13 +4,14 @@ import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { AREAS, CASOS, type Area } from "@/app/institucional/casos";
+import { Fluxo } from "@/components/institucional/Fluxo";
 
 type Filtro = Area | "todos";
 
 /**
  * Every delivered case, from the ProfitizeBuild "Margem" index: working filter pills with the count beside them, and
  * one typographic row per client that floods with the accent under the pointer. Each row opens (native <details>)
- * to show what was built. Server-rendered with every case in the HTML; the filter only hides rows.
+ * to show what was built, then the same work as a flowchart. Server-rendered with every case in the HTML; the filter only hides rows.
  */
 export function CasosFiltro() {
   const [filtro, setFiltro] = useState<Filtro>("todos");
@@ -52,11 +53,14 @@ export function CasosFiltro() {
                   <Plus size={18} strokeWidth={2} />
                 </span>
               </summary>
-              <ul className="caso__entregas">
-                {c.entregas.map((e) => (
-                  <li key={e}>{e}</li>
-                ))}
-              </ul>
+              <div className="caso__corpo">
+                <ul className="caso__entregas">
+                  {c.entregas.map((e) => (
+                    <li key={e}>{e}</li>
+                  ))}
+                </ul>
+                <Fluxo passos={c.fluxo} titulo={c.segmento} />
+              </div>
             </details>
           </li>
         ))}

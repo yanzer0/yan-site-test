@@ -47,6 +47,16 @@ describe("/institucional/casos", () => {
     expect(casos).toContain(`${CASOS.length} de ${CASOS.length} casos`);
   });
 
+  it("draws every case as a flow with at least one AI step, every card in the server HTML", () => {
+    for (const c of CASOS) {
+      expect(c.fluxo.some((p) => p.tipo === "ia")).toBe(true);
+      expect(c.fluxo.length).toBeGreaterThanOrEqual(3);
+      expect(c.fluxo.length).toBeLessThanOrEqual(5);
+      expect(casos).toContain(`aria-label="Fluxo: ${c.segmento}"`);
+      for (const p of c.fluxo) expect(casos).toContain(`<span class="fluxo__titulo">${p.titulo}</span>`);
+    }
+  });
+
   it("points the menu back to the sections of the home", () => {
     for (const id of ["protocolo", "casos", "duvidas"]) expect(casos).toContain(`href="/institucional#${id}"`);
   });

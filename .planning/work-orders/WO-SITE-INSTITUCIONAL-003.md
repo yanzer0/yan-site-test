@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -64,6 +64,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-24: rodada 21 na prévia: o print do movimento 4 continua inteiro na página e um toque abre o print em tela cheia; com o celular em pé a imagem aparece deitada ocupando a tela, e virando o celular ela fica na horizontal; fecha pelo botão, pelo Esc ou tocando fora; teclado e leitor de tela funcionam; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
 - AC-25: rodada 22 na prévia: no celular o movimento 3 se monta sozinho e rápido (textos primeiro, cards depois), sem prender a rolagem; as pílulas dos cinco movimentos saem do celular; a página termina no rodapé, sem faixa vazia; o menu leva às seções O Protocolo, Casos e Dúvidas, que existem no celular e no computador; Casos traz casos reais sem nome nem logo de cliente e abre uma página só de casos; Dúvidas traz perguntas reais de leads com respostas tiradas das fontes da Infuser; 1440 e 375 sem rolagem lateral, 1 H1 por página, zero travessão.
 - AC-26: rodada 23 na prévia: as pílulas dos cinco movimentos saem também no computador, sem sobrar espaço vazio ao lado do rasgo; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
+- AC-27: rodada 24 na prévia: cada caso aberto em /institucional/casos mostra, abaixo das entregas, um fluxograma de cards curtos com a IA destacada, linhas curvas e cantos arredondados; no computador em duas raias horizontais (IA em cima, equipe e sistemas embaixo), no celular em coluna; textos dos cards no HTML do servidor; 1440 e 375 sem rolagem lateral, zero travessão.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
 
 ## Evidência (16/12)

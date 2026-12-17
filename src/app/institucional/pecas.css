@@ -3361,3 +3361,168 @@ html:has(.tela-cheia[open]) {
     padding-right: 56px;
   }
 }
+
+/* ══ case flowchart (round 24): short cards, the AI lane on top, curved connectors measured in the browser ══ */
+.caso__corpo {
+  padding: 4px 0 32px;
+}
+.caso[open] .caso__corpo {
+  animation: ins-entra 0.5s var(--ease);
+}
+.caso__corpo .caso__entregas {
+  padding-bottom: 22px;
+}
+.fluxo {
+  position: relative;
+}
+.fluxo__trilho {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fluxo__raia {
+  display: none;
+}
+.ins .fluxo__passo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  width: 84%;
+  margin: 0;
+  padding: 14px 16px 16px;
+  border: 1px solid rgba(12, 12, 10, 0.12);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 14px 28px -18px rgba(20, 58, 49, 0.45);
+}
+.fluxo__passo--ia {
+  justify-self: end;
+}
+.ins .fluxo__passo--ia {
+  border-color: var(--teal-900);
+  background: var(--teal-900);
+  box-shadow:
+    inset 0 1px 0 rgba(198, 255, 52, 0.18),
+    0 16px 30px -16px rgba(20, 58, 49, 0.7);
+}
+.ins .fluxo__passo--entrada {
+  background: var(--warm);
+}
+.fluxo__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--teal-700);
+}
+.fluxo__passo--ia .fluxo__tag {
+  color: var(--lime);
+}
+.fluxo__titulo {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.fluxo__passo--ia .fluxo__titulo {
+  color: var(--white);
+}
+.fluxo__linhas {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.fluxo__linhas path {
+  fill: none;
+  stroke: var(--teal-500);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+.fluxo__linhas marker circle {
+  fill: var(--teal-500);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caso[open] .fluxo__passo {
+    animation: ins-entra 0.5s var(--ease) both;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+  .caso[open] .fluxo__linhas {
+    animation: fluxo-linhas 0.6s var(--ease) both;
+    animation-delay: calc(var(--n, 4) * 70ms);
+  }
+}
+@keyframes fluxo-linhas {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .caso__corpo {
+    padding: 8px 0 40px;
+  }
+  .caso__corpo .caso__entregas {
+    columns: 2;
+    column-gap: 48px;
+    max-width: none;
+    margin-right: 52px;
+  }
+  .caso__corpo .caso__entregas li {
+    break-inside: avoid;
+  }
+  .fluxo__trilho {
+    grid-template-columns: 96px repeat(var(--n), minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    column-gap: 32px;
+    row-gap: 18px;
+  }
+  /* the lanes: a tinted band per row, its label in the first column */
+  .fluxo__raia {
+    display: flex;
+    align-items: center;
+    grid-column: 1 / -1;
+    min-height: 132px;
+    padding-left: 18px;
+    border-radius: 22px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    color: var(--teal-700);
+  }
+  .fluxo__raia span {
+    max-width: 72px;
+  }
+  .fluxo__raia--ia {
+    grid-row: 1;
+    background: rgba(198, 255, 52, 0.22);
+  }
+  .fluxo__raia--equipe {
+    grid-row: 2;
+    border: 1px dashed rgba(20, 58, 49, 0.22);
+  }
+  .ins .fluxo__passo {
+    grid-column: var(--col);
+    grid-row: 2;
+    align-self: center;
+    align-content: start;
+    width: auto;
+    min-height: 104px;
+    margin: 14px 0;
+  }
+  .fluxo__passo--ia {
+    justify-self: stretch;
+  }
+  .ins .fluxo__passo--ia {
+    grid-row: 1;
+  }
+}
