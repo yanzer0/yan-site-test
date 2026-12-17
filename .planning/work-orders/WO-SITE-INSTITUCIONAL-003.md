@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -49,6 +49,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-09: rodada 7 na prévia: cena, causa, Protocolo com hoje, Mapear e Redesenhar refeitos com as seções do Ceru (manifesto que acende palavra a palavra, céu que rasga com a linha dos cinco movimentos, abas das situações trocando sozinhas e painel de passos); o carrossel sai e os rádios #sit-N continuam a fonte da situação; do movimento 3 para baixo sem mudança; 1440 e 375 sem vão, sem rolagem lateral, 1 H1, zero travessão.
 - AC-10: rodada 8 na prévia: cena centrada sem vão entre título, manifesto e conversa; cartões do dia refeitos com ícone e desfecho em destaque; fecho da cena centrado; Protocolo Catalisador com o nome em destaque, a trilha dos cinco movimentos e escolha de situação que diz o que muda; passos simétricos em painel claro da v2; seções de texto e imagem sem vão no meio; movimento 3 preenchido com agentes gerados no Codex; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
 - AC-11: rodada 9 na prévia: número de clientes ativos no lugar do marcador; logo com contraste; conversa das 22h07 como print de WhatsApp gerado no Codex, com o texto no HTML; Protocolo com o branco claro, trilha dos cinco movimentos refeita e a frase da escolha sem bolinha; sem os avisos de exemplo fictício; barra antiga dos movimentos de volta e centralizada; cartão do movimento 3 e telas de Mapear e Redesenhar refeitos; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
+- AC-12: rodada 10 na prévia: títulos e parágrafos sem palavra órfã e com mais largura em tela grande; caixa de exemplo do movimento 5 removida; logo do rodapé mais visível sem mudar o desenho; logo do topo com mais contraste; caixa de chat do hero no modelo do chat do painel Infuser, com perguntas mais específicas; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
 
 ## Evidência (16/12)
@@ -102,3 +103,7 @@ Evidência AC-10 (commit 1586cce): cena numa coluna centrada (título, manifesto
 Pedido do Yan em 9 prints: número real de clientes ativos (14, CRM), logo mais contrastado, conversa virando print de WhatsApp gerado no Codex com nomes fictícios, frase da escolha sem a bolinha, sem avisos de fictício, barra antiga dos movimentos centralizada, cartão do movimento 3, telas de Mapear e Redesenhar, branco do Protocolo e trilha dos movimentos.
 
 Rodada 9 entregue no commit 7df9bbe: vitest 6/6, eslint 0 erros, build ok; 1440 e 375 com 1 H1, zero travessão e sem rolagem lateral.
+
+## Rodada 10 (16/12 noite)
+
+Pedido do Yan com 6 prints: órfãs nos títulos, tirar a caixa do Integrar, logo do rodapé mais visível, mais contraste no logo do topo, chat do hero no modelo do nosso, opções de botões e de texto para o fechamento.
