@@ -30,7 +30,7 @@ export function Fecho({ cta }: { cta: ReactNode }) {
           segue para o próximo.
         </p>
         <p className="ins-fecho fim__titulo" data-fim="">
-          <strong>Isso foi um exemplo. O próximo processo é o seu.</strong>
+          <strong>Qual processo da sua empresa a gente olha primeiro?</strong>
         </p>
         <div className="fim__cta" data-fim="">
           {cta}

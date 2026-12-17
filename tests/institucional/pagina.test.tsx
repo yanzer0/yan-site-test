@@ -51,7 +51,7 @@ describe("/institucional", () => {
       "Tudo conectado ao que a empresa já usa.",
       "A rotina antiga só sai quando a nova provar que funciona.",
       "E o resto da empresa?",
-      "Isso foi um exemplo. O próximo processo é o seu.",
+      "Qual processo da sua empresa a gente olha primeiro?",
     ];
     for (const trecho of trechos) expect(texto).toContain(trecho);
   });
