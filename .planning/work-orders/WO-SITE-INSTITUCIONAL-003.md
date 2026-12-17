@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-17
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -175,3 +175,5 @@ Rodada 29 em c7e26a4: topo de casos com mais contraste (vidro mais escuro, halo 
 Rodada 30 em 2e385ad: lista de casos com trilhas fixas (area, segmento e resumo com 0px de diferenca entre linhas em 1000, 1440 e 1611), cards do fluxo sem sobreposicao (rotulo da raia no topo da faixa, cola do SemOrfas nao alarga mais a caixa nem deixa linha de cima menor que a ultima). Vitest 27/27, build ok, previa yan-site-test-7latgt4cr.
 
 Rodada 31 em 5ea4ca6: menu de icone no celular (abre e fecha com Esc na previa), esteira por animacao de CSS no toque e sem desfoque de fundo, cards com altura do texto (nenhum resumo sob o rodape em 320, 375 e 430), pauta fixa atras do conteudo em casos, filtros em grade 2x2 sem estouro em 320. Vitest 28/28, build ok, previa yan-site-test-obymg15s7. Travamento ao rolar nao medido em aparelho fisico.
+
+Rodada 32 em 310087c: filtros de casos centralizados no desktop (283px de cada lado em 1636), grade 2x2 mantida no celular, sem rolagem lateral. Vitest 28/28, build ok, previa yan-site-test-qlt3pqzwr.
