@@ -9,6 +9,7 @@ import { Fecho } from "@/components/institucional/Fecho";
 import { HoloCard } from "@/components/institucional/HoloCard";
 import { Integracoes } from "@/components/institucional/Integracoes";
 import { Pecas } from "@/components/institucional/Pecas";
+import { PrintTelaCheia } from "@/components/institucional/PrintTelaCheia";
 import { Comparador } from "@/components/institucional/Comparador";
 import { Rolagem } from "@/components/institucional/Rolagem";
 import { Topo } from "@/components/institucional/Topo";
@@ -266,13 +267,11 @@ function Amanhecer({ m }: { m: Movimento }) {
 
       <div className="am__camada am__painel" data-am="painel">
         <div className="am__painel-sobe">
-          <Image
-            className="am__captura"
+          <PrintTelaCheia
             src="/institucional/painel-os-inicio.webp"
             alt="Página inicial do Painel OS de uma empresa fictícia: o que espera aprovação, os indicadores da operação, as execuções dos últimos sete dias e a atividade recente"
             width={2554}
             height={1225}
-            unoptimized
           />
         </div>
       </div>

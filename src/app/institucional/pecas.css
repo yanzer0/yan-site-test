@@ -1208,6 +1208,119 @@
   border-radius: calc(var(--hu) * 18);
   box-shadow: 0 30px 80px rgba(12, 12, 10, 0.45);
 }
+/* the screenshot is a button that opens it full screen */
+.am__abrir {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: calc(var(--hu) * 18);
+  cursor: zoom-in;
+}
+.am__abrir:focus-visible {
+  outline: 2px solid var(--lime, #c6ff34);
+  outline-offset: 4px;
+}
+.am__ampliar {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: #0e0e0c;
+  background: var(--lime, #c6ff34);
+  box-shadow: 0 6px 18px rgba(12, 12, 10, 0.35);
+  transition: transform 0.25s var(--ease);
+}
+.am__abrir:hover .am__ampliar {
+  transform: scale(1.08);
+}
+@media (min-width: 761px) {
+  .am__ampliar {
+    right: 18px;
+    bottom: 18px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.tela-cheia {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0b0d0c;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.tela-cheia::backdrop {
+  background: #0b0d0c;
+}
+.tela-cheia[open] {
+  animation: tela-cheia-entra 0.25s var(--ease);
+}
+@keyframes tela-cheia-entra {
+  from {
+    opacity: 0;
+  }
+}
+html:has(.tela-cheia[open]) {
+  overflow: hidden;
+}
+.tela-cheia__img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+/* phone held upright: the image lies down to fill the screen; turning the phone sideways reads it straight */
+@media (orientation: portrait) and (max-width: 760px) {
+  .tela-cheia__img {
+    width: 100dvh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+.tela-cheia__fechar {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  color: #f0f0e4;
+  background: rgba(11, 13, 12, 0.78);
+  box-shadow: 0 4px 14px rgba(11, 13, 12, 0.3);
+  cursor: pointer;
+}
+.tela-cheia__fechar:focus-visible {
+  outline: 2px solid var(--lime, #c6ff34);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tela-cheia[open] {
+    animation: none;
+  }
+  .am__ampliar {
+    transition: none;
+  }
+}
 
 @media (max-width: 760px) {
   .ins-mov.am {

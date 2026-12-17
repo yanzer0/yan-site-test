@@ -79,6 +79,12 @@ describe("/institucional", () => {
     expect(texto).not.toContain("Todos os pedidos numa fila");
   });
 
+  it("opens the Painel OS capture full screen from a labelled button", () => {
+    expect(markup).toMatch(/<button[^>]*class="am__abrir"[^>]*aria-label="Ampliar a tela do Painel OS"/);
+    expect(markup).toMatch(/<dialog[^>]*class="tela-cheia"/);
+    expect(markup).toMatch(/<button[^>]*class="tela-cheia__fechar"[^>]*aria-label="Fechar"/);
+  });
+
   it("keeps the first two movements on their own list style, apart from the movement 5 steps", () => {
     expect(markup).toContain('<ol class="passos">');
     expect(markup).toContain('<div class="giro">');
