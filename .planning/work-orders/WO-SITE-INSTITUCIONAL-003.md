@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-17
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -183,3 +183,5 @@ Rodada 31 em 5ea4ca6: menu de icone no celular (abre e fecha com Esc na previa),
 Rodada 32 em 310087c: filtros de casos centralizados no desktop (283px de cada lado em 1636), grade 2x2 mantida no celular, sem rolagem lateral. Vitest 28/28, build ok, previa yan-site-test-qlt3pqzwr.
 
 Rodadas 33 e 34 em 7f94506, 8e9d591 e d7f96f5: faixa atras do topo de casos na cor do cabecalho; pilulas dos cinco movimentos de volta a direita do rasgo no computador (5 itens, acendem com a rolagem); nucleo das integracoes renomeado para itg__hub--chega, quadrado de 126px durante a animacao (a classe recebe colidia com o card O que voce recebe da rodada 29). Vitest 28/28, build ok, previa yan-site-test-4d6cw1m0x.
+
+Rodada 35 em 4275cf7: cursores do movimento 3 montam a secao sozinhos ao entrar na tela, 4x o tempo real no computador e 3x no celular; trilho de rolagem e pin removidos (trilho passou de 170svh extra para a altura da secao). Previa yan-site-test-3pqhjegr6: pronta em 2,1 s a 1600 px e 4,7 s a 375 px, sem rolagem lateral, 1 h1. Vitest 28/28, build ok.
