@@ -4288,3 +4288,10 @@ html:has(.tela-cheia[open]) {
     font-size: 13px;
   }
 }
+
+/* round 32, desktop: the filters centred over the list */
+@media (min-width: 641px) {
+  .indice__filtros {
+    justify-content: center;
+  }
+}
