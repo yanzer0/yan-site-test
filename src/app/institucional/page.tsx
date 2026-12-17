@@ -17,6 +17,8 @@ import { Pecas } from "@/components/institucional/Pecas";
 import { PrintTelaCheia } from "@/components/institucional/PrintTelaCheia";
 import { Comparador } from "@/components/institucional/Comparador";
 import { Rolagem } from "@/components/institucional/Rolagem";
+import { Entrada } from "@/components/institucional/Entrada";
+import { EntradaDecide } from "@/components/institucional/EntradaDecide";
 import { Topo } from "@/components/institucional/Topo";
 import {
   MOVIMENTOS,
@@ -289,6 +291,8 @@ export default function InstitucionalPage() {
         <i className="ceu-aurora" />
         <i className="ceu-dia" />
       </div>
+      <Entrada />
+      <EntradaDecide />
       <Topo cta={<Botao />} />
 
       <main>

@@ -4369,3 +4369,117 @@ html:has(.tela-cheia[open]) {
     font-size: 14px;
   }
 }
+
+/* round 36: Central Infuser, a quiet glass button beside the call to action (same glass as the link capsule) */
+.topo__central {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alt);
+  margin-right: 8px;
+  padding: 0 18px;
+  border: 1px solid rgba(240, 240, 228, 0.3);
+  border-radius: 999px;
+  background: rgba(240, 240, 228, 0.07);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  font: 500 14.5px / 1 var(--f-corpo);
+  white-space: nowrap;
+  color: var(--warm);
+  text-decoration: none;
+  transition:
+    background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+.topo__central:hover {
+  background: rgba(240, 240, 228, 0.16);
+}
+.topo--solto .topo__central {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ins[data-tema="dia"] .topo--solto .topo__central {
+  color: var(--ink);
+  border-color: rgba(12, 12, 10, 0.16);
+  background: transparent;
+}
+.ins[data-tema="dia"] .topo--solto .topo__central:hover {
+  background: rgba(31, 111, 95, 0.1);
+}
+@media (max-width: 899px) {
+  .topo__painel-cta {
+    display: grid;
+    gap: 8px;
+  }
+  .topo__painel-cta .topo__central {
+    min-height: 48px;
+    margin: 0;
+    font-size: 15px;
+  }
+}
+
+/* ══════════ opening (Entrada.tsx, round 36): the client area intro, its CSS copied as is (infuser-mcp
+   client-area/ui/approved.css, .introScreen4). The layer is server-rendered so the page never flashes before it;
+   without JS it fades out by itself. ══════════ */
+.introScreen4 {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #171717;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.optical4 {
+  position: absolute;
+  inset: 0;
+}
+.reveal4 {
+  width: clamp(180px, 24vw, 340px);
+  filter: brightness(0) invert(1);
+  opacity: 0;
+  clip-path: inset(0 76% 0 0);
+  transition:
+    clip-path 0.62s ease-out,
+    opacity 0.18s;
+}
+.introScreen4.revealed .reveal4 {
+  opacity: 1;
+  clip-path: inset(0);
+}
+.introScreen4.revealed .optical4 {
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+.introScreen4.revealed {
+  animation: fade4 0.35s 0.73s both;
+}
+@keyframes fade4 {
+  to {
+    opacity: 0;
+  }
+}
+/* never keep the page covered: without JS it leaves at once; if the script never runs it leaves after 9 s */
+.introScreen4 {
+  animation: some4 0.35s 9s both;
+}
+.introScreen4.sem-js {
+  animation: some4 0.35s 0.2s both;
+}
+@keyframes some4 {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+html[data-entrada="aberta"] {
+  overflow: hidden;
+}
+html[data-entrada="vista"] .introScreen4 {
+  display: none;
+}

@@ -12,12 +12,15 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * On a phone (under 900px) the capsule gives way to an icon button that opens a panel with the three anchors and the
  * call to action (round 31: "O Protocolo" broke in two next to the logo). The panel closes on Escape, on a tap outside,
  * on a link and when the screen grows past the phone width.
+ * Round 36: the Central Infuser (the free guides, /central) sits as a quiet button beside the call to action.
  */
 const LINKS = [
   { href: "#protocolo", rotulo: "O Protocolo" },
   { href: "#casos", rotulo: "Casos" },
   { href: "#duvidas", rotulo: "Dúvidas" },
 ] as const;
+
+const CENTRAL = { href: "/central", rotulo: "Central Infuser" } as const;
 
 /** `base` is the page the anchors live on: empty on the home, "/institucional" on the cases page */
 export function Topo({ cta, base = "" }: { cta: ReactNode; base?: string }) {
@@ -174,7 +177,12 @@ export function Topo({ cta, base = "" }: { cta: ReactNode; base?: string }) {
             </a>
           ))}
         </nav>
-        <div className="topo__fim">{cta}</div>
+        <div className="topo__fim">
+          <a className="topo__central" href={CENTRAL.href}>
+            {CENTRAL.rotulo}
+          </a>
+          {cta}
+        </div>
         <button
           type="button"
           className="topo__menu"
@@ -201,7 +209,12 @@ export function Topo({ cta, base = "" }: { cta: ReactNode; base?: string }) {
             </a>
           ))}
         </nav>
-        <div className="topo__painel-cta">{cta}</div>
+        <div className="topo__painel-cta">
+          <a className="topo__central" href={CENTRAL.href}>
+            {CENTRAL.rotulo}
+          </a>
+          {cta}
+        </div>
       </div>
     </header>
   );

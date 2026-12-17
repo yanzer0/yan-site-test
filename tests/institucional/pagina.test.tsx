@@ -117,6 +117,17 @@ describe("/institucional", () => {
     expect(markup).not.toMatch(/class="ins-btn" href="(?!\/diagnostico)/);
   });
 
+  it("covers the page with the client area opening from the first paint, and never strands it without JS", () => {
+    expect(markup).toMatch(/<div id="entrada" class="introScreen4 sem-js" role="img" aria-label="Abertura da Infuser">/);
+    expect(markup).toContain('src="/institucional/abertura/brand.svg"');
+    expect(markup).toContain('sessionStorage.getItem("infuser-entrada")');
+  });
+
+  it("puts the Central Infuser in the header, on the computer and in the phone panel", () => {
+    const central = markup.match(/<a class="topo__central" href="\/central">Central Infuser<\/a>/g);
+    expect(central).toHaveLength(2);
+  });
+
   it("has no em dash or en dash in the visible text", () => {
     expect(texto).not.toMatch(/[–—]/);
   });
