@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -60,6 +60,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-20: rodada 17 na prévia: o movimento 4 mostra só a captura, sem a moldura escura "Painel OS" e sem a caixa de texto do processo; a captura é refeita em resolução dobrada (2x) no ambiente de demonstração e servida em qualidade alta; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
 - AC-21: rodada 18 na prévia: o print do movimento 4 fica nítido no tamanho em que aparece; a captura é feita em 1440 de largura (2x) para o texto do painel não encolher, guardada sem perda e exibida maior; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
 - AC-22: rodada 19 na prévia: o movimento 4 volta a usar o print que o Yan tirou (Screenshot_2, 2554 x 1225), em WebP sem perda idêntico pixel a pixel ao original e servido sem reprocessamento; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
+- AC-23: rodada 20, auditoria mobile na prévia: em 375, 360 e 414 o botão fixo some enquanto um botão da página ou o rodapé estiver na tela (nunca dois botões iguais visíveis), os links do topo têm área de toque de 44 px, sem rolagem lateral, 1 H1, zero travessão, nenhuma copy nova.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
 
 ## Evidência (16/12)
