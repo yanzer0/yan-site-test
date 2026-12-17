@@ -86,16 +86,20 @@ export function vai(a: Agente, x: number, y: number, o: { curva?: number; dur?: 
   });
 }
 
-// ring opening at the click point, in the agent's colour
+// ring opening at the click point, in the agent's colour. Web Animations, not GSAP: a GSAP scale tween first parses
+// the computed transform of the new element, and that read forced a page layout on every click (round 38).
 export function clique(a: Agente, palco: HTMLElement): void {
   const el = document.createElement("i");
   el.className = "clique";
   el.style.setProperty("--c", a.cor);
-  el.style.transform = `translate(${a.x}px, ${a.y}px)`;
+  const em = `translate(${a.x}px, ${a.y}px)`;
+  el.style.transform = em;
   palco.append(el);
-  relogio.fromTo(
-    el,
-    { scale: 0.2, opacity: 1 },
-    { scale: 1, opacity: 0, duration: 0.42, ease: "power2.out", onComplete: () => el.remove(), onInterrupt: () => el.remove() },
-  );
+  el.animate(
+    [
+      { transform: `${em} scale(0.2)`, opacity: 1 },
+      { transform: `${em} scale(1)`, opacity: 0 },
+    ],
+    { duration: 420, easing: "cubic-bezier(0.33, 1, 0.68, 1)", fill: "forwards" },
+  ).onfinish = () => el.remove();
 }

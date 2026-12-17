@@ -156,6 +156,9 @@ export function enxame(sec: HTMLElement): () => void {
   function inicia(): void {
     if (estadoSecao !== "espera") return;
     estadoSecao = "montando";
+    // reads first: GSAP caches each layer's transform here, in one layout, instead of parsing it (a forced layout)
+    // the first time a layer is tweened or set (round 38)
+    for (const c of camadas) if (c.estado !== "pronta") gsap.getProperty(c.el, "scale");
     for (const c of camadas) {
       if (c.estado === "pronta") continue;
       const aj = c.el.dataset.ajusta;
@@ -358,7 +361,7 @@ export function enxame(sec: HTMLElement): () => void {
     else Object.assign(el.style, { left: `${r.x - 90}px`, top: `${r.y}px`, width: `${r.w + 180}px`, height: "1px" });
     palco!.append(el);
     relogio.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.08 });
-    relogio.to(el, { opacity: 0, duration: 0.35, delay: 0.55, onComplete: () => el.remove(), onInterrupt: () => el.remove() });
+    relogio.fromTo(el, { opacity: 1 }, { opacity: 0, duration: 0.35, delay: 0.55, immediateRender: false, onComplete: () => el.remove(), onInterrupt: () => el.remove() });
   }
 
   async function ajusta(a: Agente, c: Camada, vivo: () => boolean): Promise<void> {

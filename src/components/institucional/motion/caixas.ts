@@ -12,6 +12,8 @@ export interface Retangulo {
   h: number;
 }
 
+// Tweens here give their start value (fromTo): a plain .to reads the computed style first, and on a freshly appended
+// element that read forced a page layout (round 38).
 export interface Caixa {
   el: HTMLElement;
   tamanho: (w: number, h: number) => void;
@@ -55,12 +57,12 @@ export function caixa(palco: HTMLElement, r: Retangulo, { icone = false, grande 
     fixa() {
       if (!viva) return;
       el.classList.add("fixa");
-      relogio.to(fill, { opacity: 1, duration: 0.22, ease: "power1.out" });
+      relogio.fromTo(fill, { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power1.out" });
     },
     digitando() {
       if (!viva) return;
       el.classList.add("digitando");
-      relogio.to(fill, { opacity: 0, duration: 0.18, ease: "power1.out" });
+      relogio.fromTo(fill, { opacity: 1 }, { opacity: 0, duration: 0.18, ease: "power1.out" });
     },
     some(rapido = false, dur = 0.3) {
       if (!viva) return;
@@ -68,7 +70,7 @@ export function caixa(palco: HTMLElement, r: Retangulo, { icone = false, grande 
       etiquetas.delete(ponto);
       const tira = (): void => el.remove();
       if (rapido) return tira();
-      relogio.to(el, { opacity: 0, duration: dur, ease: "power1.out", onComplete: tira, onInterrupt: tira });
+      relogio.fromTo(el, { opacity: 1 }, { opacity: 0, duration: dur, ease: "power1.out", onComplete: tira, onInterrupt: tira });
     },
   };
   api.tamanho(0, 0);
