@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-17
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -190,3 +190,5 @@ Rodadas 33 e 34 em 7f94506, 8e9d591 e d7f96f5: faixa atras do topo de casos na c
 Rodada 35 em 4275cf7: cursores do movimento 3 montam a secao sozinhos ao entrar na tela, 4x o tempo real no computador e 3x no celular; trilho de rolagem e pin removidos (trilho passou de 170svh extra para a altura da secao). Previa yan-site-test-3pqhjegr6: pronta em 2,1 s a 1600 px e 4,7 s a 375 px, sem rolagem lateral, 1 h1. Vitest 28/28, build ok.
 
 Rodada 36 em b3e26da (+ ajuste de altura): abertura da Área de Clientes portada com o motor lens copiado do pacote do infuser-mcp (f330c37c7), mesmos parâmetros, logos e CSS; na prévia o ícone assenta em 2,4s, o logo completo aparece (340px) e a camada sai em 3,6s; visita repetida na sessão não vê; botão Central Infuser (/central) no topo e no painel do celular, sem rolagem lateral, 1 H1, vitest 30/30, build ok.
+
+Rodada 37 em a42e58c: barra de rolagem v2 (trilho #0b2420, pílula teal #2fa084, lime no hover) lida do navegador na prévia; botão Central Infuser aponta para https://useinfuser.com/central porque a Central depende de GUIAS_ACCESS_SECRET, ausente na Vercel; vitest 30/30, build ok.
