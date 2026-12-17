@@ -4412,7 +4412,7 @@ html:has(.tela-cheia[open]) {
     gap: 8px;
   }
   .topo__painel-cta .topo__central {
-    min-height: 48px;
+    min-height: 50px;
     margin: 0;
     font-size: 15px;
   }
