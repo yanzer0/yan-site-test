@@ -57,6 +57,21 @@ describe("/institucional/casos", () => {
     }
   });
 
+  it("numbers every card and puts the detail of each step on its back, in the server HTML", () => {
+    for (const c of CASOS) {
+      c.fluxo.forEach((p, i) => {
+        expect(p.detalhe.length).toBeGreaterThan(0);
+        expect(casos).toContain(`<span class="fluxo__detalhe">${p.detalhe}</span>`);
+        expect(casos).toContain(`<span class="fluxo__num">${String(i + 1).padStart(2, "0")}</span>`);
+      });
+    }
+    expect(casos).toContain('aria-pressed="false"');
+  });
+
+  it("keeps one case open at a time", () => {
+    expect(casos.match(/<details class="caso" name="casos">/g)?.length).toBe(CASOS.length);
+  });
+
   it("points the menu back to the sections of the home", () => {
     for (const id of ["protocolo", "casos", "duvidas"]) expect(casos).toContain(`href="/institucional#${id}"`);
   });

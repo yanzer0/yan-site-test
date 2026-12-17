@@ -44,7 +44,7 @@ export function CasosFiltro() {
       <ul className="indice__lista indice__lista--toda">
         {CASOS.map((c) => (
           <li key={c.id} id={c.id} hidden={filtro !== "todos" && c.area !== filtro}>
-            <details className="caso">
+            <details className="caso" name="casos">
               <summary className="linha">
                 <span className="linha__area">{AREAS[c.area]}</span>
                 <span className="linha__segmento">{c.segmento}</span>

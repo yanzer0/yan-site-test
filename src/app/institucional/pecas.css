@@ -3362,7 +3362,9 @@ html:has(.tela-cheia[open]) {
   }
 }
 
-/* ══ case flowchart (round 24): short cards, the AI lane on top, curved connectors measured in the browser ══ */
+/* ══ case flowchart (rounds 24 and 25): numbered short cards, the AI lane on top, curved connectors measured in the
+   browser. A card leans under the mouse like the movement windows (motion/inclina.ts) and turns over on click to show
+   the detail of the step; opening a case draws the flow with cursors (motion/desenhaFluxo.ts). ══ */
 .caso__corpo {
   padding: 4px 0 32px;
 }
@@ -3390,9 +3392,49 @@ html:has(.tela-cheia[open]) {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: 8px;
   width: 84%;
   margin: 0;
+}
+.fluxo__passo--ia {
+  justify-self: end;
+}
+/* the card: stage in perspective (lean), inner wrapper turns (flip), two faces stacked in one cell */
+.ins .fluxo__palco {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  perspective: 1100px;
+  -webkit-tap-highlight-color: transparent;
+}
+.fluxo__palco:focus-visible {
+  outline: none;
+}
+.fluxo__inclina {
+  display: grid;
+  transform: rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.3s var(--ease);
+}
+.fluxo__vira {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--ease-spring);
+}
+.is-virado .fluxo__vira {
+  transform: rotateY(180deg);
+}
+.fluxo__face {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 8px;
   padding: 14px 16px 16px;
   border: 1px solid rgba(12, 12, 10, 0.12);
   border-radius: 18px;
@@ -3400,19 +3442,37 @@ html:has(.tela-cheia[open]) {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 14px 28px -18px rgba(20, 58, 49, 0.45);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
-.fluxo__passo--ia {
-  justify-self: end;
+.fluxo__face--verso {
+  transform: rotateY(180deg);
+  border-color: rgba(31, 111, 95, 0.3);
+  background: var(--paper);
 }
-.ins .fluxo__passo--ia {
+.fluxo__palco:focus-visible .fluxo__face {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.fluxo__passo--ia .fluxo__face--frente {
   border-color: var(--teal-900);
   background: var(--teal-900);
   box-shadow:
     inset 0 1px 0 rgba(198, 255, 52, 0.18),
     0 16px 30px -16px rgba(20, 58, 49, 0.7);
 }
-.ins .fluxo__passo--entrada {
+.fluxo__passo--ia .fluxo__face--verso {
+  border-color: var(--teal-700);
+  background: var(--teal-700);
+}
+.fluxo__passo--entrada .fluxo__face--frente {
   background: var(--warm);
+}
+.fluxo__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 .fluxo__tag {
   display: inline-flex;
@@ -3423,10 +3483,21 @@ html:has(.tela-cheia[open]) {
   letter-spacing: 0.04em;
   color: var(--teal-700);
 }
-.fluxo__passo--ia .fluxo__tag {
-  color: var(--lime);
+.fluxo__num {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(31, 111, 95, 0.1);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--teal-900);
 }
 .fluxo__titulo {
+  padding-right: 14px;
   font-family: var(--f-display);
   font-weight: 600;
   font-size: 16px;
@@ -3434,8 +3505,34 @@ html:has(.tela-cheia[open]) {
   letter-spacing: -0.015em;
   color: var(--ink);
 }
-.fluxo__passo--ia .fluxo__titulo {
+.fluxo__detalhe {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(12, 12, 10, 0.84);
+}
+.fluxo__gira {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  color: var(--teal-700);
+  opacity: 0.55;
+}
+.fluxo__passo--ia .fluxo__tag,
+.fluxo__passo--ia .fluxo__gira {
+  color: var(--lime);
+}
+.fluxo__passo--ia .fluxo__num {
+  background: rgba(198, 255, 52, 0.16);
+  color: var(--lime);
+}
+.fluxo__passo--ia .fluxo__titulo,
+.fluxo__passo--ia .fluxo__detalhe {
   color: var(--white);
+}
+@media (hover: hover) {
+  .fluxo__palco:hover .fluxo__gira {
+    opacity: 1;
+  }
 }
 .fluxo__linhas {
   position: absolute;
@@ -3452,19 +3549,17 @@ html:has(.tela-cheia[open]) {
 .fluxo__linhas marker circle {
   fill: var(--teal-500);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .caso[open] .fluxo__passo {
-    animation: ins-entra 0.5s var(--ease) both;
-    animation-delay: calc(var(--i) * 70ms);
-  }
-  .caso[open] .fluxo__linhas {
-    animation: fluxo-linhas 0.6s var(--ease) both;
-    animation-delay: calc(var(--n, 4) * 70ms);
-  }
+.fluxo__agentes {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
 }
-@keyframes fluxo-linhas {
-  from {
-    opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+  .fluxo__inclina,
+  .fluxo__vira {
+    transition: none;
   }
 }
 
@@ -3492,7 +3587,7 @@ html:has(.tela-cheia[open]) {
     display: flex;
     align-items: center;
     grid-column: 1 / -1;
-    min-height: 132px;
+    min-height: 140px;
     padding-left: 18px;
     border-radius: 22px;
     font-family: var(--f-mono);
@@ -3514,10 +3609,11 @@ html:has(.tela-cheia[open]) {
     grid-column: var(--col);
     grid-row: 2;
     align-self: center;
-    align-content: start;
     width: auto;
-    min-height: 104px;
     margin: 14px 0;
+  }
+  .fluxo__face {
+    min-height: 112px;
   }
   .fluxo__passo--ia {
     justify-self: stretch;
