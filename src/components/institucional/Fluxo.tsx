@@ -14,12 +14,11 @@ const ROTULO: Record<Passo["tipo"], { nome: string; Icone: LucideIcon }> = {
   sistema: { nome: "Sistema", Icone: Database },
 };
 
-const numero = (i: number): string => String(i + 1).padStart(2, "0");
-
 /**
- * A case as a flowchart, in the style of the flows we hand to clients: one short numbered card per step, the AI lane
+ * A case as a flowchart, in the style of the flows we hand to clients: one short card per step, the AI lane
  * on top and the team and systems lane below on a wide screen, a single column on a phone. Each card leans under the
- * mouse like the movement windows and turns over on click to show the detail of the step. Every text is in the server
+ * mouse like the movement windows and turns over on click to show the detail of the step; the card says so
+ * ("Ver detalhe"), and the first card nods once when the drawing ends. Every text is in the server
  * HTML; the curved connectors are measured from the real card boxes, and opening the case draws the flow with
  * cursors, card by card (motion/desenhaFluxo.ts).
  */
@@ -132,22 +131,23 @@ export function Fluxo({ passos, titulo }: { passos: readonly Passo[]; titulo: st
                 <span className="fluxo__inclina">
                   <span className="fluxo__vira">
                     <span className="fluxo__face fluxo__face--frente">
-                      <span className="fluxo__topo">
-                        <span className="fluxo__tag">
-                          <Icone size={14} strokeWidth={2} aria-hidden="true" />
-                          {nome}
-                        </span>
-                        <span className="fluxo__num">{numero(i)}</span>
+                      <span className="fluxo__tag">
+                        <Icone size={14} strokeWidth={2} aria-hidden="true" />
+                        {nome}
                       </span>
                       <span className="fluxo__titulo">{p.titulo}</span>
-                      <RotateCw className="fluxo__gira" size={13} strokeWidth={2} aria-hidden="true" />
+                      <span className="fluxo__dica">
+                        <RotateCw size={12} strokeWidth={2.2} aria-hidden="true" />
+                        Ver detalhe
+                      </span>
                     </span>
                     <span className="fluxo__face fluxo__face--verso">
-                      <span className="fluxo__topo">
-                        <span className="fluxo__tag">O que acontece</span>
-                        <span className="fluxo__num">{numero(i)}</span>
-                      </span>
+                      <span className="fluxo__tag">O que acontece</span>
                       <span className="fluxo__detalhe">{p.detalhe}</span>
+                      <span className="fluxo__dica">
+                        <RotateCw size={12} strokeWidth={2.2} aria-hidden="true" />
+                        Voltar
+                      </span>
                     </span>
                   </span>
                 </span>

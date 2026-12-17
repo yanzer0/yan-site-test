@@ -54,11 +54,11 @@ export function CasosFiltro() {
                 </span>
               </summary>
               <div className="caso__corpo">
-                <ul className="caso__entregas">
+                <ol className="caso__entregas">
                   {c.entregas.map((e) => (
                     <li key={e}>{e}</li>
                   ))}
-                </ul>
+                </ol>
                 <Fluxo passos={c.fluxo} titulo={c.segmento} />
               </div>
             </details>

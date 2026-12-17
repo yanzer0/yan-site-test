@@ -154,6 +154,8 @@ export function desenhaFluxo(raiz: HTMLElement, ligacoes: Ligacao[]): () => void
   });
 
   tl.to([poe.el, liga.el], { opacity: 0, duration: 0.4, delay: 0.25 });
+  // the first card nods, half a turn of the flip and back, to show the cards turn over
+  tl.to(cards[0], { rotationY: 26, transformPerspective: 900, duration: 0.34, ease: "power2.inOut", yoyo: true, repeat: 1 }, "-=0.1");
 
   const limpa = (): void => {
     paraDesenho();

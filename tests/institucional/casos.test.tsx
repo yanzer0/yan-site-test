@@ -57,15 +57,20 @@ describe("/institucional/casos", () => {
     }
   });
 
-  it("numbers every card and puts the detail of each step on its back, in the server HTML", () => {
+  it("puts the detail of each step on its back, with the flip hint on both faces, in the server HTML", () => {
     for (const c of CASOS) {
-      c.fluxo.forEach((p, i) => {
+      c.fluxo.forEach((p) => {
         expect(p.detalhe.length).toBeGreaterThan(0);
         expect(casos).toContain(`<span class="fluxo__detalhe">${p.detalhe}</span>`);
-        expect(casos).toContain(`<span class="fluxo__num">${String(i + 1).padStart(2, "0")}</span>`);
       });
+      expect(casos).not.toContain('class="fluxo__num"');
     }
     expect(casos).toContain('aria-pressed="false"');
+    expect(casos.match(/Ver detalhe/g)?.length).toBe(CASOS.reduce((n, c) => n + c.fluxo.length, 0));
+  });
+
+  it("numbers the deliveries of every case in an ordered list", () => {
+    expect(casos.match(/<ol class="caso__entregas">/g)?.length).toBe(CASOS.length);
   });
 
   it("keeps one case open at a time", () => {

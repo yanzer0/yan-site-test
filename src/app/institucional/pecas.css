@@ -3207,14 +3207,27 @@ html:has(.tela-cheia[open]) {
 }
 .caso__entregas {
   margin: 0;
-  padding: 4px 0 26px 18px;
+  padding: 4px 0 26px;
   max-width: 70ch;
 }
-.caso__entregas li {
-  margin-bottom: 8px;
-  color: rgba(12, 12, 10, 0.84);
+/* numbered in reading order, so the reader knows where the list starts and ends */
+.caso__entregas {
+  list-style: none;
+  counter-reset: entrega;
 }
-.caso__entregas li::marker {
+.ins .caso__entregas li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  align-items: baseline;
+  margin-bottom: 10px;
+  color: rgba(12, 12, 10, 0.84);
+  counter-increment: entrega;
+}
+.caso__entregas li::before {
+  content: counter(entrega, decimal-leading-zero);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 600;
   color: var(--teal-500);
 }
 .caso[open] .caso__entregas {
@@ -3433,7 +3446,7 @@ html:has(.tela-cheia[open]) {
   position: relative;
   grid-area: 1 / 1;
   display: grid;
-  align-content: start;
+  grid-template-rows: auto 1fr auto;
   gap: 8px;
   padding: 14px 16px 16px;
   border: 1px solid rgba(12, 12, 10, 0.12);
@@ -3468,12 +3481,6 @@ html:has(.tela-cheia[open]) {
 .fluxo__passo--entrada .fluxo__face--frente {
   background: var(--warm);
 }
-.fluxo__topo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
 .fluxo__tag {
   display: inline-flex;
   align-items: center;
@@ -3483,21 +3490,7 @@ html:has(.tela-cheia[open]) {
   letter-spacing: 0.04em;
   color: var(--teal-700);
 }
-.fluxo__num {
-  display: grid;
-  place-items: center;
-  min-width: 26px;
-  height: 22px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: rgba(31, 111, 95, 0.1);
-  font-family: var(--f-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--teal-900);
-}
 .fluxo__titulo {
-  padding-right: 14px;
   font-family: var(--f-display);
   font-weight: 600;
   font-size: 16px;
@@ -3510,28 +3503,32 @@ html:has(.tela-cheia[open]) {
   line-height: 1.45;
   color: rgba(12, 12, 10, 0.84);
 }
-.fluxo__gira {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
+/* the hint that the card turns over: a small mono line at the foot of each face */
+.fluxo__dica {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
   color: var(--teal-700);
-  opacity: 0.55;
+}
+.fluxo__dica svg {
+  transition: transform 0.4s var(--ease);
 }
 .fluxo__passo--ia .fluxo__tag,
-.fluxo__passo--ia .fluxo__gira {
-  color: var(--lime);
-}
-.fluxo__passo--ia .fluxo__num {
-  background: rgba(198, 255, 52, 0.16);
+.fluxo__passo--ia .fluxo__dica {
   color: var(--lime);
 }
 .fluxo__passo--ia .fluxo__titulo,
 .fluxo__passo--ia .fluxo__detalhe {
   color: var(--white);
 }
-@media (hover: hover) {
-  .fluxo__palco:hover .fluxo__gira {
-    opacity: 1;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fluxo__palco:hover .fluxo__dica svg {
+    transform: rotate(180deg);
   }
 }
 .fluxo__linhas {
