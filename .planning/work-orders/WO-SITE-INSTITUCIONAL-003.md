@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-17
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -65,6 +65,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-25: rodada 22 na prévia: no celular o movimento 3 se monta sozinho e rápido (textos primeiro, cards depois), sem prender a rolagem; as pílulas dos cinco movimentos saem do celular; a página termina no rodapé, sem faixa vazia; o menu leva às seções O Protocolo, Casos e Dúvidas, que existem no celular e no computador; Casos traz casos reais sem nome nem logo de cliente e abre uma página só de casos; Dúvidas traz perguntas reais de leads com respostas tiradas das fontes da Infuser; 1440 e 375 sem rolagem lateral, 1 H1 por página, zero travessão.
 - AC-26: rodada 23 na prévia: as pílulas dos cinco movimentos saem também no computador, sem sobrar espaço vazio ao lado do rasgo; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
 - AC-27: rodada 24 na prévia: cada caso aberto em /institucional/casos mostra, abaixo das entregas, um fluxograma de cards curtos com a IA destacada, linhas curvas e cantos arredondados; no computador em duas raias horizontais (IA em cima, equipe e sistemas embaixo), no celular em coluna; textos dos cards no HTML do servidor; 1440 e 375 sem rolagem lateral, zero travessão.
+- AC-28: rodada 25 na prévia: ao abrir um caso, o fluxo é desenhado por cursores card a card na ordem, com as linhas se ligando aos cards (só transform e opacity, nada sob reduced motion); cards numerados, inclinam sob o mouse como as janelas dos movimentos e viram no clique mostrando o detalhe da etapa; um caso aberto por vez; textos no HTML do servidor; 1440 e 375 sem rolagem lateral, zero travessão.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
 
 ## Evidência (16/12)
