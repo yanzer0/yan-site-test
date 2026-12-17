@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * Top bar, from the ProfitizeBuild "Taveira & Sodré" template (section "topo", motion/topo.js). Over the opening it is
@@ -9,7 +9,9 @@ import { useEffect, useRef, type ReactNode } from "react";
  * down and comes back when it goes up. A highlight slides to the link of the section in view, or to the link under the
  * pointer. Colours follow the moment of the page (night, dawn, day) through `.ins[data-tema]` in the CSS.
  *
- * The template's side menu is left out: the three anchors fit next to the logo on every width.
+ * On a phone (under 900px) the capsule gives way to an icon button that opens a panel with the three anchors and the
+ * call to action (round 31: "O Protocolo" broke in two next to the logo). The panel closes on Escape, on a tap outside,
+ * on a link and when the screen grows past the phone width.
  */
 const LINKS = [
   { href: "#protocolo", rotulo: "O Protocolo" },
@@ -21,6 +23,9 @@ const LINKS = [
 export function Topo({ cta, base = "" }: { cta: ReactNode; base?: string }) {
   const raiz = useRef<HTMLElement>(null);
   const nav = useRef<HTMLElement>(null);
+  const [aberto, setAberto] = useState(false);
+  const abertoRef = useRef(false);
+  abertoRef.current = aberto;
 
   useEffect(() => {
     const el = raiz.current;
@@ -70,7 +75,8 @@ export function Topo({ cta, base = "" }: { cta: ReactNode; base?: string }) {
         el.classList.remove("topo--some");
       } else {
         acumulado = Math.sign(dy) === Math.sign(acumulado) ? acumulado + dy : dy;
-        if (acumulado > 44) el.classList.add("topo--some");
+        // the bar stays while its menu is open
+        if (acumulado > 44 && !abertoRef.current) el.classList.add("topo--some");
         else if (acumulado < -28) el.classList.remove("topo--some");
       }
       // the section at 40% of the screen owns the highlight
@@ -129,8 +135,31 @@ export function Topo({ cta, base = "" }: { cta: ReactNode; base?: string }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!aberto) return;
+    const el = raiz.current;
+    const fecha = (): void => setAberto(false);
+    const tecla = (ev: KeyboardEvent): void => {
+      if (ev.key !== "Escape") return;
+      fecha();
+      el?.querySelector<HTMLButtonElement>(".topo__menu")?.focus();
+    };
+    const fora = (ev: PointerEvent): void => {
+      if (el && !el.contains(ev.target as Node)) fecha();
+    };
+    const largo = matchMedia("(min-width: 900px)");
+    window.addEventListener("keydown", tecla);
+    document.addEventListener("pointerdown", fora);
+    largo.addEventListener("change", fecha);
+    return () => {
+      window.removeEventListener("keydown", tecla);
+      document.removeEventListener("pointerdown", fora);
+      largo.removeEventListener("change", fecha);
+    };
+  }, [aberto]);
+
   return (
-    <header className="topo" ref={raiz}>
+    <header className={aberto ? "topo topo--aberto" : "topo"} ref={raiz}>
       <div className="topo__barra">
         <a className="ins-logo topo__marca" href={base || "#topo"} aria-label="Infuser">
           {/* v2 lockup: lime mark + warm wordmark at night, teal ink on the daylight bar */}
@@ -146,6 +175,33 @@ export function Topo({ cta, base = "" }: { cta: ReactNode; base?: string }) {
           ))}
         </nav>
         <div className="topo__fim">{cta}</div>
+        <button
+          type="button"
+          className="topo__menu"
+          aria-expanded={aberto}
+          aria-controls="topo-painel"
+          aria-label={aberto ? "Fechar menu" : "Abrir menu"}
+          onClick={() => setAberto((a) => !a)}
+        >
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+        </button>
+      </div>
+      <div
+        id="topo-painel"
+        className="topo__painel"
+        onClick={(ev) => {
+          if ((ev.target as HTMLElement).closest("a")) setAberto(false);
+        }}
+      >
+        <nav aria-label="Seções">
+          {LINKS.map((l) => (
+            <a key={l.href} href={base + l.href}>
+              {l.rotulo}
+            </a>
+          ))}
+        </nav>
+        <div className="topo__painel-cta">{cta}</div>
       </div>
     </header>
   );

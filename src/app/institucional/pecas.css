@@ -756,6 +756,156 @@
   }
 }
 
+/* phone menu (round 31): an icon button in place of the capsule, opening a panel with the anchors and the call to
+   action. The panel only fades and drops a little (transform and opacity); closed it also leaves the layer. */
+.topo__menu,
+.topo__painel {
+  display: none;
+}
+@media (max-width: 899px) {
+  .topo__nav {
+    display: none;
+  }
+  .topo__menu {
+    position: relative;
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(240, 240, 228, 0.3);
+    border-radius: 999px;
+    background: rgba(240, 240, 228, 0.07);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    color: var(--warm);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .topo--solto .topo__menu {
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border-color: rgba(240, 240, 228, 0.18);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .topo__menu:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 3px;
+  }
+  /* two strokes that cross into an X when open */
+  .topo__menu span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 1.6px;
+    margin-left: -8px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.3s var(--ease);
+  }
+  .topo__menu span:first-child {
+    transform: translateY(-3.5px);
+  }
+  .topo__menu span:last-child {
+    transform: translateY(3.5px);
+  }
+  .topo--aberto .topo__menu span:first-child {
+    transform: rotate(45deg);
+  }
+  .topo--aberto .topo__menu span:last-child {
+    transform: rotate(-45deg);
+  }
+  .topo__painel {
+    display: block;
+    margin-top: 8px;
+    padding: 8px;
+    border: 1px solid rgba(240, 240, 228, 0.13);
+    border-radius: 24px;
+    background: rgba(11, 36, 32, 0.94);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, -8px, 0);
+    transition:
+      opacity 0.2s var(--ease),
+      transform 0.25s var(--ease),
+      visibility 0s linear 0.25s;
+  }
+  .topo--aberto .topo__painel {
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.2s var(--ease),
+      transform 0.25s var(--ease),
+      visibility 0s linear 0s;
+  }
+  .topo__painel nav {
+    display: grid;
+  }
+  .topo__painel nav a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 16px;
+    font: 500 20px / 1.2 var(--f-display);
+    letter-spacing: -0.01em;
+    color: var(--warm);
+    text-decoration: none;
+  }
+  .topo__painel nav a:active {
+    background: rgba(240, 240, 228, 0.08);
+  }
+  .topo__painel nav a + a {
+    border-top: 1px solid rgba(240, 240, 228, 0.08);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+  .topo__painel-cta {
+    padding: 8px 0 0;
+  }
+  .topo__painel-cta .ins-btn {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    white-space: nowrap;
+  }
+  /* daylight: the panel turns paper with the bar */
+  .ins[data-tema="dia"] .topo--solto .topo__menu {
+    color: var(--ink);
+    border-color: rgba(12, 12, 10, 0.14);
+  }
+  .ins[data-tema="dia"] .topo--solto .topo__painel {
+    background: rgba(251, 252, 250, 0.96);
+    border-color: rgba(12, 12, 10, 0.1);
+    box-shadow: 0 24px 48px -28px rgba(20, 58, 49, 0.45);
+  }
+  .ins[data-tema="dia"] .topo--solto .topo__painel nav a {
+    color: var(--ink);
+  }
+  .ins[data-tema="dia"] .topo--solto .topo__painel nav a + a {
+    border-top-color: rgba(12, 12, 10, 0.08);
+  }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .topo__painel,
+  .topo--aberto .topo__painel {
+    transform: none;
+  }
+  .topo__menu span {
+    transition: none;
+  }
+}
+
 
 /* ══════════ swarm (movement 3) ══════════ */
 .enx {
@@ -4042,5 +4192,99 @@ html:has(.tela-cheia[open]) {
 @media (min-width: 901px) {
   .ins .linha__area {
     white-space: nowrap;
+  }
+}
+
+/* round 31, phone: the four filters as a 2 by 2 grid of equal buttons, the label on one line */
+@media (max-width: 640px) {
+  .indice__filtros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .indice__pilula {
+    padding: 0 8px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+
+/* round 31, conveyor cards: the height follows the text (each row takes its tallest card), so a three-line title
+   never pushes the summary under the footer */
+.ins .esteira-card {
+  height: auto;
+  min-height: 232px;
+}
+.esteira-foot {
+  padding-top: 14px;
+}
+@media (max-width: 900px) {
+  .ins .esteira-card {
+    min-height: 208px;
+  }
+}
+
+/* round 31, touch screens: the rows drift by a CSS animation on the compositor (motion/esteira.ts), smooth while the
+   finger scrolls; the cards drop the backdrop blur, too costly to repaint on every frame of a phone */
+@keyframes esteira-direita {
+  from {
+    transform: translate3d(calc(var(--set) * -1), 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes esteira-esquerda {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(var(--set) * -1), 0, 0);
+  }
+}
+.esteira--auto .esteira__row:first-child {
+  animation: esteira-direita var(--dur, 120s) linear infinite;
+}
+.esteira--auto .esteira__row:last-child {
+  animation: esteira-esquerda var(--dur, 120s) linear infinite;
+}
+.esteira--auto:not(.esteira--visivel) .esteira__row {
+  animation-play-state: paused;
+}
+@media (max-width: 900px), (pointer: coarse) {
+  .ins .esteira-card {
+    background: rgba(10, 34, 29, 0.78);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .esteira--auto .esteira__row {
+    animation: none;
+  }
+}
+
+/* round 31, cases page: the ruled paper stays still while the content scrolls over it, as the daylight sky of the
+   home (.ins-ceu). A fixed layer instead of background-attachment, which iOS ignores. */
+.ins--casos {
+  isolation: isolate;
+  background-image: none;
+}
+.ins--casos::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--paper);
+  background-image: var(--pauta);
+  pointer-events: none;
+}
+.ins--casos .ins-sec.indice,
+.ins--casos .ins-sec.fim {
+  background: transparent;
+}
+@media (max-width: 360px) {
+  .indice__pilula {
+    padding: 0 4px;
+    font-size: 13px;
   }
 }

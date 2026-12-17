@@ -80,6 +80,12 @@ describe("/institucional/casos", () => {
     }
   });
 
+  it("ships the phone menu closed, as a labelled button that controls the panel with the three anchors", () => {
+    expect(casos).toMatch(/<button[^>]*class="topo__menu"[^>]*aria-expanded="false"[^>]*aria-controls="topo-painel"/);
+    const painel = casos.slice(casos.indexOf('id="topo-painel"'));
+    for (const ancora of ["#protocolo", "#casos", "#duvidas"]) expect(painel).toContain(ancora);
+  });
+
   it("draws each conveyor card's flow in miniature, one icon chip per step, AI steps marked", () => {
     const etapas = CASOS.reduce((n, c) => n + c.fluxo.length, 0);
     const ia = CASOS.reduce((n, c) => n + c.fluxo.filter((p) => p.tipo === "ia").length, 0);
