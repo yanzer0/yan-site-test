@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { Botao } from "@/components/institucional/Botao";
 import { CasosFiltro } from "@/components/institucional/CasosFiltro";
+import { EsteiraCasos } from "@/components/institucional/EsteiraCasos";
 import { Fecho } from "@/components/institucional/Fecho";
 import { Topo } from "@/components/institucional/Topo";
 
@@ -28,6 +29,7 @@ export default function CasosPage() {
             <h1>Processos que já rodam com IA, em empresas reais.</h1>
             <p>Cada linha é um cliente da Infuser. O nome fica de fora porque a operação é deles.</p>
           </div>
+          <EsteiraCasos />
         </section>
 
         <section className="ins-sec indice" data-tema="dia" aria-label="Casos">

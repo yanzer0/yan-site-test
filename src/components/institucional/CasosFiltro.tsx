@@ -18,11 +18,21 @@ export function CasosFiltro() {
   const visiveis = CASOS.filter((c) => filtro === "todos" || c.area === filtro).length;
   const opcoes: [Filtro, string][] = [["todos", "Todos"], ...(Object.entries(AREAS) as [Area, string][])];
 
-  // arriving from a row of the home (/institucional/casos#<id>) opens that case
+  // arriving from a row of the home (/institucional/casos#<id>) opens that case; a card of the header asks for the
+  // same through the "caso:abrir" event (the site-wide anchor scroll rewrites the hash without a hashchange)
   useEffect(() => {
-    const alvo = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
-    const caso = alvo?.querySelector("details");
-    if (caso) caso.open = true;
+    const abre = (id: string, rola: boolean): void => {
+      const alvo = document.getElementById(id);
+      const caso = alvo?.querySelector("details");
+      if (!alvo || !caso) return;
+      setFiltro("todos");
+      caso.open = true;
+      if (rola) requestAnimationFrame(() => alvo.scrollIntoView({ block: "start" }));
+    };
+    if (window.location.hash) abre(decodeURIComponent(window.location.hash.slice(1)), false);
+    const pedido = (ev: Event): void => abre((ev as CustomEvent<string>).detail, true);
+    window.addEventListener("caso:abrir", pedido);
+    return () => window.removeEventListener("caso:abrir", pedido);
   }, []);
 
   return (

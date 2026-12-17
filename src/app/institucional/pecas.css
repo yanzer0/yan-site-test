@@ -3242,7 +3242,7 @@ html:has(.tela-cheia[open]) {
 
 /* cases page: night header, day list, the page ends at the footer */
 .casos-cab {
-  padding: 120px 0 56px;
+  padding: 120px 0 40px;
 }
 .ins--casos h1 {
   max-width: 18ch;
@@ -3278,7 +3278,7 @@ html:has(.tela-cheia[open]) {
     margin-left: calc(17% + 24px);
   }
   .casos-cab {
-    padding: 140px 0 72px;
+    padding: 140px 0 56px;
   }
 }
 
@@ -3617,5 +3617,148 @@ html:has(.tela-cheia[open]) {
   }
   .ins .fluxo__passo--ia {
     grid-row: 1;
+  }
+}
+
+/* ══ cases header (round 27), from the ProfitizeBuild "Esteira" component: the eleven cases on two rows that slide in
+   opposite directions with the scroll (motion/esteira.ts). Adapted to the night colour: glass cards, lime action,
+   each card the whole link to its case, the case flow in miniature with the AI steps in lime. ══ */
+.esteira {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 44px 0 8px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.esteira__row {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  will-change: transform;
+}
+.ins .esteira-card {
+  flex: none;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  height: 232px;
+  padding: 22px 24px;
+  border: 1px solid rgba(251, 252, 250, 0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(251, 252, 250, 0.07), rgba(251, 252, 250, 0.02));
+  color: var(--white);
+  text-decoration: none;
+  transition:
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+  content-visibility: auto;
+  contain-intrinsic-size: 360px 232px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ins .esteira-card:hover {
+    border-color: rgba(198, 255, 52, 0.45);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 34px rgba(5, 20, 16, 0.4);
+  }
+}
+.ins .esteira-card:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.esteira-kicker {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--teal-300);
+}
+.esteira-title {
+  margin-top: 10px;
+  font-family: var(--f-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--white);
+}
+.esteira-body {
+  display: -webkit-box;
+  margin-top: 10px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(251, 252, 250, 0.72);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.esteira-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+/* the case flow in miniature: one dot per step on a thin line, lime where the AI acts */
+.esteira-mini {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.esteira-mini::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 1px;
+  background: rgba(251, 252, 250, 0.22);
+}
+.esteira-ponto {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(251, 252, 250, 0.55);
+}
+.esteira-ponto--entrada {
+  background: var(--warm);
+}
+.esteira-ponto--ia {
+  background: var(--lime);
+}
+.esteira-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .esteira {
+    gap: 12px;
+    padding-top: 32px;
+  }
+  .esteira__row {
+    gap: 12px;
+  }
+  .ins .esteira-card {
+    width: 280px;
+    height: 208px;
+    padding: 18px 20px;
+    contain-intrinsic-size: 280px 208px;
+  }
+  .esteira-title {
+    font-size: 18px;
   }
 }

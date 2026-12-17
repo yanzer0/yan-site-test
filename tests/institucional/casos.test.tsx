@@ -73,6 +73,13 @@ describe("/institucional/casos", () => {
     expect(casos.match(/<ol class="caso__entregas">/g)?.length).toBe(CASOS.length);
   });
 
+  it("puts every case on the header conveyor as a link, read once by screen readers", () => {
+    for (const c of CASOS) {
+      expect(casos).toContain(`<a class="esteira-card" href="#${c.id}">`);
+      expect(casos.match(new RegExp(`href="#${c.id}" aria-hidden="true" tabindex="-1"`, "g"))?.length).toBe(2);
+    }
+  });
+
   it("keeps one case open at a time", () => {
     expect(casos.match(/<details class="caso" name="casos">/g)?.length).toBe(CASOS.length);
   });
