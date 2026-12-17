@@ -327,52 +327,6 @@
   color: var(--teal-300);
 }
 
-/* indicator of the five movements (Hook "processo" mechanic, adapted): a big rolling number and the five steps */
-.ins-ind-wrap {
-  position: relative;
-  z-index: 6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 0 20px 8px;
-}
-.ins-ind {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--f-mono);
-  font-size: 13px;
-  line-height: 1.4;
-}
-.ins-ind li {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  white-space: nowrap;
-  opacity: 0.7;
-  transition: opacity var(--dur) var(--ease);
-}
-.ins-ind li span {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  font-size: 12px;
-  transition: transform 320ms var(--ease-spring);
-}
-.ins-ind-num {
-  display: none;
-}
 
 
 /* movements */
@@ -531,112 +485,9 @@
     box-shadow: 0 40px 80px -36px rgba(0, 13, 8, 0.7);
   }
 
-  /* indicator: the old Hook pill, now centred under the top bar while the movements scroll; it rises when the bar
-     leaves */
-  .ins-ind-wrap {
-    position: sticky;
-    top: calc(var(--nav-h) + 14px);
-    width: fit-content;
-    max-width: calc(100vw - 64px);
-    margin: 0 auto;
-    padding: 10px 22px 10px 18px;
-    border-radius: 999px;
-    background: rgba(20, 58, 49, 0.94);
-    box-shadow: 0 18px 40px -24px rgba(0, 13, 8, 0.6);
-    transition: transform 600ms var(--ease);
-  }
-  .ins:has(.topo--some) .ins-ind-wrap {
-    transform: translateY(calc(var(--nav-h) * -1 + 4px));
-  }
-  .ins[data-tema="aurora"] .ins-ind-wrap {
-    background: rgba(31, 111, 95, 0.94);
-  }
-  .ins[data-tema="dia"] .ins-ind-wrap {
-    background: rgba(251, 252, 250, 0.96);
-    color: var(--ink);
-    box-shadow: 0 0 0 1px var(--line);
-  }
-  .ins-ind {
-    flex-wrap: nowrap;
-  }
-  .ins.is-js .ins-ind-num {
-    display: block;
-    position: relative;
-    flex: none;
-    width: 1ch;
-    height: 40px;
-    overflow: hidden;
-    font-family: var(--f-mono);
-    font-weight: 500;
-    font-size: 34px;
-    line-height: 40px;
-  }
-  .ins-ind-num span {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transform: translateY(70%);
-    transition:
-      opacity 320ms var(--ease),
-      transform 320ms var(--ease);
-  }
 }
 
 
-/* indicator states: current movement, movements already done.
-   `data-passo` is written by the scroll observer; 6 = all done. */
-.ins[data-passo="1"] .ins-ind li:nth-child(1),
-.ins[data-passo="2"] .ins-ind li:nth-child(2),
-.ins[data-passo="3"] .ins-ind li:nth-child(3),
-.ins[data-passo="4"] .ins-ind li:nth-child(4),
-.ins[data-passo="5"] .ins-ind li:nth-child(5) {
-  opacity: 1;
-  font-weight: 500;
-}
-.ins[data-passo="1"] .ins-ind li:nth-child(1) span,
-.ins[data-passo="2"] .ins-ind li:nth-child(2) span,
-.ins[data-passo="3"] .ins-ind li:nth-child(3) span,
-.ins[data-passo="4"] .ins-ind li:nth-child(4) span,
-.ins[data-passo="5"] .ins-ind li:nth-child(5) span {
-  transform: scale(1.15);
-}
-.ins[data-passo="2"] .ins-ind li:nth-child(-n + 1) span,
-.ins[data-passo="3"] .ins-ind li:nth-child(-n + 2) span,
-.ins[data-passo="4"] .ins-ind li:nth-child(-n + 3) span,
-.ins[data-passo="5"] .ins-ind li:nth-child(-n + 4) span,
-.ins[data-passo="6"] .ins-ind li:nth-child(-n + 5) span {
-  background: var(--teal-300);
-  border-color: var(--teal-300);
-  color: var(--teal-900);
-}
-.ins:is([data-passo="3"], [data-passo="4"], [data-passo="5"], [data-passo="6"]) .ins-ind li:nth-child(3) span {
-  background: var(--lime);
-  border-color: var(--lime);
-  color: var(--ink);
-}
-.ins[data-passo="2"] .ins-ind li:nth-child(-n + 1),
-.ins[data-passo="3"] .ins-ind li:nth-child(-n + 2),
-.ins[data-passo="4"] .ins-ind li:nth-child(-n + 3),
-.ins[data-passo="5"] .ins-ind li:nth-child(-n + 4),
-.ins[data-passo="6"] .ins-ind li {
-  opacity: 0.9;
-}
-
-/* big number: the current one comes in from below, the old one leaves upward */
-.ins[data-passo="1"] .ins-ind-num span:nth-child(1),
-.ins[data-passo="2"] .ins-ind-num span:nth-child(2),
-.ins[data-passo="3"] .ins-ind-num span:nth-child(3),
-.ins[data-passo="4"] .ins-ind-num span:nth-child(4),
-.ins:is([data-passo="5"], [data-passo="6"]) .ins-ind-num span:nth-child(5) {
-  opacity: 1;
-  transform: none;
-}
-.ins[data-passo="2"] .ins-ind-num span:nth-child(-n + 1),
-.ins[data-passo="3"] .ins-ind-num span:nth-child(-n + 2),
-.ins[data-passo="4"] .ins-ind-num span:nth-child(-n + 3),
-.ins:is([data-passo="5"], [data-passo="6"]) .ins-ind-num span:nth-child(-n + 4) {
-  transform: translateY(-70%);
-}
 
 
 /* reduced motion: every state arrives ready, without transition */

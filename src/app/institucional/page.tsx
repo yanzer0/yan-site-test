@@ -448,21 +448,6 @@ export default function InstitucionalPage() {
           </div>
 
           <div className="ins-movs">
-            <div className="ins-ind-wrap">
-              <div className="ins-ind-num" aria-hidden="true">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <span key={n}>{n}</span>
-                ))}
-              </div>
-              <ol className="ins-ind" aria-label="Os cinco movimentos">
-                {MOVIMENTOS.map((m) => (
-                  <li key={m.passo}>
-                    <span>{m.numero}</span> {m.nome}
-                  </li>
-                ))}
-              </ol>
-            </div>
-
             <section className="ins-sec passos-sec" data-tema="noite" aria-label="Os dois primeiros movimentos">
               <ol className="passos">
                 {MOVIMENTOS.filter((m) => m.passo === "m1" || m.passo === "m2").map((m) => (

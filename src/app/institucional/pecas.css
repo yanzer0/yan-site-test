@@ -730,12 +730,6 @@
   }
 }
 
-/* the picture frame steps aside while a library piece owns the screen */
-@media (min-width: 1024px) {
-  .ins-ind-wrap {
-    z-index: 6;
-  }
-}
 
 /* ══════════ swarm (movement 3) ══════════ */
 .enx {
