@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight, ClipboardCheck, FolderTree, Inbox, ListChecks, MessagesSquare, PencilRuler, Repeat2, ScanSearch, Stamp } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, FolderTree, Inbox, ListChecks, PencilRuler, ScanSearch, Stamp } from "lucide-react";
 
 import { Abertura, Pergunta } from "@/components/institucional/Abertura";
 import { Acende } from "@/components/institucional/Acende";
 import { Conversa } from "@/components/institucional/Conversa";
 import { Fecho } from "@/components/institucional/Fecho";
+import { HoloCard } from "@/components/institucional/HoloCard";
 import { Integracoes } from "@/components/institucional/Integracoes";
 import { Pecas } from "@/components/institucional/Pecas";
 import { Quadro } from "@/components/institucional/Quadro";
@@ -115,23 +116,22 @@ function Tela({ passo, montada = false, janela }: { passo: Passo; montada?: bool
   );
 }
 
-const ICONE_DO_USO = { automacao: Repeat2, agente: ClipboardCheck, assistente: MessagesSquare } as const;
 // where each card is born before an agent drags it into place (motion/enxame.ts)
 const AJUSTE_DO_USO = { automacao: "64,-28", agente: "-72,30", assistente: "56,40" } as const;
 
 /**
- * Movement 3: the three ways the AI enters a process, one card each. The swarm builds them: each card is a block an
- * agent drags into place, then its sentence is written.
+ * Movement 3: the three ways the AI enters a process, one card each, with an illustration generated in Codex. The
+ * swarm builds them (each card is a block an agent drags into place, then its sentence is written); once built, the
+ * card tilts under the pointer (HoloCard, from the Profitize library).
  */
 function UsosDaIA() {
   return (
     <ul className="usos" aria-label="Três jeitos de a IA entrar no processo">
-      {USOS_DA_IA.map((u) => {
-        const Icone = ICONE_DO_USO[u.id];
-        return (
-          <li key={u.id} className={`uso uso--${u.id}`} data-camada="bloco" data-ajusta={AJUSTE_DO_USO[u.id]}>
-            <span className="uso__icone" aria-hidden="true">
-              <Icone size={22} strokeWidth={1.8} />
+      {USOS_DA_IA.map((u) => (
+        <li key={u.id} className={`uso uso--${u.id}`} data-camada="bloco" data-ajusta={AJUSTE_DO_USO[u.id]}>
+          <HoloCard className="uso__holo" cardClassName="uso__cartao" label={u.nome}>
+            <span className="uso__foto" aria-hidden="true">
+              <Image src={`/institucional/usos/uso-${u.id}.webp`} alt="" width={1200} height={675} sizes="(min-width: 1024px) 300px, 92vw" />
             </span>
             <div className="uso__corpo">
               <p className="uso__topo" data-camada="texto">
@@ -142,9 +142,9 @@ function UsosDaIA() {
                 {u.texto}
               </p>
             </div>
-          </li>
-        );
-      })}
+          </HoloCard>
+        </li>
+      ))}
     </ul>
   );
 }
