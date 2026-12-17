@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -25,7 +25,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24]
   stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24]
-  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23]
+  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
 
@@ -145,3 +145,5 @@ Rodada 18 em 131c355: captura em 1440 de largura (2x, 2880 x 1720), WebP sem per
 Rodada 19 em 2abe8c7: print do Yan (Screenshot_2, 2554 x 1225) em WebP sem perda, servido direto (257366 bytes, igual ao arquivo do repo); conferido na prévia https://yan-site-test-5zunwfn5g-ybotossi-5702s-projects.vercel.app/institucional.
 
 Rodada 20 em 8c0e8f4: auditoria mobile em 375, 360 e 414; botão fixo some no topo e no fim (conferido na prévia https://yan-site-test-nusced0po-ybotossi-5702s-projects.vercel.app/institucional), toque de 44 px nos links do topo, sem rolagem lateral, 1 H1, zero travessão, sem copy nova.
+
+Rodada 21 em c3c5fba: print do movimento 4 abre em tela cheia (botão com aria-label, dialog nativo); em pé a imagem deita e ocupa 375 x 812, deitado ocupa 812 x 375; fecha por X, Esc e toque fora; teclado testado; conferido na prévia https://yan-site-test-n21c2qwmf-ybotossi-5702s-projects.vercel.app/institucional.
