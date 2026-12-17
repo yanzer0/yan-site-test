@@ -1058,7 +1058,7 @@
   --hu: min(calc(100vw / 1440), calc(100svh / 880));
   --palco-h: calc(100vw * 941 / 1672);
   --painel-topo: calc(var(--hu) * 532);
-  --crista: calc(var(--painel-topo) + var(--hu) * 700);
+  --crista: calc(var(--painel-topo) + var(--hu) * 560);
   --palco-topo: calc(var(--crista) - var(--palco-h) * 0.6854);
   position: relative;
   display: block;
@@ -1195,7 +1195,7 @@
     --hu: calc(100vw / 390);
     --palco-h: calc(var(--hu) * 640);
     --painel-topo: calc(var(--hu) * 460);
-    --crista: calc(var(--painel-topo) + var(--hu) * 210);
+    --crista: calc(var(--painel-topo) + var(--hu) * 175);
     --palco-topo: calc(var(--crista) - var(--palco-h) * 0.6854);
   }
   .am__palco {
