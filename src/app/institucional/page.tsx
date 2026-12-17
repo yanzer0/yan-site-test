@@ -270,10 +270,10 @@ function Amanhecer({ m }: { m: Movimento }) {
             className="am__captura"
             src="/institucional/painel-os-inicio.webp"
             alt="Página inicial do Painel OS de uma empresa fictícia: o que espera aprovação, os indicadores da operação, as execuções dos últimos sete dias e a atividade recente"
-            width={3520}
-            height={1744}
-            quality={90}
-            sizes="(max-width: 760px) calc(100vw - 40px), 72vw"
+            width={2880}
+            height={1720}
+            quality={95}
+            sizes="(max-width: 760px) calc(100vw - 40px), 86vw"
           />
         </div>
       </div>

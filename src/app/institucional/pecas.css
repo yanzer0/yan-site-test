@@ -1058,7 +1058,7 @@
   --hu: min(calc(100vw / 1440), calc(100svh / 880));
   --palco-h: calc(100vw * 941 / 1672);
   --painel-topo: calc(var(--hu) * 532);
-  --crista: calc(var(--painel-topo) + var(--hu) * 480);
+  --crista: calc(var(--painel-topo) + var(--hu) * 700);
   --palco-topo: calc(var(--crista) - var(--palco-h) * 0.6854);
   position: relative;
   display: block;
@@ -1113,8 +1113,8 @@
   position: absolute;
   left: 50%;
   top: var(--painel-topo);
-  width: calc(var(--hu) * 1040);
-  margin-left: calc(var(--hu) * -520);
+  width: calc(var(--hu) * 1240);
+  margin-left: calc(var(--hu) * -620);
   pointer-events: auto;
 }
 /* the panel is born behind the canopy: 330 design px lower (only its tip in the valley), then it rises */
@@ -1195,7 +1195,7 @@
     --hu: calc(100vw / 390);
     --palco-h: calc(var(--hu) * 640);
     --painel-topo: calc(var(--hu) * 460);
-    --crista: calc(var(--painel-topo) + var(--hu) * 175);
+    --crista: calc(var(--painel-topo) + var(--hu) * 210);
     --palco-topo: calc(var(--crista) - var(--palco-h) * 0.6854);
   }
   .am__palco {
