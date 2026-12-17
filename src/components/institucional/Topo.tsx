@@ -20,7 +20,9 @@ const LINKS = [
   { href: "#duvidas", rotulo: "Dúvidas" },
 ] as const;
 
-const CENTRAL = { href: "/central", rotulo: "Central Infuser" } as const;
+/* absolute on purpose: the Central needs the guides secret, which only the useinfuser.com server has, so a relative
+   link breaks on every Vercel preview (round 36) */
+const CENTRAL = { href: "https://useinfuser.com/central", rotulo: "Central Infuser" } as const;
 
 /** `base` is the page the anchors live on: empty on the home, "/institucional" on the cases page */
 export function Topo({ cta, base = "" }: { cta: ReactNode; base?: string }) {

@@ -490,3 +490,24 @@
     display: none;
   }
 }
+
+/* round 37: page scrollbar in the v2 identity (teal pill on the night track, lime under the pointer). Scoped to the
+   pages that carry .ins, since the scrollbar belongs to <html>. Chrome and Safari take the ::-webkit rules, which they
+   drop once scrollbar-color is set, hence the @supports; Firefox takes scrollbar-color. */
+html:has(.ins)::-webkit-scrollbar {
+  width: 12px;
+  background: #0b2420;
+}
+html:has(.ins)::-webkit-scrollbar-thumb {
+  border: 3px solid #0b2420;
+  border-radius: 999px;
+  background: #2fa084;
+}
+html:has(.ins)::-webkit-scrollbar-thumb:hover {
+  background: #c6ff34;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html:has(.ins) {
+    scrollbar-color: #2fa084 #0b2420;
+  }
+}

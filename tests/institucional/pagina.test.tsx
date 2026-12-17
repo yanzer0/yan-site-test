@@ -124,7 +124,7 @@ describe("/institucional", () => {
   });
 
   it("puts the Central Infuser in the header, on the computer and in the phone panel", () => {
-    const central = markup.match(/<a class="topo__central" href="\/central">Central Infuser<\/a>/g);
+    const central = markup.match(/<a class="topo__central" href="https:\/\/useinfuser\.com\/central">Central Infuser<\/a>/g);
     expect(central).toHaveLength(2);
   });
 
