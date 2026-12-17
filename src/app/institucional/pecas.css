@@ -957,17 +957,18 @@
 }
 
 /* while the section builds, what is not built yet is invisible but in place: the agents measure the final layout */
-.enx.monta [data-camada]:not(.c-pronta):not(.c-viva):not(:has([data-camada])),
+.enx.monta [data-camada]:not(.c-pronta):not(.c-viva):not(.c-casca),
 .enx.monta [data-camada="texto"]:not(.c-pronta):not(.c-viva) {
   opacity: 0;
 }
-/* a layer with layers inside (the screen box): only its fill and border wait */
-.enx.monta [data-camada]:not(.c-pronta):has([data-camada]) {
+/* a layer with layers inside (the screen box, marked .c-casca by enxame.ts: a :has() here made every DOM change of
+   the build re-check the whole section, round 38): only its fill and border wait */
+.enx.monta .c-casca:not(.c-pronta) {
   background-color: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
 }
-.enx.monta [data-camada]:has([data-camada]) {
+.enx.monta .c-casca {
   transition:
     background-color 0.35s var(--ease),
     border-color 0.35s var(--ease);

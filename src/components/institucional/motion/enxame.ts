@@ -78,6 +78,7 @@ export function enxame(sec: HTMLElement): () => void {
     r: null,
     medida: null,
   }));
+  for (const c of camadas) if (c.casca) c.el.classList.add("c-casca");
   const porEl = new Map(camadas.map((c) => [c.el, c]));
   for (const c of camadas) {
     const p = c.el.parentElement?.closest<HTMLElement>("[data-camada]");

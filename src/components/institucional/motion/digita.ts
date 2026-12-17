@@ -8,9 +8,11 @@ import type { Agente } from "./agentes";
 export interface Divisao {
   el: HTMLElement;
   unidades: HTMLElement[];
+  html: string; // the markup before the split: junta puts it back in one change instead of one per letter
 }
 
 export function divide(el: HTMLElement): Divisao {
+  const html = el.innerHTML;
   const unidades: HTMLElement[] = [];
   const anda = (no: Node): void => {
     for (const f of Array.from(no.childNodes)) {
@@ -35,17 +37,18 @@ export function divide(el: HTMLElement): Divisao {
       }
     }
   };
-  anda(el);
-  return { el, unidades };
+  // split a detached copy, then swap it in with one change (a live split fired a mutation per letter, round 38)
+  const copia = el.cloneNode(true) as HTMLElement;
+  anda(copia);
+  el.replaceChildren(...Array.from(copia.childNodes));
+  return { el, unidades, html };
 }
 
 // undoes the split without rebuilding the HTML: letters go back to text, inner elements stay the same nodes
 export function junta(div: Divisao): void {
-  for (const u of div.unidades) {
-    if (u.localName === "x-l") u.replaceWith(u.textContent ?? "");
-    else u.classList.remove("ch", "on");
-  }
-  div.el.normalize();
+  // one DOM change: replacing the letters one by one fired thousands of mutations, each re-checked by every :has()
+  // rule of the site stylesheet (round 38)
+  div.el.innerHTML = div.html;
 }
 
 // time per character: a short label types slowly enough to be seen; a paragraph goes in fast bursts
