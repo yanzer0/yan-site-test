@@ -9,7 +9,7 @@ import { Fecho } from "@/components/institucional/Fecho";
 import { HoloCard } from "@/components/institucional/HoloCard";
 import { Integracoes } from "@/components/institucional/Integracoes";
 import { Pecas } from "@/components/institucional/Pecas";
-import { Quadro } from "@/components/institucional/Quadro";
+import { Comparador } from "@/components/institucional/Comparador";
 import { Rolagem } from "@/components/institucional/Rolagem";
 import { Topo } from "@/components/institucional/Topo";
 import {
@@ -111,6 +111,43 @@ function Tela({ passo, montada = false, janela }: { passo: Passo; montada?: bool
           </div>
           <div className="tela__corpo">{linhas}</div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Movement 5 steps, from the Colina "como funciona" section (Profitize): a glass step control whose pill slides, and
+ * the line under it changes with the step. The steps are the four example situations; each line says how that process
+ * plugs into the systems, and the card below lights only the systems it uses. They turn by themselves
+ * (motion/integracoes.ts) until someone picks one. Every line is in the server HTML; without script the first shows.
+ */
+function PassosIntegra() {
+  return (
+    <div className="giro">
+      <div className="giro__controle" role="group" aria-label="Situação do exemplo">
+        <span className="giro__pilula" aria-hidden="true">
+          <i />
+        </span>
+        {SITUACOES.map((s, i) => (
+          <button
+            key={s.id}
+            type="button"
+            className="giro__botao"
+            data-passo={s.id}
+            aria-pressed={i === 0}
+            aria-controls={`passo-integra-${s.id}`}
+          >
+            {s.rotulo}
+          </button>
+        ))}
+      </div>
+      <div className="giro__frases">
+        {SITUACOES.map((s, i) => (
+          <p key={s.id} id={`passo-integra-${s.id}`} className="giro__frase" data-frase={s.id} aria-hidden={i !== 0}>
+            {s.tela.m5}
+          </p>
+        ))}
       </div>
     </div>
   );
@@ -449,7 +486,7 @@ export default function InstitucionalPage() {
 
           <div className="ins-movs">
             <section className="ins-sec passos-sec" data-tema="noite" aria-label="Os dois primeiros movimentos">
-              <ol className="passos">
+              <ol className="giro">
                 {MOVIMENTOS.filter((m) => m.passo === "m1" || m.passo === "m2").map((m) => (
                   <li key={m.passo} className="passo" data-marco={m.passo} data-revela="">
                     <figure className="passo__img" aria-hidden="true">
@@ -498,18 +535,22 @@ export default function InstitucionalPage() {
                 className="ins-sec ins-mov ins-mov--conecta"
                 data-marco={m.passo}
                 data-tema={TEMA_DO_MARCO[m.passo]}
+                data-passos-integra=""
               >
-                <div className="ins-col conecta__texto">
-                  <h3>
-                    <span className="ins-mov-n">
-                      {m.numero}. {m.nome}
-                    </span>
-                    <span className="ins-mov-t">{m.titulo}</span>
-                  </h3>
-                  <p>{m.texto}</p>
-                  <p className="ins-recebe">
-                    <strong>O que você recebe:</strong> {m.recebe}
-                  </p>
+                <div className="conecta__topo">
+                  <div className="ins-col conecta__texto">
+                    <h3>
+                      <span className="ins-mov-n">
+                        {m.numero}. {m.nome}
+                      </span>
+                      <span className="ins-mov-t">{m.titulo}</span>
+                    </h3>
+                    <p>{m.texto}</p>
+                    <p className="ins-recebe">
+                      <strong>O que você recebe:</strong> {m.recebe}
+                    </p>
+                  </div>
+                  <PassosIntegra />
                 </div>
                 <Integracoes />
               </article>
@@ -532,7 +573,7 @@ export default function InstitucionalPage() {
                 </p>
                 <Tela passo="val" />
               </div>
-              <Quadro nome="val" />
+              <Comparador />
             </article>
           </div>
 

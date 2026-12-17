@@ -4,22 +4,23 @@ import type { CSSProperties } from "react";
  * Movement 5 integrations card, from the Trami template (Profitize, section 04): the Painel OS in the middle and the
  * systems the company already uses around it, tied by curved wires. Markup and design positions are the template's;
  * the wires and the running light come from motion/integracoes.ts. Icons are the template's own sprite.
- * The names are generic categories, never a client or a brand.
+ * The names are generic categories, never a client or a brand. `sit` lists the example situations (conteudo.ts) that
+ * use each system: the steps over the card (motion/integracoes.ts) light only those.
  */
 
 const APPS = [
-  { nome: "E-mail", icone: "envelope", x: 246, y: 81, xm: 104, ym: 96 },
-  { nome: "Planilhas", icone: "planilha", x: 469, y: 69, xm: 300, ym: 70 },
-  { nome: "Chat", icone: "chat", x: 721, y: 80, xm: 496, ym: 100 },
-  { nome: "Agenda", icone: "agenda", x: 929, y: 102, xm: 528, ym: 222 },
-  { nome: "Pagamentos", icone: "cartao", x: 186, y: 192, xm: 72, ym: 226 },
-  { nome: "Notas fiscais", icone: "nota", x: 1002, y: 206, xm: 500, ym: 356 },
-  { nome: "Arquivos", icone: "nuvem", x: 154, y: 311, xm: 100, ym: 362 },
-  { nome: "Banco de dados", icone: "tabelas", x: 352, y: 350, xm: 186, ym: 478 },
-  { nome: "Avisos", icone: "sino", x: 517, y: 390, xm: 300, ym: 562 },
-  { nome: "CRM", icone: "pessoa", x: 692, y: 373, xm: 474, ym: 568 },
-  { nome: "Loja virtual", icone: "carrinho", x: 859, y: 297, xm: 414, ym: 474 },
-  { nome: "Relatórios", icone: "barras", x: 1045, y: 354, xm: 126, ym: 568 },
+  { nome: "E-mail", sit: "1 3 4", icone: "envelope", x: 246, y: 81, xm: 104, ym: 96 },
+  { nome: "Planilhas", sit: "2 4", icone: "planilha", x: 469, y: 69, xm: 300, ym: 70 },
+  { nome: "Chat", sit: "1 3 4", icone: "chat", x: 721, y: 80, xm: 496, ym: 100 },
+  { nome: "Agenda", sit: "4", icone: "agenda", x: 929, y: 102, xm: 528, ym: 222 },
+  { nome: "Pagamentos", sit: "2", icone: "cartao", x: 186, y: 192, xm: 72, ym: 226 },
+  { nome: "Notas fiscais", sit: "1 2", icone: "nota", x: 1002, y: 206, xm: 500, ym: 356 },
+  { nome: "Arquivos", sit: "4", icone: "nuvem", x: 154, y: 311, xm: 100, ym: 362 },
+  { nome: "Banco de dados", sit: "1 2 3 4", icone: "tabelas", x: 352, y: 350, xm: 186, ym: 478 },
+  { nome: "Avisos", sit: "1 3", icone: "sino", x: 517, y: 390, xm: 300, ym: 562 },
+  { nome: "CRM", sit: "3", icone: "pessoa", x: 692, y: 373, xm: 474, ym: 568 },
+  { nome: "Loja virtual", sit: "1", icone: "carrinho", x: 859, y: 297, xm: 414, ym: 474 },
+  { nome: "Relatórios", sit: "2", icone: "barras", x: 1045, y: 354, xm: 126, ym: 568 },
 ] as const;
 
 const ICONES: Record<string, string> = {
@@ -63,6 +64,7 @@ export function Integracoes() {
               <li
                 key={a.nome}
                 className="itg__app"
+                data-sit={a.sit}
                 data-x={a.x}
                 data-y={a.y}
                 data-xm={a.xm}

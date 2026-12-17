@@ -71,6 +71,22 @@ describe("/institucional", () => {
     expect(markup).toMatch(/id="sit-1"[^>]*checked|checked[^>]*id="sit-1"/);
   });
 
+  it("ships every movement 5 step line, with only the first one shown", () => {
+    for (const rotulo of ["Pedidos", "Conferência", "Aprovação", "Informação"]) {
+      expect(markup).toMatch(new RegExp(`class="giro__botao"[^>]*>${rotulo}</button>`));
+    }
+    expect(texto).toContain("Pedido aprovado entra no sistema de gestão sem ninguém digitar de novo");
+    expect(texto).toContain("A tela lê o e-mail, a planilha e o sistema que a empresa autorizar. As fontes continuam onde estão");
+    expect(markup.match(/class="giro__frase"[^>]*aria-hidden="false"/g)).toHaveLength(1);
+  });
+
+  it("compares the old routine with the new one through a keyboard-reachable slider", () => {
+    expect(markup).toMatch(/role="slider"[^>]*tabindex="0"|tabindex="0"[^>]*role="slider"/);
+    expect(markup).toContain('aria-label="Comparar a rotina antiga com a nova"');
+    expect(texto).toContain("Rotina antiga");
+    expect(texto).toContain("Rotina nova");
+  });
+
   it("uses the same CTA label everywhere and points it at the diagnosis", () => {
     const ctas = markup.match(/<a class="ins-btn" href="\/diagnostico">Quero o mapa da minha operação<span class="ins-btn__seta"/g);
     expect(ctas?.length).toBeGreaterThanOrEqual(3);

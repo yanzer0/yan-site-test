@@ -13,11 +13,13 @@ import { useEffect } from "react";
  * - Swarm (Kairo): agents build movement 3 on screen.
  * - Dawn (Trami): in movement 4 the panel rises from behind the canopy.
  * - Reveal: the pictures and the 22h07 group chat rise into place when they reach the screen.
- * - Integrations (Trami): in movement 5 the systems around the panel light their wires one at a time.
+ * - Integrations (Trami) and steps (Colina): in movement 5 the four situations turn by themselves and the systems
+ *   of the one on screen light their wires one at a time.
+ * - Comparator (Kenji): "Antes de valer" drags between the old routine and the new one; it hints the drag once.
  * - Closing (Colina): the copy rises and the Infuser mark climbs from behind the front hill.
  *
  * Everything is in the server HTML already; this only adds motion. Under prefers-reduced-motion nothing moves and
- * the CSS shows every piece in its final state; only the integration stage and the still sky are laid out. Modules load on demand so GSAP stays out of the first paint.
+ * the CSS shows every piece in its final state; only the integration stage, the comparator and the still sky are laid out. Modules load on demand so GSAP stays out of the first paint.
  */
 export function Pecas() {
   useEffect(() => {
@@ -33,14 +35,18 @@ export function Pecas() {
 
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       // nothing moves, but the integration wires are drawn by script, so the stage is laid out still
-      void Promise.all([import("./motion/integracoes"), import("./motion/ceu"), import("./motion/rasgo")]).then(
-        ([{ integracoes }, { ceu }, { rasgo }]) => {
+      void Promise.all([
+        import("./motion/integracoes"),
+        import("./motion/ceu"),
+        import("./motion/rasgo"),
+        import("./motion/compara"),
+      ]).then(([{ integracoes }, { ceu }, { rasgo }, { compara }]) => {
         if (!vivo) return;
+        raiz.querySelectorAll<HTMLElement>("[data-compara]").forEach((el) => paradas.push(compara(el, { parado: true })));
         raiz.querySelectorAll<HTMLElement>("[data-rasgo]").forEach((el) => paradas.push(rasgo(el, { parado: true })));
         raiz.querySelectorAll<HTMLElement>("[data-integracoes]").forEach((el) => paradas.push(integracoes(el, { parado: true })));
         raiz.querySelectorAll<HTMLElement>("[data-ceu]").forEach((el) => paradas.push(ceu(el, { parado: true })));
-        },
-      );
+      });
       return para;
     }
 
@@ -58,6 +64,7 @@ export function Pecas() {
         { rasgo },
         { abas },
         { inclina },
+        { compara },
       ] = await Promise.all([
         import("./motion/ajuste"),
         import("./motion/ceu"),
@@ -71,6 +78,7 @@ export function Pecas() {
         import("./motion/rasgo"),
         import("./motion/abas"),
         import("./motion/inclina"),
+        import("./motion/compara"),
       ]);
       if (!vivo) return;
       raiz.classList.add("tem-pecas");
@@ -94,6 +102,7 @@ export function Pecas() {
       raiz.querySelectorAll<HTMLElement>("[data-abas]").forEach((el) => paradas.push(abas(el)));
       raiz.querySelectorAll<HTMLElement>("[data-fecho]").forEach((el) => paradas.push(fecho(el)));
       raiz.querySelectorAll<HTMLElement>("[data-inclina]").forEach((el) => paradas.push(inclina(el)));
+      raiz.querySelectorAll<HTMLElement>("[data-compara]").forEach((el) => paradas.push(compara(el)));
     })();
 
     return para;

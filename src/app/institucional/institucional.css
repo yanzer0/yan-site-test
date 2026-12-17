@@ -407,7 +407,7 @@
   color: var(--ink);
 }
 
-/* ══ the picture of each moment (Quadro.tsx): a Codex illustration inside its own section ══ */
+/* ══ the picture of each moment (Comparador.tsx in the validation section): a Codex illustration inside its own section ══ */
 .ins-figura {
   max-width: 560px;
   margin: 32px auto 0;
