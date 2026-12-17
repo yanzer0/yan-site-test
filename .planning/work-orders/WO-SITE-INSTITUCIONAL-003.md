@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -25,7 +25,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11]
   stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11]
-  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10]
+  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
 
@@ -100,3 +100,5 @@ Evidência AC-10 (commit 1586cce): cena numa coluna centrada (título, manifesto
 ## Rodada 9 (16/12 noite)
 
 Pedido do Yan em 9 prints: número real de clientes ativos (14, CRM), logo mais contrastado, conversa virando print de WhatsApp gerado no Codex com nomes fictícios, frase da escolha sem a bolinha, sem avisos de fictício, barra antiga dos movimentos centralizada, cartão do movimento 3, telas de Mapear e Redesenhar, branco do Protocolo e trilha dos movimentos.
+
+Rodada 9 entregue no commit 7df9bbe: vitest 6/6, eslint 0 erros, build ok; 1440 e 375 com 1 H1, zero travessão e sem rolagem lateral.
