@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-17
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -166,3 +166,5 @@ Rodada 22 em e051947: celular com o movimento 3 automático (textos antes dos ca
 
 Rodadas 23 e 24 em 20c5100 e d68de70: pílulas dos cinco movimentos fora também no computador; cada caso aberto em /institucional/casos ganhou um fluxograma de cards curtos, a IA em destaque, linhas curvas medidas no navegador, duas raias no computador e coluna no celular; 20 testes verdes, build ok; conferido na prévia https://yan-site-test-jyr8e7jvm-ybotossi-5702s-projects.vercel.app/institucional/casos em 375 e 1440, sem rolagem lateral, 1 H1, zero travessão.
 Rodada 28 em 5663e37: AC-31 passou na prévia yan-site-test-kbklxuw5j (1440: paisagem em camadas, título centralizado, 23 pontos dos cartões da esteira testados e todos abrem o caso, inclusive atrás da copa; 6 cartões O que você recebe; 1 h1, sem travessão, scrollWidth 1425; 375: scrollWidth 375 nas duas páginas; medição local de órfãs zerada em 1440 e 375). vitest 26/26, build exit 0.
+
+Rodada 29 em c7e26a4: topo de casos com mais contraste (vidro mais escuro, halo atras do titulo), fileira de baixo 96% acima das arvores em 1440, mini fluxo com icones no lugar dos pontinhos, regra sem orfa (ultima linha com 4+ palavras ou cheia) em 375, 1000, 1440 e 2000, CTA do topo sem quebra. Vitest 27/27, build ok, previa yan-site-test-186dc2afi.
