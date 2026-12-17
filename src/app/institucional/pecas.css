@@ -1685,7 +1685,7 @@ html:has(.tela-cheia[open]) {
   -webkit-mask: url("/institucional/icone.svg") no-repeat center / contain;
   mask: url("/institucional/icone.svg") no-repeat center / contain;
 }
-.itg__hub.recebe {
+.itg__hub--chega {
   animation: itg-hub 0.9s var(--ease);
 }
 @keyframes itg-hub {

@@ -186,9 +186,9 @@ export function integracoes(raiz: HTMLElement, { parado = false }: { parado?: bo
         tiles[i].classList.add("feito");
         setTimeout(() => tiles[i].classList.remove("feito"), 2200);
       } else {
-        hub.classList.remove("recebe");
+        hub.classList.remove("itg__hub--chega");
         void hub.offsetWidth;
-        hub.classList.add("recebe");
+        hub.classList.add("itg__hub--chega");
       }
       setTimeout(() => {
         delete p.dataset.vivo;
