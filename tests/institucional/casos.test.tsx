@@ -80,6 +80,14 @@ describe("/institucional/casos", () => {
     }
   });
 
+  it("draws each conveyor card's flow in miniature, one icon chip per step, AI steps marked", () => {
+    const etapas = CASOS.reduce((n, c) => n + c.fluxo.length, 0);
+    const ia = CASOS.reduce((n, c) => n + c.fluxo.filter((p) => p.tipo === "ia").length, 0);
+    // the conveyor repeats the set three times for the seamless wrap
+    expect(casos.match(/class="esteira-etapa esteira-etapa--/g)?.length).toBe(etapas * 3);
+    expect(casos.match(/class="esteira-etapa esteira-etapa--ia"/g)?.length).toBe(ia * 3);
+  });
+
   it("layers the header landscape around the conveyor: mountains behind, canopy in front", () => {
     const fundo = casos.indexOf("cab__fundo");
     const esteira = casos.indexOf('class="esteira"');

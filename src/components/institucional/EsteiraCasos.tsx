@@ -1,10 +1,18 @@
 "use client";
 
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDownRight, Database, Inbox, Sparkles, UserCheck, type LucideIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
 
-import { AREAS, CASOS, type Caso } from "@/app/institucional/casos";
+import { AREAS, CASOS, type Caso, type Passo } from "@/app/institucional/casos";
 import { mountEsteira } from "@/components/institucional/motion/esteira";
+
+/** Same icons as the flowchart of each case (Fluxo.tsx), so the miniature reads as the same flow. */
+const ICONE: Record<Passo["tipo"], LucideIcon> = {
+  entrada: Inbox,
+  ia: Sparkles,
+  equipe: UserCheck,
+  sistema: Database,
+};
 
 /**
  * The header of the cases page, from the ProfitizeBuild "Esteira" component: the eleven cases on two rows of cards
@@ -32,9 +40,18 @@ function Cartao({ caso, copia }: { caso: Caso; copia: boolean }) {
       <span className="esteira-body">{caso.resumo}</span>
       <span className="esteira-foot">
         <span className="esteira-mini" aria-hidden="true">
-          {caso.fluxo.map((p) => (
-            <i key={p.titulo} className={`esteira-ponto esteira-ponto--${p.tipo}`} />
-          ))}
+          {caso.fluxo.map((p, i) => {
+            const Icone = ICONE[p.tipo];
+            return (
+              <i
+                key={p.titulo}
+                className={`esteira-etapa esteira-etapa--${p.tipo}`}
+                style={{ "--i": i } as React.CSSProperties}
+              >
+                <Icone size={12} strokeWidth={2.2} />
+              </i>
+            );
+          })}
         </span>
         <span className="esteira-copy">
           Ver o caso

@@ -1802,7 +1802,9 @@ html:has(.tela-cheia[open]) {
   letter-spacing: -0.05em;
   color: var(--white);
 }
+/* the name is a two-line lockup at every width, one word per line, never a word left alone by the wrap */
 .proto__nome span {
+  display: block;
   color: var(--lime);
 }
 .ins .proto__cab h2 {
@@ -3238,7 +3240,7 @@ html:has(.tela-cheia[open]) {
     scroll-margin-top: var(--nav-h);
   }
   .ins .linha {
-    grid-template-columns: 17% 36% 1fr 28px;
+    grid-template-columns: max-content 46% minmax(0, 1fr) 28px;
     gap: 24px;
     min-height: clamp(72px, 6vw, 92px);
     padding: 12px 0;
@@ -3553,7 +3555,7 @@ html:has(.tela-cheia[open]) {
     break-inside: avoid;
   }
   .fluxo__trilho {
-    grid-template-columns: 96px repeat(var(--n), minmax(0, 1fr));
+    grid-template-columns: 140px repeat(var(--n), minmax(0, 1fr));
     grid-template-rows: auto auto;
     column-gap: 32px;
     row-gap: 18px;
@@ -3571,7 +3573,7 @@ html:has(.tela-cheia[open]) {
     color: var(--teal-700);
   }
   .fluxo__raia span {
-    max-width: 72px;
+    white-space: nowrap;
   }
   .fluxo__raia--ia {
     grid-row: 1;
@@ -3630,7 +3632,7 @@ html:has(.tela-cheia[open]) {
   border: 1px solid rgba(251, 252, 250, 0.4);
   border-radius: 20px;
   overflow: hidden;
-  background: rgba(20, 58, 49, 0.22);
+  background: rgba(10, 34, 29, 0.55);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   backdrop-filter: blur(16px) saturate(1.2);
   box-shadow: inset 0 1px 0 rgba(251, 252, 250, 0.4);
@@ -3658,7 +3660,7 @@ html:has(.tela-cheia[open]) {
   font-family: var(--f-mono);
   font-size: 11px;
   letter-spacing: 0.04em;
-  color: var(--teal-300);
+  color: #6be3bc;
 }
 .esteira-title {
   margin-top: 10px;
@@ -3675,7 +3677,7 @@ html:has(.tela-cheia[open]) {
   overflow: hidden;
   font-size: 14px;
   line-height: 1.45;
-  color: rgba(251, 252, 250, 0.72);
+  color: rgba(251, 252, 250, 0.9);
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
@@ -3686,34 +3688,49 @@ html:has(.tela-cheia[open]) {
   gap: 12px;
   margin-top: auto;
 }
-/* the case flow in miniature: one dot per step on a thin line, lime where the AI acts */
+/* the case flow in miniature (round 29): one chip per step with the icon of its type, joined by a thin line,
+   lime where the AI acts; on hover the chips rise one after the other, as the flow being walked */
 .esteira-mini {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 7px;
 }
 .esteira-mini::before {
   content: "";
   position: absolute;
-  left: 4px;
-  right: 4px;
+  left: 10px;
+  right: 10px;
   top: 50%;
   height: 1px;
-  background: rgba(251, 252, 250, 0.22);
+  background: linear-gradient(90deg, rgba(251, 252, 250, 0.35), rgba(198, 255, 52, 0.55), rgba(251, 252, 250, 0.35));
 }
-.esteira-ponto {
+.esteira-etapa {
   position: relative;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: rgba(251, 252, 250, 0.55);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1px solid rgba(251, 252, 250, 0.32);
+  background: rgba(12, 38, 32, 0.9);
+  color: var(--warm);
+  transition: transform 0.35s var(--ease-spring);
+  transition-delay: calc(var(--i, 0) * 45ms);
 }
-.esteira-ponto--entrada {
-  background: var(--warm);
-}
-.esteira-ponto--ia {
+.esteira-etapa--ia {
+  border-color: var(--lime);
   background: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(198, 255, 52, 0.18);
+}
+.esteira-etapa--equipe {
+  color: var(--teal-300);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ins .esteira-card:hover .esteira-etapa {
+    transform: translateY(-3px);
+  }
 }
 .esteira-copy {
   display: inline-flex;
@@ -3742,6 +3759,14 @@ html:has(.tela-cheia[open]) {
   }
   .esteira-title {
     font-size: 18px;
+  }
+  .esteira-mini {
+    gap: 5px;
+  }
+  .esteira-etapa {
+    width: 19px;
+    height: 19px;
+    border-radius: 6px;
   }
 }
 
@@ -3957,4 +3982,61 @@ html:has(.tela-cheia[open]) {
 .ins,
 .ins :is(h1, h2, h3, h4, p, li, span, strong, a, dt, dd, summary, figcaption, blockquote) {
   text-wrap: balance;
+}
+
+/* round 29: legibility over the bright dawn sky, a darker band behind the title and the line, and the canopy
+   lowered so the lower row of cards shows most of itself above the trees */
+.casos-cab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, var(--teal-900) 0%, rgba(20, 58, 49, 0.75) 14%, rgba(20, 58, 49, 0) 34%);
+  pointer-events: none;
+}
+/* a soft dark halo right behind the title and the line, so the bright horizon never washes the text */
+.casos-cab > .indice__miolo::before {
+  content: "";
+  position: absolute;
+  inset: -40px -12% -50px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(12, 38, 32, 0.78), rgba(12, 38, 32, 0.45) 60%, rgba(12, 38, 32, 0));
+  pointer-events: none;
+}
+.casos-cab .cab__fundo {
+  z-index: -1;
+}
+.casos-cab h1,
+.casos-cab .indice__miolo p {
+  text-shadow: 0 2px 24px rgba(5, 20, 16, 0.55);
+}
+.casos-cab .indice__miolo p {
+  color: var(--warm);
+  opacity: 1;
+}
+.casos-cab h1 {
+  max-width: 24ch;
+}
+.cab__copa {
+  transform: translateY(clamp(70px, 9vw, 190px));
+}
+@media (max-width: 900px) {
+  .cab__copa {
+    transform: translateY(40px);
+  }
+}
+/* the top bar call to action never breaks in two (round 29) */
+.ins .topo__fim .ins-btn {
+  white-space: nowrap;
+}
+/* case names stay whole: a segment fits on one line, or breaks with four words or more on the last (round 29) */
+@media (min-width: 901px) {
+  .ins .linha__segmento {
+    font-size: clamp(22px, 1.95vw, 30px);
+  }
+}
+@media (min-width: 901px) {
+  .ins .linha__area {
+    white-space: nowrap;
+  }
 }
