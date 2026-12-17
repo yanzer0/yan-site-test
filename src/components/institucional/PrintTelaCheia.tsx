@@ -30,6 +30,8 @@ export function PrintTelaCheia({ src, alt, width, height }: PrintTelaCheiaProps)
     const d = dialogo.current;
     if (!d) return;
     d.showModal();
+    // freezes the page behind (pecas.css, html[data-tela-cheia]); was html:has(.tela-cheia[open]), round 39
+    document.documentElement.dataset.telaCheia = "";
     if (!window.matchMedia(TOQUE).matches || !d.requestFullscreen) return;
     d.requestFullscreen()
       .then(() => (screen.orientation as OrientacaoComTrava | undefined)?.lock?.("landscape"))
@@ -39,6 +41,7 @@ export function PrintTelaCheia({ src, alt, width, height }: PrintTelaCheiaProps)
   };
 
   const aoFechar = () => {
+    delete document.documentElement.dataset.telaCheia;
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     screen.orientation?.unlock?.();
   };

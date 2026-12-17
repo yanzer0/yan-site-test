@@ -368,20 +368,23 @@
   margin: 0;
   font-size: 16px;
 }
+/* the situation picked in the tabs: Pecas.tsx mirrors the checked radio into data-situacao on .ins (a :has() on .ins,
+   an ancestor of the swarm, made every DOM change of its build re-check the whole page, round 39); without
+   JavaScript the same rules run on :has() from a <noscript> style in page.tsx */
 .ins-tela [data-sit] {
   display: none;
 }
 .ins-tela [data-sit="1"] {
   display: block;
 }
-.ins:has(#sit-2:checked) .ins-tela [data-sit="1"],
-.ins:has(#sit-3:checked) .ins-tela [data-sit="1"],
-.ins:has(#sit-4:checked) .ins-tela [data-sit="1"] {
+.ins[data-situacao="2"] .ins-tela [data-sit="1"],
+.ins[data-situacao="3"] .ins-tela [data-sit="1"],
+.ins[data-situacao="4"] .ins-tela [data-sit="1"] {
   display: none;
 }
-.ins:has(#sit-2:checked) .ins-tela [data-sit="2"],
-.ins:has(#sit-3:checked) .ins-tela [data-sit="3"],
-.ins:has(#sit-4:checked) .ins-tela [data-sit="4"] {
+.ins[data-situacao="2"] .ins-tela [data-sit="2"],
+.ins[data-situacao="3"] .ins-tela [data-sit="3"],
+.ins[data-situacao="4"] .ins-tela [data-sit="4"] {
   display: block;
 }
 
@@ -492,22 +495,23 @@
 }
 
 /* round 37: page scrollbar in the v2 identity (teal pill on the night track, lime under the pointer). Scoped to the
-   pages that carry .ins, since the scrollbar belongs to <html>. Chrome and Safari take the ::-webkit rules, which they
+   pages that carry .ins (MarcaHtml.tsx sets data-ins on <html>; round 39 swapped the :has(.ins) on <html> that had every
+   DOM change of the page re-check <html>), since the scrollbar belongs to <html>. Chrome and Safari take the ::-webkit rules, which they
    drop once scrollbar-color is set, hence the @supports; Firefox takes scrollbar-color. */
-html:has(.ins)::-webkit-scrollbar {
+html[data-ins]::-webkit-scrollbar {
   width: 12px;
   background: #0b2420;
 }
-html:has(.ins)::-webkit-scrollbar-thumb {
+html[data-ins]::-webkit-scrollbar-thumb {
   border: 3px solid #0b2420;
   border-radius: 999px;
   background: #2fa084;
 }
-html:has(.ins)::-webkit-scrollbar-thumb:hover {
+html[data-ins]::-webkit-scrollbar-thumb:hover {
   background: #c6ff34;
 }
 @supports not selector(::-webkit-scrollbar) {
-  html:has(.ins) {
+  html[data-ins] {
     scrollbar-color: #2fa084 #0b2420;
   }
 }

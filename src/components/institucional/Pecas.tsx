@@ -26,7 +26,15 @@ export function Pecas() {
     const raiz = document.querySelector<HTMLElement>(".ins");
     if (!raiz) return;
     let vivo = true;
-    const paradas: (() => void)[] = [];
+    // the situation tabs: the checked radio is mirrored into data-situacao, which the stylesheets read (round 39, see
+    // SITUACAO_SEM_JS in page.tsx). Runs under reduced motion too; called once for a radio the browser restored.
+    const situacao = (): void => {
+      const r = raiz.querySelector<HTMLInputElement>('input[name="situacao"]:checked');
+      if (r) raiz.dataset.situacao = r.value;
+    };
+    situacao();
+    raiz.addEventListener("change", situacao);
+    const paradas: (() => void)[] = [() => raiz.removeEventListener("change", situacao)];
     const para = (): void => {
       vivo = false;
       paradas.forEach((p) => p());

@@ -1,5 +1,6 @@
 // The situation tabs, ported from the Ceru "recursos" section (motion/secoes.js, the tabs part). The radios #sit-N stay
-// the source of truth (the page CSS reads them and they work without JavaScript); this only turns them by themselves:
+// the source of truth (Pecas.tsx mirrors them into data-situacao for the CSS; without JavaScript the CSS reads them
+// directly); this only turns them by themselves:
 // while the section is on screen the next situation comes every 6 s and a bar fills on the active tab. Any choice made
 // by the reader (click, keyboard) stops the automatic turn for good. Not started under reduced motion.
 const INTERVALO = 6000;

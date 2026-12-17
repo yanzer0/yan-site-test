@@ -19,6 +19,7 @@ import { Comparador } from "@/components/institucional/Comparador";
 import { Rolagem } from "@/components/institucional/Rolagem";
 import { Entrada } from "@/components/institucional/Entrada";
 import { EntradaDecide } from "@/components/institucional/EntradaDecide";
+import { MarcaHtml } from "@/components/institucional/MarcaHtml";
 import { Topo } from "@/components/institucional/Topo";
 import {
   MOVIMENTOS,
@@ -282,9 +283,30 @@ function Amanhecer({ m }: { m: Movimento }) {
   );
 }
 
+// Without JavaScript the radios pick the situation through :has(), as the page did before round 39. With it, Pecas.tsx
+// mirrors the checked radio into data-situacao and the stylesheets read that instead: a :has() on .ins, an ancestor of
+// the swarm in movement 3, made every DOM change of its build re-check the whole page. Inside <noscript> this style is
+// plain text when scripts run, so it costs nothing then.
+const SITUACAO_SEM_JS = ((): string => {
+  const regra = (alvo: string, sai: string, entra: string): string =>
+    [2, 3, 4].map((n) => `.ins:has(#sit-${n}:checked) ${alvo} [data-sit="1"]`).join(",") +
+    `{${sai}}` +
+    [2, 3, 4].map((n) => `.ins:has(#sit-${n}:checked) ${alvo} [data-sit="${n}"]`).join(",") +
+    `{${entra}}`;
+  return (
+    regra(".ins-tela", "display:none", "display:block") +
+    regra(".abas__fotos", "opacity:0;transform:scale(1.04)", "opacity:1;transform:none") +
+    regra(".ins-tela--janela .tela__sit", "display:none", "display:inline-block")
+  );
+})();
+
 export default function InstitucionalPage() {
   return (
-    <div className="ins" data-fase="abertura" data-tema="noite" data-passo="0">
+    <div className="ins" data-fase="abertura" data-tema="noite" data-passo="0" data-situacao="1">
+      <MarcaHtml />
+      <noscript>
+        <style dangerouslySetInnerHTML={{ __html: SITUACAO_SEM_JS }} />
+      </noscript>
       <SemOrfas />
       <div className="ins-ceu" aria-hidden="true">
         <i className="ceu-noite" />
@@ -435,7 +457,7 @@ export default function InstitucionalPage() {
                       const Icone = ICONE_DA_SITUACAO[s.id];
                       return (
                         <label key={s.id} className="aba">
-                          <input type="radio" name="situacao" id={`sit-${s.id}`} defaultChecked={s.id === 1} />
+                          <input type="radio" name="situacao" id={`sit-${s.id}`} value={s.id} defaultChecked={s.id === 1} />
                           <span className="aba__cab">
                             <span className="aba__icone" aria-hidden="true">
                               <Icone size={18} strokeWidth={1.8} />

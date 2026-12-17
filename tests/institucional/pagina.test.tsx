@@ -123,6 +123,13 @@ describe("/institucional", () => {
     expect(markup).toContain('sessionStorage.getItem("infuser-entrada")');
   });
 
+  it("picks the situation through an attribute, with a :has() fallback only when scripts are off", () => {
+    expect(markup).toMatch(/<div class="ins"[^>]*data-situacao="1"/);
+    expect(markup).toContain('<input type="radio" id="sit-2" name="situacao" value="2"/>');
+    expect(markup).toContain('<noscript><style>.ins:has(#sit-2:checked) .ins-tela [data-sit="1"]');
+    expect(markup).toContain('document.documentElement.setAttribute("data-ins","")');
+  });
+
   it("puts the Central Infuser in the header, on the computer and in the phone panel", () => {
     const central = markup.match(/<a class="topo__central" href="https:\/\/useinfuser\.com\/central">Central Infuser<\/a>/g);
     expect(central).toHaveLength(2);

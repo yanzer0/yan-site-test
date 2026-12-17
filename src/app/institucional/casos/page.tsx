@@ -6,6 +6,7 @@ import { Botao } from "@/components/institucional/Botao";
 import { CasosFiltro } from "@/components/institucional/CasosFiltro";
 import { EsteiraCasos } from "@/components/institucional/EsteiraCasos";
 import { Fecho } from "@/components/institucional/Fecho";
+import { MarcaHtml } from "@/components/institucional/MarcaHtml";
 import { Topo } from "@/components/institucional/Topo";
 
 import "../institucional.css";
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function CasosPage() {
   return (
     <div className="ins ins--casos" data-tema="dia">
+      <MarcaHtml />
       <SemOrfas />
       <Topo cta={<Botao />} base="/institucional" />
       <main>
