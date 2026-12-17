@@ -690,12 +690,19 @@
   z-index: 20;
   transition:
     transform 0.35s var(--ease),
-    opacity 0.25s var(--ease);
+    opacity 0.25s var(--ease),
+    visibility 0s linear 0s;
 }
+/* hidden also leaves the layer (visibility, switched after the slide), so the browser bar does not pick up its lime */
 .ins .ins-cta-fixo--some {
   transform: translate3d(0, 140%, 0);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
+  transition:
+    transform 0.35s var(--ease),
+    opacity 0.25s var(--ease),
+    visibility 0s linear 0.35s;
 }
 @media (prefers-reduced-motion: reduce) {
   .ins .ins-cta-fixo {
@@ -1063,9 +1070,14 @@
   display: flex;
   align-items: center;
 }
+/* phone: no runway and no pin; the build runs by itself once the section is in view */
 @media (max-width: 760px) {
   .tem-pecas .enx-trilho::after {
-    height: 130svh;
+    content: none;
+  }
+  .tem-pecas .enx-trilho > .enx {
+    position: relative;
+    top: auto;
   }
 }
 
@@ -1751,10 +1763,9 @@ html:has(.tela-cheia[open]) {
   font-weight: 700;
   color: var(--teal-900);
 }
+/* the five movements track only exists beside the tear on a wide screen; on a phone the pills were noise (round 22) */
 .rasgo__linha {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  display: none;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -3113,4 +3124,317 @@ html:has(.tela-cheia[open]) {
   color: rgba(11, 36, 32, 0.72);
   font: 500 13px / 1.2 var(--f-mono);
   letter-spacing: 0.04em;
+}
+
+/* ══ Casos, from the ProfitizeBuild "Margem" index: typographic rows, the accent floods the row edge to edge ══ */
+#casos,
+#duvidas {
+  scroll-margin-top: 24px;
+}
+.indice__miolo,
+.duvidas__miolo {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.indice__topo {
+  margin-bottom: 36px;
+}
+.ins .indice__titulo {
+  margin-bottom: 16px;
+  font-size: clamp(38px, 5.4vw, 84px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.indice__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(12, 12, 10, 0.16);
+}
+.indice__lista > li {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 1px solid rgba(12, 12, 10, 0.16);
+}
+.ins .linha {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 28px;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 18px 0;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+}
+.linha::-webkit-details-marker {
+  display: none;
+}
+/* the accent wash: a fixed block that only scales, edge to edge of the page */
+.linha::before {
+  content: "";
+  position: absolute;
+  inset: -1px -100vw;
+  z-index: -1;
+  background: var(--lime);
+  transform: scaleY(0);
+  transition: transform 0.35s var(--ease);
+}
+.linha:focus-visible::before {
+  transform: scaleY(1);
+}
+@media (hover: hover) {
+  .linha:hover::before {
+    transform: scaleY(1);
+  }
+}
+.ins .linha:focus-visible {
+  outline: none;
+}
+.linha__area {
+  grid-column: 1;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--teal-700);
+}
+.linha__segmento {
+  grid-column: 1;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(22px, 2.6vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.linha__resumo {
+  grid-column: 1;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(12, 12, 10, 0.72);
+}
+.linha__seta,
+.linha__abre {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  justify-self: end;
+  transition: transform 0.35s var(--ease);
+}
+.linha__abre {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(12, 12, 10, 0.3);
+}
+@media (hover: hover) {
+  .linha:hover .linha__seta {
+    transform: translate(3px, -3px);
+  }
+}
+.caso[open] .linha__abre {
+  transform: rotate(45deg);
+}
+.indice__conta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 18px 0 0 !important;
+  max-width: none !important;
+  font-family: var(--f-mono);
+  font-size: 13px;
+}
+.indice__todos {
+  font-family: var(--f-corpo);
+  font-size: 16px;
+}
+.indice__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.indice__pilula {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(12, 12, 10, 0.25);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 15px/1 var(--f-corpo);
+  cursor: pointer;
+  transition: transform 180ms var(--ease);
+}
+.indice__pilula[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.indice__pilula:active {
+  transform: scale(0.97);
+}
+.indice__pilula:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.caso__entregas {
+  margin: 0;
+  padding: 4px 0 26px 18px;
+  max-width: 70ch;
+}
+.caso__entregas li {
+  margin-bottom: 8px;
+  color: rgba(12, 12, 10, 0.84);
+}
+.caso__entregas li::marker {
+  color: var(--teal-500);
+}
+.caso[open] .caso__entregas {
+  animation: ins-entra 0.5s var(--ease);
+}
+@keyframes ins-entra {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* cases page: night header, day list, the page ends at the footer */
+.casos-cab {
+  padding: 120px 0 56px;
+}
+.ins--casos h1 {
+  max-width: 18ch;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 1024px) {
+  .indice__miolo,
+  .duvidas__miolo {
+    padding: 0 clamp(32px, 5vw, 80px);
+  }
+  #casos,
+  #duvidas {
+    scroll-margin-top: var(--nav-h);
+  }
+  .ins .linha {
+    grid-template-columns: 17% 36% 1fr 28px;
+    gap: 24px;
+    min-height: clamp(72px, 6vw, 92px);
+    padding: 12px 0;
+  }
+  .linha__area,
+  .linha__segmento,
+  .linha__resumo {
+    grid-column: auto;
+  }
+  .linha__seta,
+  .linha__abre {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .caso__entregas {
+    margin-left: calc(17% + 24px);
+  }
+  .casos-cab {
+    padding: 140px 0 72px;
+  }
+}
+
+/* ══ Dúvidas, from the ProfitizeBuild "Tona" template: title pinned left, accordion right, one open at a time ══ */
+.duvidas__cab {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin-bottom: 28px;
+}
+.duvidas__cab h2 {
+  margin-bottom: 12px !important;
+}
+.duvida {
+  border-top: 1px solid rgba(12, 12, 10, 0.16);
+}
+.duvida:last-child {
+  border-bottom: 1px solid rgba(12, 12, 10, 0.16);
+}
+.duvida__p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 18px 0;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+.duvida__p::-webkit-details-marker {
+  display: none;
+}
+.duvida__p:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.duvida__mais {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(12, 12, 10, 0.25);
+  transition: transform 0.35s var(--ease);
+}
+.duvida[open] .duvida__mais {
+  transform: rotate(45deg);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--lime);
+}
+.ins .duvida__r {
+  margin: 0;
+  padding: 0 8px 22px 0;
+  max-width: 62ch;
+}
+.duvida[open] .duvida__r {
+  animation: ins-entra 0.5s var(--ease);
+}
+@media (hover: hover) {
+  .duvida__p:hover .duvida__mais {
+    transform: rotate(90deg);
+  }
+  .duvida[open] .duvida__p:hover .duvida__mais {
+    transform: rotate(45deg);
+  }
+}
+@media (min-width: 1024px) {
+  .duvidas__miolo {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 5vw, 80px);
+    align-items: start;
+  }
+  .duvidas__cab {
+    position: sticky;
+    top: calc(var(--nav-h) + 40px);
+    margin: 0;
+  }
+  .duvida__p {
+    font-size: 21px;
+    padding: 22px 0;
+  }
+  .ins .duvida__r {
+    padding-right: 56px;
+  }
 }

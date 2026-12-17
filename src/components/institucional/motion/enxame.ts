@@ -8,8 +8,8 @@
 //   2. content: an agent (another one, sometimes) comes back and applies the layer: types the text, lights the title
 //      letters, shows the block.
 // [data-ajusta="dx,dy"]: the element is born out of place and an agent drags it back; it snaps with a guide line.
-// The build runs on the scroll: the section pins inside a taller track and the swarm clock (relogio.ts) only moves
-// while the reader scrolls through it. At the end of the track everything still open closes at once, so the section
+// On a desktop the build runs on the scroll: the section pins inside a taller track and the swarm clock (relogio.ts)
+// only moves while the reader scrolls through it. On a phone it runs by itself once the section is in view. At the end of the track everything still open closes at once, so the section
 // never leaves the screen half-built. After that the clock runs on real time and the agents wander.
 import { gsap } from "gsap";
 
@@ -25,6 +25,7 @@ interface Camada {
   el: HTMLElement;
   tipo: Tipo;
   casca: boolean;
+  cartao: boolean; // inside the three use cards: on a phone these wait for the text column
   estado: Estado;
   pai: Camada | null;
   caixa: Caixa | null;
@@ -53,6 +54,8 @@ const anima = (alvo: object, vars: gsap.TweenVars): Promise<boolean> =>
 
 /** Seconds of swarm work one full pass of the track pays for; the rest closes at the end of the track. */
 const DURACAO = 15;
+/** Phone: the build runs on its own at this multiple of real time (about five seconds in all). */
+const RITMO_CELULAR = 3;
 
 export function enxame(sec: HTMLElement): () => void {
   const palco = sec.querySelector<HTMLElement>("[data-enxame-palco]");
@@ -64,6 +67,7 @@ export function enxame(sec: HTMLElement): () => void {
     el,
     tipo: (el.dataset.camada as Tipo) ?? "bloco",
     casca: !!el.querySelector("[data-camada]"),
+    cartao: !!el.closest(".usos"),
     estado: "oculta",
     pai: null,
     caixa: null,
@@ -182,11 +186,14 @@ export function enxame(sec: HTMLElement): () => void {
   // the title jumps the queue; then every skeleton; then the contents
   function disponiveis(): Tarefa[] {
     const t0 = relogio.agora();
+    // on a phone the text column is built first, then the cards
+    const textoAntes = celular && camadas.some((c) => !c.cartao && c.estado !== "pronta");
     const urgente: Tarefa[] = [];
     const esq: Tarefa[] = [];
     const con: Tarefa[] = [];
     for (const t of fila) {
       if (t.em > t0) continue;
+      if (textoAntes && t.c.cartao) continue;
       // a layer inside a block that is still out of place waits for the block, or its box would be left behind
       if (t.c.pai?.ajuste && t.c.pai.estado !== "pronta") continue;
       if (t.fase === "esqueleto") {
@@ -418,6 +425,12 @@ export function enxame(sec: HTMLElement): () => void {
   };
   const passo = (_t: number, dt: number): void => {
     const s = dt / 1000;
+    if (celular) {
+      // no scroll runway on a phone: the build starts once the section is in view and runs on its own, fast
+      if (!livre && trilho.getBoundingClientRect().top < innerHeight * 0.7) inicia();
+      if (estadoSecao !== "espera") mestre.time(mestre.time() + s * (livre ? 1 : RITMO_CELULAR));
+      return;
+    }
     if (livre) {
       mestre.time(mestre.time() + s);
       return;

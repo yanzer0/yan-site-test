@@ -57,7 +57,22 @@ export function Rolagem() {
     });
     raiz.querySelectorAll("main .ins-btn, .fim__painel").forEach((el) => vizinhos.observe(el));
 
+    // In-page links jump straight to their section. The site-wide SmoothAnchorScroll (root layout) animates every
+    // anchor for 1.6 s, which on this long page felt like a dead tap on the phone and ignored scroll-margin.
+    // Handled on the page root, so it runs before that document listener and marks the event as handled.
+    const salta = (ev: MouseEvent): void => {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>("a[href^='#']");
+      const alvo = a && a.hash.length > 1 ? document.getElementById(decodeURIComponent(a.hash.slice(1))) : null;
+      if (!alvo) return;
+      ev.preventDefault();
+      alvo.scrollIntoView({ block: "start" });
+      history.replaceState(null, "", a!.hash);
+    };
+    raiz.addEventListener("click", salta);
+
     return () => {
+      raiz.removeEventListener("click", salta);
       fases.disconnect();
       vizinhos.disconnect();
       raiz.classList.remove("is-js");

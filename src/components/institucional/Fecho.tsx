@@ -14,7 +14,7 @@ const LINKS = [
   { href: "#duvidas", rotulo: "Dúvidas" },
 ] as const;
 
-export function Fecho({ cta }: { cta: ReactNode }) {
+export function Fecho({ cta, base = "" }: { cta: ReactNode; base?: string }) {
   return (
     <section className="ins-sec fim" data-marco="resto" data-tema="dia" data-fecho="">
       <div className="fim__ceu" aria-hidden="true">
@@ -41,7 +41,7 @@ export function Fecho({ cta }: { cta: ReactNode }) {
         <div className="fim__topo">
           <nav className="fim__links" aria-label="Rodapé">
             {LINKS.map((l) => (
-              <a key={l.href} href={l.href}>
+              <a key={l.href} href={base + l.href}>
                 {l.rotulo}
               </a>
             ))}

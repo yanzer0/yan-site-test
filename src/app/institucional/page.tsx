@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight, FolderTree, Inbox, ListChecks, PencilRuler, ScanSearch, Stamp } from "lucide-react";
+import { ArrowDownRight, FolderTree, Inbox, ListChecks, PencilRuler, ScanSearch, Stamp } from "lucide-react";
 
 import { Abertura, Pergunta } from "@/components/institucional/Abertura";
+import { Botao } from "@/components/institucional/Botao";
+import { Casos } from "@/components/institucional/Casos";
+import { Duvidas } from "@/components/institucional/Duvidas";
 import { Acende } from "@/components/institucional/Acende";
 import { Conversa } from "@/components/institucional/Conversa";
 import { Fecho } from "@/components/institucional/Fecho";
@@ -14,8 +17,6 @@ import { Comparador } from "@/components/institucional/Comparador";
 import { Rolagem } from "@/components/institucional/Rolagem";
 import { Topo } from "@/components/institucional/Topo";
 import {
-  CTA,
-  CTA_HREF,
   MOVIMENTOS,
   SITUACOES,
   TEMA_DO_MARCO,
@@ -59,17 +60,6 @@ const DIA = [
 ] as const;
 
 const ICONE_DA_SITUACAO = { 1: Inbox, 2: ListChecks, 3: Stamp, 4: FolderTree } as const;
-
-function Botao() {
-  return (
-    <a className="ins-btn" href={CTA_HREF}>
-      {CTA}
-      <span className="ins-btn__seta" aria-hidden="true">
-        <ArrowUpRight size={18} strokeWidth={2} />
-      </span>
-    </a>
-  );
-}
 
 /**
  * What the example screen shows at this step, one paragraph per situation.
@@ -576,6 +566,9 @@ export default function InstitucionalPage() {
           </div>
 
         </section>
+
+        <Casos />
+        <Duvidas />
 
         <Fecho cta={<Botao />} />
       </main>

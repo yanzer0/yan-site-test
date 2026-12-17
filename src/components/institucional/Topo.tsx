@@ -17,7 +17,8 @@ const LINKS = [
   { href: "#duvidas", rotulo: "Dúvidas" },
 ] as const;
 
-export function Topo({ cta }: { cta: ReactNode }) {
+/** `base` is the page the anchors live on: empty on the home, "/institucional" on the cases page */
+export function Topo({ cta, base = "" }: { cta: ReactNode; base?: string }) {
   const raiz = useRef<HTMLElement>(null);
   const nav = useRef<HTMLElement>(null);
 
@@ -131,7 +132,7 @@ export function Topo({ cta }: { cta: ReactNode }) {
   return (
     <header className="topo" ref={raiz}>
       <div className="topo__barra">
-        <a className="ins-logo topo__marca" href="#topo" aria-label="Infuser">
+        <a className="ins-logo topo__marca" href={base || "#topo"} aria-label="Infuser">
           {/* v2 lockup: lime mark + warm wordmark at night, teal ink on the daylight bar */}
           <Image className="ins-logo__noite" src="/institucional/logo-onyx.svg" alt="" width={124} height={26} priority />
           <Image className="ins-logo__dia" src="/institucional/logo-claro.svg" alt="" width={124} height={26} />
@@ -139,7 +140,7 @@ export function Topo({ cta }: { cta: ReactNode }) {
         <nav className="topo__nav" aria-label="Seções" ref={nav}>
           <span className="topo__realce" aria-hidden="true" />
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href}>
+            <a key={l.href} href={base + l.href}>
               {l.rotulo}
             </a>
           ))}
