@@ -15,7 +15,7 @@ import { gsap } from "gsap";
 
 import { desenhaAgentes, modo, novoAgente, vai, clique, type Agente } from "./agentes";
 import { caixa, type Caixa, type Retangulo } from "./caixas";
-import { divide, digita, junta, type Divisao } from "./digita";
+import { divide, digita, junta, mede, type Divisao, type Medida } from "./digita";
 import { relogio } from "./relogio";
 
 type Tipo = "texto" | "titulo" | "bloco";
@@ -33,6 +33,7 @@ interface Camada {
   html: string | null;
   ajuste: [number, number] | null;
   r: Retangulo | null; // measured once at the start (round 38): a rect read per task forced a page layout each time
+  medida: Medida | null; // text: the caret stops, measured in the same batch
 }
 
 interface Tarefa {
@@ -75,6 +76,7 @@ export function enxame(sec: HTMLElement): () => void {
     html: null,
     ajuste: null,
     r: null,
+    medida: null,
   }));
   const porEl = new Map(camadas.map((c) => [c.el, c]));
   for (const c of camadas) {
@@ -164,16 +166,32 @@ export function enxame(sec: HTMLElement): () => void {
         gsap.set(c.el, { x: dx, y: dy });
       }
     }
-    for (const c of camadas) {
-      if (c.estado === "pronta") continue;
+    // Writes first (split every text into letters), then every read in one batch, so the page lays out once here
+    // instead of once per task (round 38). A layer inside a block that an agent drags back into place is measured
+    // later, at its task, because the drag moves it.
+    const deslocada = (c: Camada): boolean => {
+      for (let p = c.pai; p; p = p.pai) if (p.ajuste) return true;
+      return false;
+    };
+    for (const c of camadas) if (c.estado !== "pronta" && c.tipo === "texto") c.div = divide(c.el);
+    const o = origem();
+    const medidas = camadas.map((c) => {
+      if (c.estado === "pronta") return null;
       const r = rect(c.el);
-      c.r = r;
+      const fixa = !deslocada(c);
+      if (fixa) c.r = r;
+      if (fixa && c.div) c.medida = mede(c.div, parseFloat(getComputedStyle(c.el).fontSize) || 16, o);
+      return r;
+    });
+    camadas.forEach((c, i) => {
+      const r = medidas[i];
+      if (!r) return;
       if (r.w < 1 || r.h < 1) {
         finaliza(c, true); // hidden at this size (the other situations)
-        continue;
+        return;
       }
       fila.push({ fase: "esqueleto", c, em: 0, x: r.x, y: r.y });
-    }
+    });
     if (!ags.length) chegam(celular ? 5 : 9);
     avisa();
   }
@@ -261,16 +279,15 @@ export function enxame(sec: HTMLElement): () => void {
   async function conteudo(a: Agente, c: Camada, gen: number): Promise<void> {
     const vivo = (): boolean => gen === geracao && estadoSecao === "montando" && c.estado !== "pronta";
     if (c.tipo === "texto") {
-      c.div = divide(c.el);
-      const u0 = c.div.unidades.find((u) => (u.textContent ?? "").trim()) ?? c.div.unidades[0];
-      if (!u0) return finaliza(c);
-      const r0 = rect(u0);
-      if (!(await vai(a, r0.x + 4, r0.y + r0.h * 0.75)) || !vivo()) return;
+      c.div ??= divide(c.el);
+      c.medida ??= mede(c.div, parseFloat(getComputedStyle(c.el).fontSize) || 16, origem());
+      const { inicio, altura } = c.medida;
+      if (!inicio) return finaliza(c);
+      if (!(await vai(a, inicio.x + 4, inicio.y + altura * 0.75)) || !vivo()) return;
       modo(a, "texto");
       c.caixa?.digitando();
       c.el.classList.add("c-viva");
-      const fonte = parseFloat(getComputedStyle(c.el).fontSize) || 16;
-      const ok = await digita(c.div, a, palco!, fonte, origem);
+      const ok = await digita(c.div, a, palco!, c.medida);
       modo(a, "seta");
       if (ok && vivo() && c.ajuste) await ajusta(a, c, vivo);
       if (ok && vivo()) finaliza(c);

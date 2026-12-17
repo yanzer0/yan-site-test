@@ -61,30 +61,43 @@ function tempos(unidades: HTMLElement[]): number[] {
   });
 }
 
-/** `origem` converts a viewport rect to stage coordinates. */
-export function digita(
-  div: Divisao,
-  a: Agente,
-  palco: HTMLElement,
-  fonte: number,
-  origem: () => { x: number; y: number },
-): Promise<boolean> {
+interface Ponto {
+  x: number;
+  y: number;
+}
+
+/** Where the caret stops after each letter, in stage coordinates (`o` is the stage origin in the viewport). */
+export interface Medida {
+  altura: number;
+  inicio: Ponto | null;
+  paradas: Ponto[];
+}
+
+/**
+ * Reads only, no writes: call it for every text in one batch, after the writes, so the page lays out once (round 38).
+ * Typing only flips opacity, so the stops never move; reading a rect inside onUpdate forced a full page layout per
+ * typist per frame (frames of 50 to 230 ms).
+ */
+export function mede(div: Divisao, fonte: number, o: Ponto): Medida {
+  const altura = fonte * 1.12;
+  const retangulos = div.unidades.map((u) => u.getBoundingClientRect());
+  const centro = (r: DOMRect): number => r.top + r.height / 2 - altura / 2 - o.y;
+  return {
+    altura,
+    inicio: retangulos[0] ? { x: retangulos[0].left - o.x, y: centro(retangulos[0]) } : null,
+    paradas: retangulos.map((r) => ({ x: r.right - o.x, y: centro(r) })),
+  };
+}
+
+export function digita(div: Divisao, a: Agente, palco: HTMLElement, medida: Medida): Promise<boolean> {
   const { unidades } = div;
+  const { altura, inicio, paradas } = medida;
   const ts = tempos(unidades);
   const total = ts.at(-1) || 0.01;
-  const altura = fonte * 1.12;
   const caret = document.createElement("i");
   caret.className = "caret";
   caret.style.height = `${altura}px`;
   palco.append(caret);
-
-  // Every caret stop is measured once, up front, in stage coordinates. Typing only flips opacity, so nothing moves;
-  // reading a rect inside onUpdate forced a full page layout per typist per frame (round 38: frames of 50 to 230 ms).
-  const o = origem();
-  const retangulos = unidades.map((u) => u.getBoundingClientRect());
-  const centro = (r: DOMRect): number => r.top + r.height / 2 - altura / 2 - o.y;
-  const paradas = retangulos.map((r) => ({ x: r.right - o.x, y: centro(r) }));
-  const inicio = retangulos[0] ? { x: retangulos[0].left - o.x, y: centro(retangulos[0]) } : null;
 
   let k = 0;
   const posiciona = (segue: boolean): void => {
