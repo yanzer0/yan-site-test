@@ -71,6 +71,11 @@ describe("/institucional", () => {
     expect(markup).toMatch(/id="sit-1"[^>]*checked|checked[^>]*id="sit-1"/);
   });
 
+  it("keeps the first two movements on their own list style, apart from the movement 5 steps", () => {
+    expect(markup).toContain('<ol class="passos">');
+    expect(markup).toContain('<div class="giro">');
+  });
+
   it("ships every movement 5 step line, with only the first one shown", () => {
     for (const rotulo of ["Pedidos", "Conferência", "Aprovação", "Informação"]) {
       expect(markup).toMatch(new RegExp(`class="giro__botao"[^>]*>${rotulo}</button>`));

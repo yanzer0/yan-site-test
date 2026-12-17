@@ -486,7 +486,7 @@ export default function InstitucionalPage() {
 
           <div className="ins-movs">
             <section className="ins-sec passos-sec" data-tema="noite" aria-label="Os dois primeiros movimentos">
-              <ol className="giro">
+              <ol className="passos">
                 {MOVIMENTOS.filter((m) => m.passo === "m1" || m.passo === "m2").map((m) => (
                   <li key={m.passo} className="passo" data-marco={m.passo} data-revela="">
                     <figure className="passo__img" aria-hidden="true">
