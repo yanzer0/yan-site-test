@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-17
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31, AC-32, AC-33, AC-34, AC-35, AC-36, AC-37, AC-38]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31, AC-32, AC-33, AC-34, AC-35, AC-36, AC-37, AC-38]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31, AC-32, AC-33, AC-34, AC-35, AC-36, AC-37, AC-38, AC-39]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31, AC-32, AC-33, AC-34, AC-35, AC-36, AC-37, AC-38, AC-39]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -76,6 +76,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-36: rodada 33 na prévia: em casos, a faixa atrás do topo (altura da barra) fica na cor do cabeçalho verde, sem tarja clara, no desktop e no celular; a pauta segue fixa nas seções claras.
 - AC-37: rodada 34 na prévia: as pílulas dos cinco movimentos voltam à direita do rasgo na causa, no computador (1024px ou mais), acendendo com a rolagem; no celular seguem ocultas; sem rolagem lateral.
 - AC-38: rodada 34 na prévia: o núcleo das integrações do movimento 5 fica quadrado (126px) e centrado na convergência dos fios durante toda a animação, sem herdar o estilo do card O que você recebe.
+- AC-39: rodada 35 na prévia: no movimento 3 os cursores montam a seção sozinhos assim que ela entra na tela, sem depender da rolagem e sem trilho preso, em cerca de 4 s no computador; reduced-motion sem montagem; sem rolagem lateral.
 
 Rodada 27 em befd554: AC-30 passou na prévia yan-site-test-br99g94w3 (1440: fileiras andam com a rolagem, cartão da advocacia abriu o caso, 1 h1, sem travessão, scrollWidth 1425; 375: scrollWidth 375). vitest 24/24, build exit 0.
 
