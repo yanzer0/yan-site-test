@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -50,6 +50,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-10: rodada 8 na prévia: cena centrada sem vão entre título, manifesto e conversa; cartões do dia refeitos com ícone e desfecho em destaque; fecho da cena centrado; Protocolo Catalisador com o nome em destaque, a trilha dos cinco movimentos e escolha de situação que diz o que muda; passos simétricos em painel claro da v2; seções de texto e imagem sem vão no meio; movimento 3 preenchido com agentes gerados no Codex; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
 - AC-11: rodada 9 na prévia: número de clientes ativos no lugar do marcador; logo com contraste; conversa das 22h07 como print de WhatsApp gerado no Codex, com o texto no HTML; Protocolo com o branco claro, trilha dos cinco movimentos refeita e a frase da escolha sem bolinha; sem os avisos de exemplo fictício; barra antiga dos movimentos de volta e centralizada; cartão do movimento 3 e telas de Mapear e Redesenhar refeitos; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
 - AC-12: rodada 10 na prévia: títulos e parágrafos sem palavra órfã e com mais largura em tela grande; caixa de exemplo do movimento 5 removida; logo do rodapé mais visível sem mudar o desenho; logo do topo com mais contraste; caixa de chat do hero no modelo do chat do painel Infuser, com perguntas mais específicas; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
+- AC-13: rodada 11 na prévia: caixa do hero no modelo do composer do chat do painel V2 (origin/master pages/Chat); prova de empresas atendidas removida; título e apoio do hero em menos linhas em tela grande; legal do rodapé sem sobrepor o logo; botão principal na opção 2 (cápsula lime com seta em círculo); 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
 
 ## Evidência (16/12)
