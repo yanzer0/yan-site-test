@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-17
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -68,6 +68,8 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-28: rodada 25 na prévia: ao abrir um caso, o fluxo é desenhado por cursores card a card na ordem, com as linhas se ligando aos cards (só transform e opacity, nada sob reduced motion); cards numerados, inclinam sob o mouse como as janelas dos movimentos e viram no clique mostrando o detalhe da etapa; um caso aberto por vez; textos no HTML do servidor; 1440 e 375 sem rolagem lateral, zero travessão.
 - AC-29: rodada 26 na prévia: lista de entregas de cada caso numerada na ordem de leitura; cards do fluxo sem número; cada card mostra que vira no clique (dica escrita no card e um aceno de virada no primeiro card ao fim do desenho, só transform e opacity, nada sob reduced motion); textos no HTML do servidor; 1440 e 375 sem rolagem lateral, zero travessão.
 - AC-30: rodada 27 na prévia: topo da página de casos com a Esteira do ProfitizeBuild (item já da conta, sem cópia): os 11 casos em duas fileiras que correm em sentidos opostos com a rolagem, cada cartão é o link inteiro para o caso e o abre; só transform, paradas sob reduced motion, cópias fora do leitor de tela e do teclado; textos no HTML do servidor; 1440 e 375 sem rolagem lateral, zero travessão, 1 h1.
+
+Rodada 27 em befd554: AC-30 passou na prévia yan-site-test-br99g94w3 (1440: fileiras andam com a rolagem, cartão da advocacia abriu o caso, 1 h1, sem travessão, scrollWidth 1425; 375: scrollWidth 375). vitest 24/24, build exit 0.
 
 Rodada 26 em 090164d: AC-29 passou na prévia yan-site-test-3f0oe2ut0 (11 listas de entregas numeradas, 0 número nos cards, 50 dicas "Ver detalhe", 1 h1, sem travessão, scrollWidth 1425; 375 conferido no local sem rolagem lateral). vitest 23/23, build exit 0.
 
