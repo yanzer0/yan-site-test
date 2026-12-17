@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-17
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31, AC-32, AC-33]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31, AC-32, AC-33]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31, AC-32, AC-33, AC-34]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31, AC-32, AC-33, AC-34]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -71,6 +71,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-31: rodada 28 na prévia: topo de casos com a paisagem do movimento 4 em camadas (montanhas atrás da esteira, copa na frente da fileira de baixo), cartões da esteira em vidro igual ao painel do rodapé; cartão "O que você recebe" com o Holo Card do ProfitizeBuild (item já da conta, sem cópia), luz movida só por transform e opacity, parado sob reduced motion; nenhuma última linha de 1 a 3 palavras em títulos e parágrafos do site; textos no HTML do servidor; 1440 e 375 sem rolagem lateral, zero travessão, 1 h1.
 - AC-32: rodada 29 na prévia: título e linha do topo de casos legíveis sobre o céu (contraste AA), cartões da esteira com fundo de vidro mais escuro, fileira de baixo com a maior parte acima das árvores, mini fluxo com ícones por tipo de etapa no lugar dos pontinhos (aria-hidden, sem texto novo), nenhuma última linha com 1 a 3 palavras nas duas páginas medida em 1440, 2000 e 375; textos no HTML do servidor; sem rolagem lateral, zero travessão, 1 h1.
 - AC-33: rodada 30 na prévia: na lista de casos, área, segmento e resumo começam na mesma posição horizontal em todas as linhas (diferença de no máximo 1px) em 1000, 1440 e 2000; nenhuma última linha com 1 a 3 palavras; sem rolagem lateral, zero travessão, 1 h1.
+- AC-34: rodada 31 na prévia: no celular (até 899px) o menu do topo vira um botão de ícone que abre um painel com os 3 links e o CTA (aria-expanded, fecha com Esc, toque fora e clique num link; transform e opacity, reduced-motion sem deslocamento); a esteira de casos no celular anda por animação de CSS no compositor, sem leitura de rolagem por quadro e sem desfoque de fundo; nenhum card da esteira com texto sob o rodapé em 320, 375 e 430; sem rolagem lateral, zero travessão, 1 h1.
 
 Rodada 27 em befd554: AC-30 passou na prévia yan-site-test-br99g94w3 (1440: fileiras andam com a rolagem, cartão da advocacia abriu o caso, 1 h1, sem travessão, scrollWidth 1425; 375: scrollWidth 375). vitest 24/24, build exit 0.
 
