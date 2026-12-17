@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -54,6 +54,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-14: frase final do fechamento trocada por "Qual processo da sua empresa a gente olha primeiro?" (escolha do Yan), no HTML do servidor e no teste de copy aprovada; zero travessão, 1 H1.
 - AC-15: rodada 12 na prévia: no movimento 3 a janela única vira três cards, um por tipo de uso da IA (automação executa, agente prepara, assistente responde), construídos pelo enxame; 1440 e 375 sem rolagem lateral, 1 H1, zero travessão, texto no HTML do servidor.
 - AC-16: rodada 13 na prévia: a barra fixa dos cinco movimentos (número grande e os passos) sai da página, como o Yan pediu na rodada 10; nenhum resto dela no HTML do servidor, 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
+- AC-17: rodada 14 na prévia: os três cards do movimento 3 ganham imagem gerada no Codex (automação, agente, assistente) e o Holo Card da Profitize no hover (inclina e brilha seguindo o cursor, só transform e opacity, parado com reduzir movimento); 1440 e 375 sem rolagem lateral, 1 H1, zero travessão.
 - AC-04: os cinco itens acima visíveis na prévia; reduced-motion abre tudo parado; PR 2 atualizado, sem merge.
 
 ## Evidência (16/12)
