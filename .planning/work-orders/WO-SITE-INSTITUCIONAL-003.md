@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-16
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -25,7 +25,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16]
   stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16]
-  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15]
+  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
 
@@ -119,3 +119,5 @@ Rodada 11 entregue em 4cba74a. Prévia https://yan-site-test-9l2x5b4fh-ybotossi-
 Frase final entregue em b8af1a6. A integração Git da Vercel não gerou deploy para a44567e nem b8af1a6; a prévia saiu pela CLI (deploy de prévia, sem produção) em https://yan-site-test-5cfocr5y2-ybotossi-5702s-projects.vercel.app/institucional, conferida: frase nova presente, antiga ausente, noindex, 1 H1, zero travessão.
 
 Rodada 12 entregue em 8fb35d0. Prévia pela CLI https://yan-site-test-8j4x01g8u-ybotossi-5702s-projects.vercel.app/institucional conferida: 3 cards (Automação, Agente, Assistente) no HTML, sem a janela antiga no movimento 3, noindex, 1 H1, zero travessão; 1440 e 375 sem rolagem lateral. A primeira tentativa de deploy falhou no next/font da Vercel e a segunda passou sem mudança de código.
+
+Rodada 13 entregue em 1a23f22. Prévia do Git https://yan-site-test-m0khr6064-ybotossi-5702s-projects.vercel.app/institucional conferida: nenhum .ins-ind no HTML, noindex, 1 H1, zero travessão, 3 cards no movimento 3; 1440 e 375 sem rolagem lateral.
