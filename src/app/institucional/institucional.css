@@ -135,6 +135,7 @@
 .ins h1,
 .ins h2,
 .ins h3 {
+  text-wrap-style: balance;
   font-family: var(--f-display);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -153,6 +154,19 @@
 .ins p {
   margin: 0 0 18px;
   max-width: 60ch;
+  text-wrap-style: pretty;
+}
+/* text that only exists for whoever reads the HTML (the typed questions of the hero) */
+.ins-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 .ins-sec[data-tema="noite"] p,
 .ins-sec[data-tema="aurora"] p {
@@ -183,9 +197,9 @@
 }
 .ins-logo img {
   display: block;
-  width: 124px;
+  width: 136px;
   height: auto;
-  filter: drop-shadow(0 1px 10px rgba(0, 13, 8, 0.55));
+  filter: drop-shadow(0 0 1px rgba(0, 13, 8, 0.9)) drop-shadow(0 2px 14px rgba(0, 13, 8, 0.85));
 }
 .ins-logo .ins-logo__dia,
 .ins[data-tema="dia"] .topo--solto .ins-logo__noite {
@@ -416,6 +430,7 @@
 }
 
 .ins .ins-fecho {
+  text-wrap-style: balance;
   margin-top: 48px;
   font-family: var(--f-display);
   font-size: clamp(24px, 2.4vw, 32px);

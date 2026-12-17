@@ -494,7 +494,6 @@ export default function InstitucionalPage() {
                   <p className="ins-recebe">
                     <strong>O que você recebe:</strong> {m.recebe}
                   </p>
-                  <Tela passo={m.passo} />
                 </div>
                 <Integracoes />
               </article>

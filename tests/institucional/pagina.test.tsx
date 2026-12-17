@@ -59,8 +59,8 @@ describe("/institucional", () => {
   it("renders all four example situations, with the first one chosen", () => {
     expect(texto).toContain("O pedido chega por todo lado e alguma coisa sempre passa.");
     expect(texto).toContain("Cada um guarda a informação num lugar.");
-    expect(texto).toContain("Pedido aprovado entra no sistema de gestão sem ninguém digitar de novo");
-    expect(texto).toContain("A planilha de conferência deixa de existir");
+    expect(texto).toContain("Todos os pedidos numa fila: com quem está cada um");
+    expect(texto).toContain("Uma tela com as divergências do dia");
     expect(markup).toMatch(/id="sit-1"[^>]*checked|checked[^>]*id="sit-1"/);
   });
 

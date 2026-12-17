@@ -162,28 +162,60 @@
     radial-gradient(ellipse 62% 54% at 50% 46%, rgba(7, 26, 22, 0.72) 0%, rgba(7, 26, 22, 0.42) 55%, rgba(7, 26, 22, 0) 100%),
     linear-gradient(180deg, rgba(7, 26, 22, 0.45) 0%, rgba(7, 26, 22, 0) 26%, rgba(7, 26, 22, 0) 74%, rgba(7, 26, 22, 0.55) 100%);
 }
-/* the question box: hard corners, warm card, it only types (decorative) */
+/* the question box, modelled on the Infuser panel chat composer (GlassCard + attach, voice and send buttons) */
 .ceu__pergunta {
+  position: relative;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  width: min(640px, 100%);
-  min-height: 92px;
+  align-items: center;
+  gap: 8px;
+  width: min(680px, 100%);
   margin-top: 36px;
-  padding: 18px 14px 14px 22px;
-  background: var(--warm);
-  color: var(--ink);
+  padding: 8px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
+    rgba(23, 23, 23, 0.72);
+  -webkit-backdrop-filter: blur(4px) saturate(190%);
+  backdrop-filter: blur(4px) saturate(190%);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14);
+  color: #f0f0e4;
   text-align: left;
-  box-shadow: 0 0 0 1px rgba(12, 12, 10, 0.08), 0 30px 60px -30px rgba(0, 13, 8, 0.7);
+}
+/* the specular light at the top left of the panel glass */
+.ceu__pergunta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(130% 90% at 14% 6%, rgba(255, 255, 255, 0.16), transparent 44%);
+  mix-blend-mode: screen;
+}
+.ceu__botao,
+.ceu__enviar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #c7cac2;
 }
 .ceu__demo {
-  align-self: flex-start;
+  flex: 1;
+  min-width: 0;
   margin: 0;
+  padding: 0 6px;
+  overflow: hidden;
+  white-space: nowrap;
   font-family: var(--f-corpo);
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
-  color: rgba(12, 12, 10, 0.62);
+  color: #f0f0e4;
 }
 .ceu__caret {
   display: inline-block;
@@ -191,7 +223,7 @@
   height: 1.15em;
   margin-left: 1px;
   vertical-align: -0.2em;
-  background: var(--teal-700);
+  background: #3bd0a0;
   animation: ceu-caret 1s steps(1) infinite;
 }
 @keyframes ceu-caret {
@@ -200,21 +232,9 @@
   }
 }
 .ceu__enviar {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  background: var(--lime);
-  color: var(--ink);
-}
-.ceu__enviar svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: square;
+  border-color: rgba(59, 208, 160, 0.35);
+  background: rgba(59, 208, 160, 0.12);
+  color: #3bd0a0;
 }
 .ceu .ins-acoes {
   justify-content: center;
@@ -255,12 +275,18 @@
     padding-top: 96px;
   }
   .ceu__pergunta {
-    min-height: 80px;
     margin-top: 28px;
-    padding: 14px 10px 10px 16px;
+    gap: 6px;
+    padding: 6px;
   }
+  .ceu__pergunta .ceu__botao:nth-child(2) {
+    display: none;
+  }
+  /* on phones the question may take two lines; the box keeps the two-line height so it never jumps */
   .ceu__demo {
-    font-size: 16px;
+    min-height: 3em;
+    white-space: normal;
+    font-size: 14.5px;
   }
 }
 
@@ -1206,7 +1232,7 @@
 }
 /* copy centred over the card, both on the same axis */
 .ins-mov--conecta .conecta__texto {
-  max-width: 680px;
+  max-width: min(960px, 100%);
   margin-inline: auto;
   text-align: center;
 }
@@ -2275,7 +2301,7 @@
 .fim__marca {
   position: absolute;
   left: 50%;
-  top: 84px;
+  top: 66px;
   width: 88vw;
   transform: translateX(-50%);
   pointer-events: none;
@@ -2293,7 +2319,7 @@
   z-index: 2;
   left: 0;
   right: 0;
-  bottom: -2px;
+  bottom: calc(-9vw - 2px);
   pointer-events: none;
 }
 .fim__frente img {
@@ -2524,4 +2550,11 @@
 .passo .tela-palco,
 .passo .tela-inclina {
   display: grid;
+}
+
+/* wide screens: the closing copy gets room, so each line holds a whole thought */
+@media (min-width: 1280px) {
+  .fim__copy {
+    max-width: 1080px;
+  }
 }

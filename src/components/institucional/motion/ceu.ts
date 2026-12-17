@@ -7,8 +7,8 @@
 import gsap from "gsap";
 
 import { criarCeu } from "../gl/ceu";
+import { PERGUNTAS } from "@/app/institucional/conteudo";
 
-const PERGUNTAS = ["Quanto fechamos hoje?", "Alguém confere isso?"];
 
 export function ceu(raiz: HTMLElement, { parado = false }: { parado?: boolean } = {}): () => void {
   const caixa = raiz.querySelector<HTMLElement>(".ceu__fundo");

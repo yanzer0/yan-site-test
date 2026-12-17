@@ -1,4 +1,7 @@
+import { Mic, Paperclip, Send } from "lucide-react";
 import type { ReactNode } from "react";
+
+import { PERGUNTAS } from "@/app/institucional/conteudo";
 
 /**
  * Opening, ported from the Ceru template (sections/hero.html): a night landscape drawn in pixel cells by a shader
@@ -28,19 +31,32 @@ export function Abertura({ children, prova }: { children: ReactNode; prova: Reac
   );
 }
 
-/** The decorative question box of the Ceru hero, without the form: it only types. */
+/**
+ * The question box of the hero, modelled on the composer of the Infuser panel chat (GlassCard, attach and voice
+ * buttons, send in teal). Decorative: it only types the questions of PERGUNTAS (motion/ceu.ts); the full list is in the
+ * server HTML, visually hidden, for whoever reads the page without the animation.
+ */
 export function Pergunta() {
   return (
     <div className="ceu__pergunta" aria-hidden="true">
+      <span className="ceu__botao">
+        <Paperclip size={16} strokeWidth={1.8} />
+      </span>
+      <span className="ceu__botao">
+        <Mic size={16} strokeWidth={1.8} />
+      </span>
       <p className="ceu__demo">
-        <span className="ceu__demo-txt">Quanto fechamos hoje?</span>
+        <span className="ceu__demo-txt">{PERGUNTAS[0]}</span>
         <i className="ceu__caret" />
       </p>
       <span className="ceu__enviar">
-        <svg viewBox="0 0 20 20">
-          <path d="M10 16V4M5 9l5-5 5 5" />
-        </svg>
+        <Send size={16} strokeWidth={1.8} />
       </span>
+      <ul className="ins-sr">
+        {PERGUNTAS.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
+      </ul>
     </div>
   );
 }

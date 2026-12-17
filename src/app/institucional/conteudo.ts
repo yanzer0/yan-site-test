@@ -65,6 +65,16 @@ export interface Mensagem {
   arquivo?: boolean;
 }
 
+/** What the owner would ask the company at night: typed in the hero question box, one after the other. */
+export const PERGUNTAS: readonly string[] = [
+  "Quanto fechamos hoje, somando loja e site?",
+  "Quais pedidos de ontem ainda não foram faturados?",
+  "Qual cliente está há mais de 30 dias sem pagar?",
+  "Quem ficou de responder a proposta da semana passada?",
+  "Qual vendedor deu mais desconto neste mês?",
+  "Em que pé está o pedido do cliente que ligou hoje?",
+];
+
 export const CONVERSA: readonly Mensagem[] = [
   { de: "Você", texto: "quanto fechamos hoje?", hora: "22h07", voce: true },
   { de: "Fernanda - Financeiro", texto: "R$ 48.210?", hora: "22h09", numero: true },
