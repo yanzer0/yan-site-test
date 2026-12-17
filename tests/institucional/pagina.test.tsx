@@ -71,6 +71,12 @@ describe("/institucional", () => {
     expect(markup).toMatch(/id="sit-1"[^>]*checked|checked[^>]*id="sit-1"/);
   });
 
+  it("shows the real Painel OS capture in movement 4 instead of the placeholder", () => {
+    expect(markup).toContain("painel-os-inicio.webp");
+    expect(markup).toContain('alt="Página inicial do Painel OS de uma empresa fictícia');
+    expect(markup).not.toContain("am__marcador");
+  });
+
   it("keeps the first two movements on their own list style, apart from the movement 5 steps", () => {
     expect(markup).toContain('<ol class="passos">');
     expect(markup).toContain('<div class="giro">');

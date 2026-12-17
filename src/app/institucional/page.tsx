@@ -231,9 +231,9 @@ function Enxame({ m }: { m: Movimento }) {
 }
 
 /**
- * Movement 4 as the Trami dawn: the panel rises from behind the canopy (motion/amanhecer.ts). The panel is a labelled
- * placeholder until there is a real capture of the Painel OS demo environment. Landscape: Trami library images,
- * provisional.
+ * Movement 4 as the Trami dawn: the panel rises from behind the canopy (motion/amanhecer.ts). The panel shows a real
+ * capture of the Painel OS home, taken in the local demo environment with the fictitious company (no client data).
+ * Landscape: Trami library images, provisional.
  */
 function Amanhecer({ m }: { m: Movimento }) {
   return (
@@ -270,9 +270,14 @@ function Amanhecer({ m }: { m: Movimento }) {
             <p className="am__janela-barra">Painel OS</p>
             <div className="am__corpo">
               <Tela passo={m.passo} />
-              <p className="am__marcador">
-                Captura real do Painel OS, no ambiente de demonstração: a fila do processo de exemplo.
-              </p>
+              <Image
+                className="am__captura"
+                src="/institucional/painel-os-inicio.webp"
+                alt="Página inicial do Painel OS de uma empresa fictícia: o que espera aprovação, os indicadores da operação, as execuções dos últimos sete dias e a atividade recente"
+                width={2554}
+                height={1225}
+                sizes="(max-width: 760px) calc(100vw - 40px), 72vw"
+              />
             </div>
           </div>
         </div>

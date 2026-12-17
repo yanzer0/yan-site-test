@@ -1058,7 +1058,7 @@
   --hu: min(calc(100vw / 1440), calc(100svh / 880));
   --palco-h: calc(100vw * 941 / 1672);
   --painel-topo: calc(var(--hu) * 532);
-  --crista: calc(var(--painel-topo) + var(--hu) * 373);
+  --crista: calc(var(--painel-topo) + var(--hu) * 640);
   --palco-topo: calc(var(--crista) - var(--palco-h) * 0.6854);
   position: relative;
   display: block;
@@ -1202,23 +1202,16 @@
   display: grid;
   gap: 18px;
   padding: calc(var(--hu) * 28);
-  min-height: calc(var(--hu) * 420);
   align-content: start;
 }
 .am .ins-tela {
   margin-top: 0;
 }
-.am__marcador {
-  display: grid;
-  place-items: center;
-  min-height: calc(var(--hu) * 260);
-  margin: 0;
-  padding: 24px;
-  border: 1.5px dashed rgba(198, 255, 52, 0.45);
+.am__captura {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 12px;
-  font: 500 13px / 1.5 var(--f-mono);
-  text-align: center;
-  color: rgba(240, 240, 228, 0.75);
 }
 
 @media (max-width: 760px) {
@@ -1226,7 +1219,7 @@
     --hu: calc(100vw / 390);
     --palco-h: calc(var(--hu) * 640);
     --painel-topo: calc(var(--hu) * 574);
-    --crista: calc(var(--painel-topo) + var(--hu) * 190);
+    --crista: calc(var(--painel-topo) + var(--hu) * 330);
     --palco-topo: calc(var(--crista) - var(--palco-h) * 0.6854);
   }
   .am__palco {
