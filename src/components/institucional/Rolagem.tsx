@@ -41,8 +41,25 @@ export function Rolagem() {
     );
     raiz.querySelectorAll<HTMLElement>("[data-marco]").forEach((el) => fases.observe(el));
 
+    // The fixed mobile CTA steps aside while an in-page CTA or the footer is on
+    // screen, so the visitor never sees two identical buttons stacked.
+    const fixo = raiz.querySelector<HTMLElement>(".ins-cta-fixo");
+    const visiveis = new Set<Element>();
+    const vizinhos = new IntersectionObserver((entradas) => {
+      for (const entrada of entradas) {
+        if (entrada.isIntersecting) visiveis.add(entrada.target);
+        else visiveis.delete(entrada.target);
+      }
+      if (!fixo) return;
+      const oculto = visiveis.size > 0;
+      fixo.classList.toggle("ins-cta-fixo--some", oculto);
+      fixo.inert = oculto;
+    });
+    raiz.querySelectorAll("main .ins-btn, .fim__painel").forEach((el) => vizinhos.observe(el));
+
     return () => {
       fases.disconnect();
+      vizinhos.disconnect();
       raiz.classList.remove("is-js");
     };
   }, []);

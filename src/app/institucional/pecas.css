@@ -688,6 +688,25 @@
 }
 .ins .ins-cta-fixo {
   z-index: 20;
+  transition:
+    transform 0.35s var(--ease),
+    opacity 0.25s var(--ease);
+}
+.ins .ins-cta-fixo--some {
+  transform: translate3d(0, 140%, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ins .ins-cta-fixo {
+    transition: none;
+  }
+}
+/* the visible pill stays 30px tall; the tap area grows to 44px */
+.topo__nav a::before {
+  content: "";
+  position: absolute;
+  inset: -7px -2px;
 }
 @media (max-width: 899px) {
   .topo {
