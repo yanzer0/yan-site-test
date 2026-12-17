@@ -4295,3 +4295,8 @@ html:has(.tela-cheia[open]) {
     justify-content: center;
   }
 }
+
+/* round 33: the strip behind the bar (main's top padding) shows the fixed paper; paint it the header green */
+.ins--casos > main {
+  background: linear-gradient(var(--teal-900) 0 var(--nav-h), transparent var(--nav-h));
+}
