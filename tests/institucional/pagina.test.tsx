@@ -65,7 +65,7 @@ describe("/institucional", () => {
   });
 
   it("uses the same CTA label everywhere and points it at the diagnosis", () => {
-    const ctas = markup.match(/<a class="ins-btn" href="\/diagnostico">Quero o mapa da minha operação<\/a>/g);
+    const ctas = markup.match(/<a class="ins-btn" href="\/diagnostico">Quero o mapa da minha operação<span class="ins-btn__seta"/g);
     expect(ctas?.length).toBeGreaterThanOrEqual(3);
     expect(markup).not.toMatch(/class="ins-btn" href="(?!\/diagnostico)/);
   });

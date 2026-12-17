@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDownRight, FolderTree, Inbox, ListChecks, PencilRuler, ScanSearch, Stamp } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, FolderTree, Inbox, ListChecks, PencilRuler, ScanSearch, Stamp } from "lucide-react";
 
 import { Abertura, Pergunta } from "@/components/institucional/Abertura";
 import { Acende } from "@/components/institucional/Acende";
@@ -61,6 +61,9 @@ function Botao() {
   return (
     <a className="ins-btn" href={CTA_HREF}>
       {CTA}
+      <span className="ins-btn__seta" aria-hidden="true">
+        <ArrowUpRight size={18} strokeWidth={2} />
+      </span>
     </a>
   );
 }
@@ -230,14 +233,7 @@ export default function InstitucionalPage() {
       <Topo cta={<Botao />} />
 
       <main>
-        <Abertura
-          prova={
-            <p className="ins-prova">
-              14 empresas atendidas no Brasil e nos Estados
-              Unidos · indústria, revenda de veículos, advocacia, clínica, terceiro setor e comércio online
-            </p>
-          }
-        >
+        <Abertura>
           <h1>IA trabalhando nos processos da sua empresa. Na ordem certa.</h1>
           <p className="ins-apoio">
             Primeiro a gente assiste o processo acontecer. Depois arruma. Só então a IA entra, numa tela só,

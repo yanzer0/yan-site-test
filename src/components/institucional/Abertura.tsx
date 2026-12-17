@@ -1,4 +1,4 @@
-import { Mic, Paperclip, Send } from "lucide-react";
+import { ArrowUp, AudioLines, Layers, Mic, Paperclip } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { PERGUNTAS } from "@/app/institucional/conteudo";
@@ -10,9 +10,9 @@ import { PERGUNTAS } from "@/app/institucional/conteudo";
  * before the first paint, so the copy does not flash before it rises; a CSS failsafe shows it if the script never runs.
  */
 // a <style> in <head>, not an attribute on <html>: React 19 skips unexpected tags in head but flags extra attributes
-const MARCA_ABERTURA = `(function(){try{if(!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&scrollY<40){var s=document.createElement("style");s.id="ceu-abre";s.textContent=".ceu__miolo>*,.ceu .ins-prova{opacity:0;animation:ceu-mostra 0s 3s forwards}";document.head.appendChild(s)}}catch(e){}})();`;
+const MARCA_ABERTURA = `(function(){try{if(!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&scrollY<40){var s=document.createElement("style");s.id="ceu-abre";s.textContent=".ceu__miolo>*{opacity:0;animation:ceu-mostra 0s 3s forwards}";document.head.appendChild(s)}}catch(e){}})();`;
 
-export function Abertura({ children, prova }: { children: ReactNode; prova: ReactNode }) {
+export function Abertura({ children }: { children: ReactNode }) {
   return (
     <section id="topo" className="ceu" data-ceu="" data-marco="abertura" data-tema="noite">
       <script dangerouslySetInnerHTML={{ __html: MARCA_ABERTURA }} />
@@ -26,37 +26,55 @@ export function Abertura({ children, prova }: { children: ReactNode; prova: Reac
       <div className="ceu__miolo">
         {children}
       </div>
-      {prova}
     </section>
   );
 }
 
 /**
- * The question box of the hero, modelled on the composer of the Infuser panel chat (GlassCard, attach and voice
- * buttons, send in teal). Decorative: it only types the questions of PERGUNTAS (motion/ceu.ts); the full list is in the
- * server HTML, visually hidden, for whoever reads the page without the animation.
+ * The question box of the hero, ported from the composer of the Painel OS V2 chat (infuser-mcp, origin/master:
+ * web-client/src/pages/Chat/sections/ChatComposer.tsx and chat.css): label of the brain on top, the question, attach,
+ * dictate and voice tools below and the round send button with Enter. Decorative: it only types the questions of
+ * PERGUNTAS (motion/ceu.ts). The full list stays in the server HTML, visually hidden, outside the decorative box.
  */
 export function Pergunta() {
   return (
-    <div className="ceu__pergunta" aria-hidden="true">
-      <span className="ceu__botao">
-        <Paperclip size={16} strokeWidth={1.8} />
-      </span>
-      <span className="ceu__botao">
-        <Mic size={16} strokeWidth={1.8} />
-      </span>
-      <p className="ceu__demo">
-        <span className="ceu__demo-txt">{PERGUNTAS[0]}</span>
-        <i className="ceu__caret" />
-      </p>
-      <span className="ceu__enviar">
-        <Send size={16} strokeWidth={1.8} />
-      </span>
-      <ul className="ins-sr">
+    <>
+      <div className="ceu__pergunta" aria-hidden="true">
+        <div className="ceu__topo">
+          <span>
+            <Layers size={14} strokeWidth={1.8} />
+            Seu cérebro
+          </span>
+        </div>
+        <p className="ceu__demo">
+          <span className="ceu__demo-txt">{PERGUNTAS[0]}</span>
+          <i className="ceu__caret" />
+        </p>
+        <div className="ceu__base">
+          <div className="ceu__ferramentas">
+            <span className="ceu__botao">
+              <Paperclip size={20} strokeWidth={1.8} />
+            </span>
+            <span className="ceu__botao">
+              <Mic size={20} strokeWidth={1.8} />
+            </span>
+            <span className="ceu__botao">
+              <AudioLines size={20} strokeWidth={1.8} />
+            </span>
+          </div>
+          <div className="ceu__envio">
+            <kbd>Enter ↵</kbd>
+            <span className="ceu__enviar">
+              <ArrowUp size={21} strokeWidth={2} />
+            </span>
+          </div>
+        </div>
+      </div>
+      <ul className="ins-sr" aria-label="Perguntas de exemplo">
         {PERGUNTAS.map((p) => (
           <li key={p}>{p}</li>
         ))}
       </ul>
-    </div>
+    </>
   );
 }

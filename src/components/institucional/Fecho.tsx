@@ -38,13 +38,16 @@ export function Fecho({ cta }: { cta: ReactNode }) {
       </div>
 
       <footer className="fim__painel">
-        <nav className="fim__links" aria-label="Rodapé">
-          {LINKS.map((l) => (
-            <a key={l.href} href={l.href}>
-              {l.rotulo}
-            </a>
-          ))}
-        </nav>
+        <div className="fim__topo">
+          <nav className="fim__links" aria-label="Rodapé">
+            {LINKS.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.rotulo}
+              </a>
+            ))}
+          </nav>
+          <p className="fim__legal">© 2026 Infuser</p>
+        </div>
         <span className="fim__marca" aria-hidden="true">
           <i />
         </span>
@@ -53,7 +56,6 @@ export function Fecho({ cta }: { cta: ReactNode }) {
       <div className="fim__frente" aria-hidden="true">
         <Image src="/institucional/fecho/fim-frente.webp" alt="" width={1920} height={720} unoptimized />
       </div>
-      <p className="fim__legal">© 2026 Infuser</p>
     </section>
   );
 }

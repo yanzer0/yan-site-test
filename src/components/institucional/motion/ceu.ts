@@ -203,7 +203,7 @@ export function ceu(raiz: HTMLElement, { parado = false }: { parado?: boolean } 
 
   // opening: the blocks gain resolution from the question box while the copy rises; any gesture skips to the end
   let tl: gsap.core.Timeline | null = null;
-  const pecas = Array.from(raiz.querySelectorAll<HTMLElement>(".ceu__miolo > *, .ceu .ins-prova"));
+  const pecas = Array.from(raiz.querySelectorAll<HTMLElement>(".ceu__miolo > *"));
   const pular = (): void => {
     if (tl && tl.progress() < 1) tl.progress(1);
   };

@@ -136,13 +136,12 @@
   text-wrap: balance;
 }
 .ceu .ins-apoio {
-  max-width: 56ch;
+  max-width: min(56ch, 100%);
   margin: 22px auto 0;
   text-wrap: balance;
 }
 /* the sky is busy under the small copy: a dark halo keeps it readable over the light clouds */
-.ceu :is(h1, .ins-apoio, .ins-link),
-.ceu .ins-prova {
+.ceu :is(h1, .ins-apoio, .ins-link) {
   text-shadow:
     0 0 2px rgba(11, 36, 32, 0.95),
     0 1px 18px rgba(11, 36, 32, 0.9),
@@ -162,60 +161,44 @@
     radial-gradient(ellipse 62% 54% at 50% 46%, rgba(7, 26, 22, 0.72) 0%, rgba(7, 26, 22, 0.42) 55%, rgba(7, 26, 22, 0) 100%),
     linear-gradient(180deg, rgba(7, 26, 22, 0.45) 0%, rgba(7, 26, 22, 0) 26%, rgba(7, 26, 22, 0) 74%, rgba(7, 26, 22, 0.55) 100%);
 }
-/* the question box, modelled on the Infuser panel chat composer (GlassCard + attach, voice and send buttons) */
+/* the question box, ported from the Painel OS V2 chat composer (chat.css: .chat-page-composer and its parts).
+   Colors are the panel's; sizes are the panel's scaled by 1.4, since the panel draws at a smaller root size. */
 .ceu__pergunta {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: min(680px, 100%);
+  width: min(700px, 100%);
   margin-top: 36px;
-  padding: 8px;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
-    rgba(23, 23, 23, 0.72);
-  -webkit-backdrop-filter: blur(4px) saturate(190%);
-  backdrop-filter: blur(4px) saturate(190%);
+  padding: 18px 22px 17px;
+  border: 1px solid #dfe8d6;
+  border-radius: 28px;
+  background: #fdfefa;
   box-shadow:
-    0 18px 50px rgba(0, 0, 0, 0.45),
-    inset 0 1px 1px rgba(255, 255, 255, 0.14);
-  color: #f0f0e4;
+    0 6px 20px #354b2606,
+    0 30px 60px -30px rgba(0, 13, 8, 0.7);
+  color: #405638;
   text-align: left;
 }
-/* the specular light at the top left of the panel glass */
-.ceu__pergunta::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(130% 90% at 14% 6%, rgba(255, 255, 255, 0.16), transparent 44%);
-  mix-blend-mode: screen;
+.ceu__topo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
 }
-.ceu__botao,
-.ceu__enviar {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #c7cac2;
+.ceu__topo > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--f-corpo);
+  font-size: 12px;
+  color: #647759;
 }
 .ceu__demo {
-  flex: 1;
-  min-width: 0;
+  min-height: 2em;
   margin: 0;
-  padding: 0 6px;
   overflow: hidden;
   white-space: nowrap;
   font-family: var(--f-corpo);
-  font-size: 16px;
-  line-height: 1.5;
-  color: #f0f0e4;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #405638;
 }
 .ceu__caret {
   display: inline-block;
@@ -223,7 +206,7 @@
   height: 1.15em;
   margin-left: 1px;
   vertical-align: -0.2em;
-  background: #3bd0a0;
+  background: #1f6f5f;
   animation: ceu-caret 1s steps(1) infinite;
 }
 @keyframes ceu-caret {
@@ -231,31 +214,65 @@
     opacity: 0;
   }
 }
+.ceu__base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  margin-top: 12px;
+}
+.ceu__ferramentas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ceu__botao {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  color: #7c8e70;
+}
+.ceu__envio {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.ceu__envio kbd {
+  font-family: var(--f-corpo);
+  font-size: 11px;
+  color: #a5af9b;
+}
 .ceu__enviar {
-  border-color: rgba(59, 208, 160, 0.35);
-  background: rgba(59, 208, 160, 0.12);
-  color: #3bd0a0;
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #51ab90, #318d72 45%, #1f6f5f);
+  box-shadow:
+    0 4px 11px #30795223,
+    inset 0 1px 1px #ffffff50;
+  color: #fff;
 }
 .ceu .ins-acoes {
   justify-content: center;
   margin-top: 22px;
-}
-.ceu .ins-prova {
-  margin: 0 auto;
-  max-width: 70ch;
-  padding: 0 20px 28px;
-  font-family: var(--f-mono);
-  font-size: 12px;
-  line-height: 1.6;
-  letter-spacing: 0.02em;
-  text-align: center;
-  color: rgba(240, 240, 228, 0.92);
 }
 /* opening: the inline script (Abertura.tsx) hides the copy before the first paint and motion/ceu.ts lifts it; if
    that never happens, this keyframe shows the copy anyway after 3 s */
 @keyframes ceu-mostra {
   to {
     opacity: 1;
+  }
+}
+@media (min-width: 1280px) {
+  .ceu__miolo {
+    max-width: 1240px;
+  }
+  .ceu .ins-apoio {
+    max-width: 82ch;
   }
 }
 @media (min-width: 1024px) {
@@ -274,19 +291,31 @@
   .ceu__miolo {
     padding-top: 96px;
   }
+  /* phones: the panel's mobile composer (radius 15, tighter padding, no Enter hint); the question may take two
+     lines and the box keeps that height so it never jumps */
   .ceu__pergunta {
     margin-top: 28px;
-    gap: 6px;
-    padding: 6px;
+    padding: 14px 15px 12px;
+    border-radius: 21px;
   }
-  .ceu__pergunta .ceu__botao:nth-child(2) {
+  .ceu__topo {
+    margin-bottom: 6px;
+  }
+  .ceu__demo {
+    min-height: 3.4em;
+    white-space: normal;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .ceu__ferramentas {
+    gap: 5px;
+  }
+  .ceu__envio kbd {
     display: none;
   }
-  /* on phones the question may take two lines; the box keeps the two-line height so it never jumps */
-  .ceu__demo {
-    min-height: 3em;
-    white-space: normal;
-    font-size: 14.5px;
+  .ceu__enviar {
+    width: 46px;
+    height: 46px;
   }
 }
 
@@ -606,8 +635,12 @@
 }
 .topo__fim .ins-btn {
   min-height: var(--alt);
-  padding: 0 18px;
+  padding: 4px 4px 4px 18px;
   font-size: 14.5px;
+}
+.topo__fim .ins-btn__seta {
+  width: calc(var(--alt) - 8px);
+  height: calc(var(--alt) - 8px);
 }
 /* past the opening: a dark bar the width of the content */
 .topo--solto {
@@ -2264,8 +2297,6 @@
   box-shadow: inset 0 1px 0 rgba(251, 252, 250, 0.4);
 }
 .fim__links {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   gap: 10px 30px;
@@ -2327,12 +2358,18 @@
   width: 100%;
   height: auto;
 }
+.fim__topo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
 .ins .fim p.fim__legal {
-  position: absolute;
-  z-index: 3;
-  left: clamp(32px, 5vw, 80px);
-  bottom: 20px;
   margin: 0;
+  max-width: none;
   font-family: var(--f-mono);
   font-size: 12px;
   color: rgba(251, 252, 250, 0.92);
@@ -2390,7 +2427,7 @@
     font-size: 14.5px;
   }
   .fim__marca {
-    top: 76px;
+    top: 104px;
     width: 92vw;
   }
   .fim__frente img {
@@ -2399,8 +2436,6 @@
     margin-left: -40%;
   }
   .ins .fim p.fim__legal {
-    left: 20px;
-    bottom: 14px;
     font-size: 11px;
   }
 }
