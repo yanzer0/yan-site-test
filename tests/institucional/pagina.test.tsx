@@ -66,8 +66,8 @@ describe("/institucional", () => {
   it("renders all four example situations, with the first one chosen", () => {
     expect(texto).toContain("O pedido chega por todo lado e alguma coisa sempre passa.");
     expect(texto).toContain("Cada um guarda a informação num lugar.");
-    expect(texto).toContain("Todos os pedidos numa fila: com quem está cada um");
-    expect(texto).toContain("Uma tela com as divergências do dia");
+    expect(texto).toContain("Os três canais viram uma entrada só.");
+    expect(texto).toContain("Os lançamentos vêm direto do sistema onde nascem.");
     expect(markup).toMatch(/id="sit-1"[^>]*checked|checked[^>]*id="sit-1"/);
   });
 
@@ -75,6 +75,8 @@ describe("/institucional", () => {
     expect(markup).toContain("painel-os-inicio.webp");
     expect(markup).toContain('alt="Página inicial do Painel OS de uma empresa fictícia');
     expect(markup).not.toContain("am__marcador");
+    expect(markup).not.toContain("am__janela");
+    expect(texto).not.toContain("Todos os pedidos numa fila");
   });
 
   it("keeps the first two movements on their own list style, apart from the movement 5 steps", () => {

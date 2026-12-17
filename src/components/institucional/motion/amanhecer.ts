@@ -15,7 +15,7 @@ export function amanhecer(el: HTMLElement): () => void {
     .filter((c): c is { nome: Nome; el: HTMLElement } => !!c.el);
   const texto = el.querySelector<HTMLElement>('[data-am="texto"]');
 
-  // the panel starts at its design spot (532; 574 on phones) or just under the text, if the text runs past it
+  // the panel starts at its design spot (532; 460 on phones) or just under the text, if the text runs past it
   const sonda = document.createElement("i");
   sonda.style.cssText = "position:absolute;visibility:hidden;width:0;height:calc(var(--hu) * 1000)";
   el.append(sonda);
@@ -23,7 +23,7 @@ export function amanhecer(el: HTMLElement): () => void {
     el.style.removeProperty("--painel-topo");
     if (!texto) return;
     const hu = sonda.offsetHeight / 1000;
-    const base = celular.matches ? 574 : 532;
+    const base = celular.matches ? 460 : 532;
     const fimTexto = texto.offsetTop + texto.offsetHeight + 44 * hu;
     if (fimTexto > base * hu) el.style.setProperty("--painel-topo", `${fimTexto.toFixed(1)}px`);
   };

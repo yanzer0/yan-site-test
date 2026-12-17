@@ -266,20 +266,15 @@ function Amanhecer({ m }: { m: Movimento }) {
 
       <div className="am__camada am__painel" data-am="painel">
         <div className="am__painel-sobe">
-          <div className="am__janela">
-            <p className="am__janela-barra">Painel OS</p>
-            <div className="am__corpo">
-              <Tela passo={m.passo} />
-              <Image
-                className="am__captura"
-                src="/institucional/painel-os-inicio.webp"
-                alt="Página inicial do Painel OS de uma empresa fictícia: o que espera aprovação, os indicadores da operação, as execuções dos últimos sete dias e a atividade recente"
-                width={2554}
-                height={1225}
-                sizes="(max-width: 760px) calc(100vw - 40px), 72vw"
-              />
-            </div>
-          </div>
+          <Image
+            className="am__captura"
+            src="/institucional/painel-os-inicio.webp"
+            alt="Página inicial do Painel OS de uma empresa fictícia: o que espera aprovação, os indicadores da operação, as execuções dos últimos sete dias e a atividade recente"
+            width={3520}
+            height={1744}
+            quality={90}
+            sizes="(max-width: 760px) calc(100vw - 40px), 72vw"
+          />
         </div>
       </div>
 
