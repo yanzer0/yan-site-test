@@ -1206,28 +1206,16 @@
   background: var(--teal-300);
 }
 
-/* the build runs on the scroll: the section pins inside its track while the agents work (motion/enxame.ts).
-   The runway is in-flow content: a sticky child is held inside its parent's content box, so padding would not count. */
-.tem-pecas .enx-trilho::after {
-  content: "";
-  display: block;
-  height: 170svh;
-}
+/* the build runs by itself once the section is in view (motion/enxame.ts, round 34): no scroll runway, no pin */
 .tem-pecas .enx-trilho > .enx {
-  position: sticky;
-  top: var(--enx-topo, 0px);
   min-height: 100svh;
   display: flex;
   align-items: center;
 }
-/* phone: no runway and no pin; the build runs by itself once the section is in view */
 @media (max-width: 760px) {
-  .tem-pecas .enx-trilho::after {
-    content: none;
-  }
   .tem-pecas .enx-trilho > .enx {
-    position: relative;
-    top: auto;
+    min-height: 0;
+    display: block;
   }
 }
 

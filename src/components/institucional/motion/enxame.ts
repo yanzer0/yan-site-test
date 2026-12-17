@@ -8,9 +8,9 @@
 //   2. content: an agent (another one, sometimes) comes back and applies the layer: types the text, lights the title
 //      letters, shows the block.
 // [data-ajusta="dx,dy"]: the element is born out of place and an agent drags it back; it snaps with a guide line.
-// On a desktop the build runs on the scroll: the section pins inside a taller track and the swarm clock (relogio.ts)
-// only moves while the reader scrolls through it. On a phone it runs by itself once the section is in view. At the end of the track everything still open closes at once, so the section
-// never leaves the screen half-built. After that the clock runs on real time and the agents wander.
+// The build runs by itself once the section is in view, faster than real time so the screen is assembled in a few
+// seconds (round 34: it no longer waits for the scroll). If the section leaves the screen first, everything still open
+// closes at once, so it never stays half-built. After that the clock runs on real time and the agents wander.
 import { gsap } from "gsap";
 
 import { desenhaAgentes, modo, novoAgente, vai, clique, type Agente } from "./agentes";
@@ -52,9 +52,8 @@ const anima = (alvo: object, vars: gsap.TweenVars): Promise<boolean> =>
     relogio.to(alvo, { ...vars, onComplete: () => res(true), onInterrupt: () => res(false) });
   });
 
-/** Seconds of swarm work one full pass of the track pays for; the rest closes at the end of the track. */
-const DURACAO = 15;
-/** Phone: the build runs on its own at this multiple of real time (about five seconds in all). */
+/** The build runs at this multiple of real time (about four seconds on a desktop, five on a phone). */
+const RITMO = 4;
 const RITMO_CELULAR = 3;
 
 export function enxame(sec: HTMLElement): () => void {
@@ -406,44 +405,16 @@ export function enxame(sec: HTMLElement): () => void {
     }
   }
 
-  // ---------- the scroll clock ----------
-  // The section pins inside the track ([data-enxame-trilho]); the scroll from "top at 62% of the screen" to the end
-  // of the pin buys DURACAO seconds of swarm work. The clock catches up at most 5x real time, so a fast flick still
-  // shows the agents moving instead of a jump cut.
+  // ---------- the clock ----------
+  // starts once the section top passes 70% of the screen and runs on its own; no scroll runway
   const mestre = gsap.timeline({ paused: true });
   relogio.usa(mestre);
-  let pago = 0;
-  const topoPreso = (): number => Math.min(0, innerHeight - sec.offsetHeight);
-  const mede = (): void => {
-    trilho.style.setProperty("--enx-topo", `${topoPreso()}px`);
-  };
-  const progresso = (): number => {
-    const r = trilho.getBoundingClientRect();
-    const comeco = innerHeight * 0.62;
-    const total = comeco - topoPreso() + (r.height - sec.offsetHeight);
-    return Math.min(1, Math.max(0, (comeco - r.top) / total));
-  };
+  const ritmo = celular ? RITMO_CELULAR : RITMO;
   const passo = (_t: number, dt: number): void => {
     const s = dt / 1000;
-    if (celular) {
-      // no scroll runway on a phone: the build starts once the section is in view and runs on its own, fast
-      if (!livre && trilho.getBoundingClientRect().top < innerHeight * 0.7) inicia();
-      if (estadoSecao !== "espera") mestre.time(mestre.time() + s * (livre ? 1 : RITMO_CELULAR));
-      return;
-    }
-    if (livre) {
-      mestre.time(mestre.time() + s);
-      return;
-    }
-    const p = progresso();
-    if (p > 0) inicia();
-    pago = Math.max(pago, p * DURACAO);
-    const falta = pago - mestre.time();
-    if (falta > 0) mestre.time(mestre.time() + Math.min(falta, s * 5));
-    if (p >= 1) conclui();
+    if (!livre && trilho.getBoundingClientRect().top < innerHeight * 0.7) inicia();
+    if (estadoSecao !== "espera") mestre.time(mestre.time() + s * (livre ? 1 : ritmo));
   };
-  mede();
-  addEventListener("resize", mede);
   gsap.ticker.add(passo);
 
   // ---------- start, stop ----------
@@ -458,7 +429,6 @@ export function enxame(sec: HTMLElement): () => void {
   return () => {
     geracao++;
     gsap.ticker.remove(passo);
-    removeEventListener("resize", mede);
     tela.disconnect();
     paraDesenho();
     for (const a of ags) {
