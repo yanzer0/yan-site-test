@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-17
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -68,6 +68,7 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-28: rodada 25 na prévia: ao abrir um caso, o fluxo é desenhado por cursores card a card na ordem, com as linhas se ligando aos cards (só transform e opacity, nada sob reduced motion); cards numerados, inclinam sob o mouse como as janelas dos movimentos e viram no clique mostrando o detalhe da etapa; um caso aberto por vez; textos no HTML do servidor; 1440 e 375 sem rolagem lateral, zero travessão.
 - AC-29: rodada 26 na prévia: lista de entregas de cada caso numerada na ordem de leitura; cards do fluxo sem número; cada card mostra que vira no clique (dica escrita no card e um aceno de virada no primeiro card ao fim do desenho, só transform e opacity, nada sob reduced motion); textos no HTML do servidor; 1440 e 375 sem rolagem lateral, zero travessão.
 - AC-30: rodada 27 na prévia: topo da página de casos com a Esteira do ProfitizeBuild (item já da conta, sem cópia): os 11 casos em duas fileiras que correm em sentidos opostos com a rolagem, cada cartão é o link inteiro para o caso e o abre; só transform, paradas sob reduced motion, cópias fora do leitor de tela e do teclado; textos no HTML do servidor; 1440 e 375 sem rolagem lateral, zero travessão, 1 h1.
+- AC-31: rodada 28 na prévia: topo de casos com a paisagem do movimento 4 em camadas (montanhas atrás da esteira, copa na frente da fileira de baixo), cartões da esteira em vidro igual ao painel do rodapé; cartão "O que você recebe" com o Holo Card do ProfitizeBuild (item já da conta, sem cópia), luz movida só por transform e opacity, parado sob reduced motion; nenhuma última linha de 1 a 3 palavras em títulos e parágrafos do site; textos no HTML do servidor; 1440 e 375 sem rolagem lateral, zero travessão, 1 h1.
 
 Rodada 27 em befd554: AC-30 passou na prévia yan-site-test-br99g94w3 (1440: fileiras andam com a rolagem, cartão da advocacia abriu o caso, 1 h1, sem travessão, scrollWidth 1425; 375: scrollWidth 375). vitest 24/24, build exit 0.
 
