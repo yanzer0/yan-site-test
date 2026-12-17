@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight, FolderTree, Inbox, ListChecks, PencilRuler, ScanSearch, Stamp } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, ClipboardCheck, FolderTree, Inbox, ListChecks, MessagesSquare, PencilRuler, Repeat2, ScanSearch, Stamp } from "lucide-react";
 
 import { Abertura, Pergunta } from "@/components/institucional/Abertura";
 import { Acende } from "@/components/institucional/Acende";
@@ -19,6 +19,7 @@ import {
   TEMA_DO_MARCO,
   type Movimento,
   type Passo,
+  USOS_DA_IA,
 } from "./conteudo";
 import "./institucional.css";
 import "./pecas.css";
@@ -114,6 +115,40 @@ function Tela({ passo, montada = false, janela }: { passo: Passo; montada?: bool
   );
 }
 
+const ICONE_DO_USO = { automacao: Repeat2, agente: ClipboardCheck, assistente: MessagesSquare } as const;
+// where each card is born before an agent drags it into place (motion/enxame.ts)
+const AJUSTE_DO_USO = { automacao: "64,-28", agente: "-72,30", assistente: "56,40" } as const;
+
+/**
+ * Movement 3: the three ways the AI enters a process, one card each. The swarm builds them: each card is a block an
+ * agent drags into place, then its sentence is written.
+ */
+function UsosDaIA() {
+  return (
+    <ul className="usos" aria-label="Três jeitos de a IA entrar no processo">
+      {USOS_DA_IA.map((u) => {
+        const Icone = ICONE_DO_USO[u.id];
+        return (
+          <li key={u.id} className={`uso uso--${u.id}`} data-camada="bloco" data-ajusta={AJUSTE_DO_USO[u.id]}>
+            <span className="uso__icone" aria-hidden="true">
+              <Icone size={22} strokeWidth={1.8} />
+            </span>
+            <div className="uso__corpo">
+              <p className="uso__topo" data-camada="texto">
+                <strong>{u.nome}</strong>
+                <span className="uso__verbo">{u.verbo}</span>
+              </p>
+              <p className="uso__texto" data-camada="texto">
+                {u.texto}
+              </p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 /**
  * Movement 3 as the Kairo swarm: agents build the section on screen (motion/enxame.ts). The track gives the scroll
  * runway: the section pins inside it and the agents work while the reader scrolls.
@@ -137,7 +172,7 @@ function Enxame({ m }: { m: Movimento }) {
               <strong>O que você recebe:</strong> {m.recebe}
             </p>
           </div>
-          <Tela passo={m.passo} montada janela={m.nome} />
+          <UsosDaIA />
         </div>
         <div className="enx__agentes" aria-hidden="true">
           {[1, 2, 3, 4, 5, 6].map((n) => (

@@ -94,6 +94,34 @@ export interface Situacao {
   tela: Record<Passo, string>;
 }
 
+/** Movement 3: the three ways the AI enters a process, in the order the movement text names them. */
+export interface UsoDaIA {
+  id: "automacao" | "agente" | "assistente";
+  nome: string;
+  verbo: string;
+  texto: string;
+}
+export const USOS_DA_IA: readonly UsoDaIA[] = [
+  {
+    id: "automacao",
+    nome: "Automação",
+    verbo: "executa",
+    texto: "Assume a etapa inteira. A tarefa repetitiva roda sozinha, sem ninguém precisar lembrar de fazer.",
+  },
+  {
+    id: "agente",
+    nome: "Agente",
+    verbo: "prepara",
+    texto: "Junta a informação, confere e sugere. Quem decide continua sendo a pessoa que conhece o cliente.",
+  },
+  {
+    id: "assistente",
+    nome: "Assistente",
+    verbo: "responde",
+    texto: "Vira o chat que tira a dúvida do time, com o que está registrado e mostrando de onde tirou.",
+  },
+];
+
 export const SITUACOES: readonly Situacao[] = [
   {
     id: 1,

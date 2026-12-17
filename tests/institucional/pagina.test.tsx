@@ -56,6 +56,13 @@ describe("/institucional", () => {
     for (const trecho of trechos) expect(texto).toContain(trecho);
   });
 
+  it("shows the three ways the AI enters a process in movement 3", () => {
+    for (const nome of ["Automação", "Agente", "Assistente"]) expect(texto).toContain(nome);
+    expect(texto).toContain("Assume a etapa inteira.");
+    expect(texto).toContain("Junta a informação, confere e sugere.");
+    expect(texto).toContain("Vira o chat que tira a dúvida do time");
+  });
+
   it("renders all four example situations, with the first one chosen", () => {
     expect(texto).toContain("O pedido chega por todo lado e alguma coisa sempre passa.");
     expect(texto).toContain("Cada um guarda a informação num lugar.");
