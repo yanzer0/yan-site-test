@@ -56,6 +56,11 @@ describe("/institucional", () => {
     for (const trecho of trechos) expect(texto).toContain(trecho);
   });
 
+  it("ships every O que você recebe as a tilting pass, with the approved label in the server HTML", () => {
+    expect(markup.match(/class="hc recebe recebe--(escuro|claro)"/g)?.length).toBe(6);
+    expect(markup.match(/<strong>O que você recebe:<\/strong>/g)?.length).toBe(6);
+  });
+
   it("shows the three ways the AI enters a process in movement 3", () => {
     for (const nome of ["Automação", "Agente", "Assistente"]) expect(texto).toContain(nome);
     expect(texto).toContain("Assume a etapa inteira.");

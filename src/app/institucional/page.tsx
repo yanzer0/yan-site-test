@@ -10,6 +10,8 @@ import { Acende } from "@/components/institucional/Acende";
 import { Conversa } from "@/components/institucional/Conversa";
 import { Fecho } from "@/components/institucional/Fecho";
 import { HoloCard } from "@/components/institucional/HoloCard";
+import { Recebe } from "@/components/institucional/Recebe";
+import { SemOrfas } from "@/components/institucional/SemOrfas";
 import { Integracoes } from "@/components/institucional/Integracoes";
 import { Pecas } from "@/components/institucional/Pecas";
 import { PrintTelaCheia } from "@/components/institucional/PrintTelaCheia";
@@ -196,9 +198,7 @@ function Enxame({ m }: { m: Movimento }) {
               </span>
             </h3>
             <p data-camada="texto">{m.texto}</p>
-            <p className="ins-recebe" data-camada="texto">
-              <strong>O que você recebe:</strong> {m.recebe}
-            </p>
+            <Recebe tom="escuro" data-camada="texto">{m.recebe}</Recebe>
           </div>
           <UsosDaIA />
         </div>
@@ -250,9 +250,7 @@ function Amanhecer({ m }: { m: Movimento }) {
           <span className="ins-mov-t">{m.titulo}</span>
         </h3>
         <p>{m.texto}</p>
-        <p className="ins-recebe">
-          <strong>O que você recebe:</strong> {m.recebe}
-        </p>
+        <Recebe tom="escuro">{m.recebe}</Recebe>
       </div>
 
       <div className="am__camada am__painel" data-am="painel">
@@ -285,6 +283,7 @@ function Amanhecer({ m }: { m: Movimento }) {
 export default function InstitucionalPage() {
   return (
     <div className="ins" data-fase="abertura" data-tema="noite" data-passo="0">
+      <SemOrfas />
       <div className="ins-ceu" aria-hidden="true">
         <i className="ceu-noite" />
         <i className="ceu-aurora" />
@@ -494,9 +493,7 @@ export default function InstitucionalPage() {
                       <span className="ins-mov-t">{m.titulo}</span>
                     </h3>
                     <p>{m.texto}</p>
-                    <p className="ins-recebe">
-                      <strong>O que você recebe:</strong> {m.recebe}
-                    </p>
+                    <Recebe tom="claro">{m.recebe}</Recebe>
                     <Tela passo={m.passo} janela={m.nome} />
                   </li>
                 ))}
@@ -525,9 +522,7 @@ export default function InstitucionalPage() {
                       <span className="ins-mov-t">{m.titulo}</span>
                     </h3>
                     <p>{m.texto}</p>
-                    <p className="ins-recebe">
-                      <strong>O que você recebe:</strong> {m.recebe}
-                    </p>
+                    <Recebe tom="claro">{m.recebe}</Recebe>
                   </div>
                   <PassosIntegra />
                 </div>
@@ -546,10 +541,10 @@ export default function InstitucionalPage() {
                   As duas rodam juntas, com os critérios combinados antes: tempo, erro e o que mais importar naquele
                   processo. A antiga continua valendo até a nova cumprir o combinado.
                 </p>
-                <p className="ins-recebe">
-                  <strong>O que você recebe:</strong> o plano de validação, escrito antes de a rotina nova entrar. Nele
+                <Recebe tom="claro">
+                  o plano de validação, escrito antes de a rotina nova entrar. Nele
                   está o que vai ser comparado e o que precisa bater.
-                </p>
+                </Recebe>
                 <Tela passo="val" />
               </div>
               <Comparador />

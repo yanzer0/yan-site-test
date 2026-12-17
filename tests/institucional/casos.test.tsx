@@ -80,6 +80,15 @@ describe("/institucional/casos", () => {
     }
   });
 
+  it("layers the header landscape around the conveyor: mountains behind, canopy in front", () => {
+    const fundo = casos.indexOf("cab__fundo");
+    const esteira = casos.indexOf('class="esteira"');
+    const copa = casos.indexOf("cab__copa");
+    expect(fundo).toBeGreaterThan(-1);
+    expect(fundo).toBeLessThan(esteira);
+    expect(copa).toBeGreaterThan(esteira);
+  });
+
   it("keeps one case open at a time", () => {
     expect(casos.match(/<details class="caso" name="casos">/g)?.length).toBe(CASOS.length);
   });

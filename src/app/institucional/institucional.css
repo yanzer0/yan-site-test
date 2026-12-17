@@ -352,17 +352,6 @@
   font-size: clamp(26px, 2.7vw, 38px);
   line-height: 1.1;
 }
-.ins-recebe strong {
-  font-weight: 600;
-}
-.ins-sec[data-tema="aurora"] .ins-recebe strong,
-.ins-sec[data-tema="dia"] .ins-recebe strong {
-  color: var(--ink);
-  background: var(--lime);
-  padding: 0 4px;
-  border-radius: 3px;
-}
-
 /* example screen: one paragraph per situation, the radio decides which */
 .ins-tela {
   margin-top: 26px;
