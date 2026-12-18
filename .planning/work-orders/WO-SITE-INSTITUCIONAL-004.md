@@ -21,7 +21,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [AC-01, AC-02, AC-03, AC-04]
   stop_when: [AC-01, AC-02, AC-03, AC-04]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04]
 ---
 # Site institucional: ajustes invisíveis de performance (Raio-X Profitize)
 
@@ -33,3 +33,11 @@ Fora desta WO: fontes do layout raiz (mudaria o carregamento das outras páginas
 - AC-02: céu, regulagem do texto, revelação e acendimento continuam iniciando no carregamento; os módulos das seções de baixo (campo, rasgo, abas, enxame, amanhecer, integrações, fecho, inclina, comparador) iniciam quando a seção chega a uma tela de distância. Reduced motion inalterado.
 - AC-03: Lighthouse móvel A/B no servidor local, base x branch alternados, 3 pares: TBT mediano não piora e LCP não piora; delta registrado.
 - AC-04: tela igual em 1440 e 375 do topo ao fim da página (abertura, céu, cena, rasgo, enxame, amanhecer, integrações, comparador, fecho), console sem erro novo, `tests/institucional` verdes, build ok.
+
+## Evidência (18/12)
+
+- AC-01: no servidor local da branch o vídeo sai com `preload="none"` no HTML; depois da abertura o elemento está com `preload=auto`, `readyState 4` e tocando.
+- AC-02: sessão nova em 1440 e 375, rolando seção a seção: rasgo `is-gl`, abas `is-girando`, enxame `monta pronta`, amanhecer `entrou`, integrações acendendo os fios em ciclo, comparador com `--p: 50`, fecho `entrou`. Antes de chegar perto, rasgo, enxame e amanhecer ainda sem iniciar; o campo da cena inicia no carregamento (fica a menos de uma tela).
+- AC-03: Lighthouse 12 móvel, servidores `next start` locais (base 3e47df9 na porta 3101, branch na 3102), 6 pares em ordem alternada. TBT por par (branch menos base): -266, -769, -579, -524, -799, -541 ms; mediana 2.922 para 2.277 ms. LCP mediano 6.191 para 4.127 ms; a base caiu três vezes em cerca de 8,4 s e a branch nenhuma (hipótese não provada: menos disputa no início deixa a abertura terminar antes do tempo limite de 5,5 s).
+- AC-04: 33/33 em `tests/institucional`, build de produção ok, console sem erro em 1440 e 375, `scrollWidth` 375 no celular. Erros de `tsc` existentes antes (tipos velhos do `.next` e testes de guias) não tocam estes arquivos.
+- Limite: medido em máquina local e no navegador do app, não em aparelho físico nem no PageSpeed.
