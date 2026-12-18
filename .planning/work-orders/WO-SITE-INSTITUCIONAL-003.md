@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-17
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -210,3 +210,5 @@ Publicação em 17/12, autorizada pelo Yan: noindex retirado em 6384503, PR 2 na
 Rodada de 17/12 em b294bf6 (AC-46 e AC-47), no ar pelo deploy da VPS com "useinfuser-site release b294bf6ac11a is healthy". Abertura: em useinfuser.com, sessão nova, a entrada fecha em 3,7 s e o texto do céu aparece em 4,0 s; com a entrada já vista o céu abre direto. Prévia: og:image https://useinfuser.com/institucional/og.jpg responde 200, image/jpeg, 1200x630, 107 KB, capturada da própria abertura; og:title, og:description, og:url e twitter:card presentes. 33/33 testes.
 
 Rodada de 18/12 em 294c615 (AC-48), no ar com "useinfuser-site release 294c615deb8e is healthy". Causa: a regra anti-órfã `.ins :is(..., a, ...) { text-wrap: balance }` (especificidade 0,1,1) reativava a quebra por cima do `white-space: nowrap` do botão (0,1,0), e a coluna 1fr da direita ficava estreita abaixo de uns 1390 px. Correção: `.topo .topo__central { text-wrap: nowrap; flex-shrink: 0 }`, colunas da barra em `minmax(max-content, 1fr) auto minmax(max-content, 1fr)` e o menu do celular passa a valer abaixo de 1100 px. Medido: 1100, 1340 e 1440 px com o botão em uma linha e a barra sem estourar, no topo e solta; 1050 px abre o menu com o botão em uma linha; useinfuser.com em 1340 px com uma linha. 33/33 testes.
+
+Rodada de 18/12 em ef052ac (AC-49), no ar com "useinfuser-site release ef052acd524a is healthy". `suppressHydrationWarning` no <html> do layout raiz, que vale só para os atributos do próprio <html>; nada de CSS ou markup mudou. Medido no servidor local: primeira visita (entrada aberta) e segunda visita (entrada vista) sem aviso novo de hidratação, selo de erro do Next sumiu, 375 px sem estouro e tela igual. /institucional, / e /diagnostico respondem 200 no ar. 33/33 testes.
