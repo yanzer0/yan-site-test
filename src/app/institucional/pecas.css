@@ -1,0 +1,4487 @@
+/*
+ * The three library pieces of the institutional page, ported from the Profitize templates and re-skinned in v2:
+ *   Sky (Ceru)     .ceu, .cena__*    the opening is a night landscape drawn in pixel cells
+ *   Swarm (Kairo)  .enx, .ag, .cx    agents build movement 3 on screen
+ *   Dawn (Trami)   .am               the panel rises from behind the canopy in movement 4
+ *
+ * Everything here is gated by .tem-pecas, which Pecas.tsx adds only when JavaScript runs and the reader does not
+ * ask for reduced motion. Without it each piece renders flat and complete: the text is the same server HTML.
+ * Only transform and opacity animate.
+ */
+
+/* ══════════ stretched type (the 22h07 scene) ══════════ */
+.aj {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+}
+.aj__t {
+  display: block;
+  white-space: nowrap;
+  font-family: var(--f-corpo);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+.tem-pecas .aj__t {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 100px;
+  transform-origin: 0 0;
+}
+.tem-pecas .aj:not(.is-ajustado) .aj__t {
+  visibility: hidden;
+}
+.aj--destaque {
+  color: var(--lime);
+}
+
+/* dot grid: the CSS draws it; with the gas running, the shader draws it and lights it under the cursor */
+.fundo__arte {
+  --ponto: #1f6f5f;
+  --destaque: #c6ff34;
+  background-image: radial-gradient(circle at 50% 50%, var(--ponto) 0 1.05px, transparent 1.35px);
+  background-size: 7px 7px;
+  background-position: center;
+}
+.fundo__arte.is-gas {
+  background-image: none;
+}
+.campo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.fundo__arte {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ══════════ the sky (opening, Ceru) ══════════ */
+/* the shader prints the video with these eight tones (teal ramp of v2) and dissolves into --px-fundo, the colour of
+   the 22h07 scene below */
+.ceu {
+  --celula: 3;
+  --px-0: #f0f0e4;
+  --px-1: #c9e6d6;
+  --px-2: #3bd0a0;
+  --px-3: #2fa084;
+  --px-4: #1f6f5f;
+  --px-5: #143a31;
+  --px-6: #5f7f74;
+  --px-7: #0b2420;
+  --px-fundo: #143a31;
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--teal-900);
+}
+.ceu__fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+/* the canvas has the exact size of the cell grid (a bit larger than the box) and is enlarged without smoothing */
+.ceu__gl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.ceu.is-gl .ceu__gl {
+  opacity: 1;
+}
+/* the video only feeds the texture: behind, invisible (display none would stop Safari decoding it) */
+.ceu__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+.ceu__miolo {
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 104px 20px 24px;
+  text-align: center;
+}
+.ceu h1 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 650;
+  font-size: clamp(38px, 5.4vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--warm);
+  text-wrap: balance;
+}
+.ceu .ins-apoio {
+  max-width: min(56ch, 100%);
+  margin: 22px auto 0;
+  text-wrap: balance;
+}
+/* the sky is busy under the small copy: a dark halo keeps it readable over the light clouds */
+.ceu :is(h1, .ins-apoio, .ins-link) {
+  text-shadow:
+    0 0 2px rgba(11, 36, 32, 0.95),
+    0 1px 18px rgba(11, 36, 32, 0.9),
+    0 0 42px rgba(11, 36, 32, 0.7);
+}
+.ceu .ins-apoio,
+.ceu .ins-link {
+  color: var(--warm);
+}
+/* the veil: darkest behind the copy, open at the edges so the landscape still reads */
+.ceu__fundo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 54% at 50% 46%, rgba(7, 26, 22, 0.72) 0%, rgba(7, 26, 22, 0.42) 55%, rgba(7, 26, 22, 0) 100%),
+    linear-gradient(180deg, rgba(7, 26, 22, 0.45) 0%, rgba(7, 26, 22, 0) 26%, rgba(7, 26, 22, 0) 74%, rgba(7, 26, 22, 0.55) 100%);
+}
+/* the question box, ported from the Painel OS V2 chat composer (chat.css: .chat-page-composer and its parts).
+   Colors are the panel's; sizes are the panel's scaled by 1.4, since the panel draws at a smaller root size. */
+.ceu__pergunta {
+  position: relative;
+  width: min(700px, 100%);
+  margin-top: 36px;
+  padding: 18px 22px 17px;
+  border: 1px solid #dfe8d6;
+  border-radius: 28px;
+  background: #fdfefa;
+  box-shadow:
+    0 6px 20px #354b2606,
+    0 30px 60px -30px rgba(0, 13, 8, 0.7);
+  color: #405638;
+  text-align: left;
+}
+.ceu__topo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.ceu__topo > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--f-corpo);
+  font-size: 12px;
+  color: #647759;
+}
+.ceu__demo {
+  min-height: 2em;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--f-corpo);
+  font-size: 17px;
+  line-height: 1.7;
+  color: #405638;
+}
+.ceu__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  margin-left: 1px;
+  vertical-align: -0.2em;
+  background: #1f6f5f;
+  animation: ceu-caret 1s steps(1) infinite;
+}
+@keyframes ceu-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.ceu__base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  margin-top: 12px;
+}
+.ceu__ferramentas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ceu__botao {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  color: #7c8e70;
+}
+.ceu__envio {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.ceu__envio kbd {
+  font-family: var(--f-corpo);
+  font-size: 11px;
+  color: #a5af9b;
+}
+.ceu__enviar {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #51ab90, #318d72 45%, #1f6f5f);
+  box-shadow:
+    0 4px 11px #30795223,
+    inset 0 1px 1px #ffffff50;
+  color: #fff;
+}
+.ceu .ins-acoes {
+  justify-content: center;
+  margin-top: 22px;
+}
+/* opening: the inline script (Abertura.tsx) hides the copy before the first paint and motion/ceu.ts lifts it; if
+   that never happens, this keyframe shows the copy anyway after 3 s */
+@keyframes ceu-mostra {
+  to {
+    opacity: 1;
+  }
+}
+@media (min-width: 1280px) {
+  .ceu__miolo {
+    max-width: 1240px;
+  }
+  .ceu .ins-apoio {
+    max-width: 82ch;
+  }
+}
+@media (min-width: 1024px) {
+  /* the sky starts at the top of the screen, under the translucent nav */
+  .ins main > .ceu:first-child {
+    margin-top: calc(var(--nav-h) * -1);
+  }
+  .ceu__miolo {
+    padding-top: calc(var(--nav-h) + 6vh);
+  }
+}
+@media (max-width: 760px) {
+  .ceu {
+    --celula: 2.67;
+  }
+  .ceu__miolo {
+    padding-top: 96px;
+  }
+  /* phones: the panel's mobile composer (radius 15, tighter padding, no Enter hint); the question may take two
+     lines and the box keeps that height so it never jumps */
+  .ceu__pergunta {
+    margin-top: 28px;
+    padding: 14px 15px 12px;
+    border-radius: 21px;
+  }
+  .ceu__topo {
+    margin-bottom: 6px;
+  }
+  .ceu__demo {
+    min-height: 3.4em;
+    white-space: normal;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .ceu__ferramentas {
+    gap: 5px;
+  }
+  .ceu__envio kbd {
+    display: none;
+  }
+  .ceu__enviar {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* ══════════ 22h07 scene ══════════ */
+.ins-cena {
+  position: relative;
+  overflow: hidden;
+  background: var(--teal-900);
+}
+.ins-cena .cena__arte {
+  --ponto: #1f6f5f;
+  z-index: 0;
+}
+.ins-cena > :not(.cena__arte) {
+  position: relative;
+  z-index: 1;
+}
+/* the lit dots stay behind a dark veil on the copy side, so the text reads on the busiest part of the grid */
+.ins-cena::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 55%, rgba(7, 26, 22, 0.82) 0%, rgba(7, 26, 22, 0.5) 70%, rgba(7, 26, 22, 0.3) 100%),
+    linear-gradient(180deg, rgba(7, 26, 22, 0.35) 0%, rgba(7, 26, 22, 0) 30%);
+}
+.ins-cena p {
+  color: var(--warm);
+  text-shadow: 0 1px 12px rgba(7, 26, 22, 0.8);
+}
+@media (max-width: 1023px) {
+  .ins-cena::after {
+    background: rgba(7, 26, 22, 0.68);
+  }
+}
+.cena__titulo {
+  margin: 0 0 32px;
+  padding: 0 20px;
+  font-family: var(--f-display);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--warm);
+}
+.cena__hora .aj__t {
+  color: var(--lime);
+  text-transform: none;
+}
+.ins:not(.tem-pecas) .cena__hora .aj__t {
+  font-size: clamp(88px, 24vw, 340px);
+  line-height: 0.9;
+}
+.cena__dia {
+  display: block;
+  margin-top: 12px;
+  text-align: center;
+  font-size: clamp(28px, 4vw, 56px);
+}
+.tem-pecas .cena__hora {
+  width: 100%;
+  aspect-ratio: 2.9;
+}
+/* every block of the scene sits in one centred column (--miolo), so the eye goes title, manifesto, chat, day, close */
+.ins-cena {
+  --miolo: max(20px, calc((100% - 1160px) / 2));
+}
+/* manifesto (Ceru "manifesto") beside the 22h07 group chat */
+.cena__corpo {
+  display: grid;
+  gap: 40px;
+  padding: 24px var(--miolo) 0;
+}
+.ins .cena__manifesto {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(27px, 2.9vw, 44px);
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  color: var(--warm);
+  text-wrap: pretty;
+}
+.cena__corpo .conversa {
+  margin: 8px auto 0;
+}
+/* the words light up one by one while the motion runs; without it they are already lit */
+.tem-pecas .acende .ac__p {
+  opacity: 0.24;
+  transition: opacity 0.6s var(--ease);
+}
+.tem-pecas .acende .ac__p.is-on {
+  opacity: 1;
+}
+
+/* the day: a centred heading and three picture cards of the same height */
+.cena__jornada {
+  margin-top: 96px;
+  padding: 0 var(--miolo);
+}
+.ins .cena__durante {
+  margin: 0 0 28px;
+  text-align: center;
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--warm);
+}
+.cena__fila {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cena__fila li {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(240, 240, 228, 0.14);
+  background: rgba(11, 36, 32, 0.82);
+  box-shadow: 0 30px 60px -36px rgba(0, 13, 8, 0.9);
+}
+.fila__img {
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+.fila__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ins .fila__o {
+  display: block;
+  padding: 20px 22px 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: rgba(240, 240, 228, 0.86);
+}
+.fila__fim {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 14px 22px 22px;
+  font-family: var(--f-display);
+  font-size: clamp(22px, 1.9vw, 28px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--lime);
+}
+.fila__fim svg {
+  flex: none;
+}
+.cena__fila li.is-uma .fila__fim {
+  color: var(--warm);
+}
+
+/* the close: one centred statement */
+.ins .cena__fim {
+  margin: 96px auto 0;
+  padding: 0 20px;
+  max-width: 980px;
+  text-align: center;
+}
+.ins .cena__lembra {
+  margin: 0 auto 16px;
+  max-width: 14em;
+  font-size: clamp(34px, 5vw, 76px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--lime);
+}
+.ins .cena__fim p:last-child {
+  margin: 0 auto;
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+
+/* ── the 22h07 group chat: a phone screenshot in a thin bezel, slightly turned (Conversa.tsx) ── */
+.conversa {
+  position: relative;
+  z-index: 2;
+  width: min(340px, 78vw);
+  margin: 0 auto;
+  padding: 7px;
+  border-radius: 34px;
+  background: #0b1714;
+  box-shadow:
+    inset 0 0 0 1px rgba(240, 240, 228, 0.16),
+    0 40px 80px -30px rgba(0, 13, 8, 0.9);
+  transform: rotate(2deg);
+}
+.conversa img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+}
+/* it rises into place when it reaches the screen (motion/revela.ts adds .entrou) */
+.tem-pecas .conversa {
+  opacity: 0;
+  transform: translateY(28px) rotate(2deg);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.9s var(--ease);
+}
+.tem-pecas .conversa.entrou {
+  opacity: 1;
+  transform: rotate(2deg);
+}
+@media (min-width: 1024px) {
+  .cena__corpo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    gap: 56px;
+    align-items: center;
+  }
+  .cena__fila {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ══════════ top bar (Taveira & Sodré "topo", motion in Topo.tsx) ══════════ */
+/* over the opening: transparent, the links in a glass capsule; past it: a bar that leaves going down and comes back
+   going up. Colours follow the moment of the page through .ins[data-tema]. */
+.topo {
+  --alt: 40px;
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  padding: 20px clamp(32px, 5vw, 80px) 0;
+  color: var(--warm);
+  pointer-events: none;
+  transition:
+    transform 0.6s var(--ease),
+    padding 0.6s var(--ease);
+}
+.topo__barra {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  margin-inline: auto;
+  max-width: 100%;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  pointer-events: auto;
+  transition:
+    background-color 0.5s var(--ease),
+    border-color 0.5s var(--ease),
+    max-width 0.6s var(--ease),
+    padding 0.6s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+.topo__marca {
+  justify-self: start;
+  padding-left: 4px;
+}
+.topo__nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--alt);
+  padding: 0 5px;
+  border: 1px solid rgba(240, 240, 228, 0.3);
+  border-radius: 999px;
+  background: rgba(240, 240, 228, 0.07);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  transition:
+    background-color 0.5s var(--ease),
+    border-color 0.5s var(--ease);
+}
+.topo__nav a {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 30px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font: 500 14.5px / 1 var(--f-corpo);
+  white-space: nowrap;
+  color: rgba(240, 240, 228, 0.86);
+  text-decoration: none;
+  transition: color 0.25s var(--ease);
+}
+.topo__nav a[aria-current],
+.topo__nav a:hover {
+  color: var(--warm);
+}
+.topo__realce {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--rl, 0px);
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(240, 240, 228, 0.14);
+  transform: translate3d(var(--rx, 0px), -50%, 0);
+  opacity: var(--ro, 0);
+  transition:
+    transform 0.55s var(--ease),
+    width 0.55s var(--ease),
+    opacity 0.35s var(--ease);
+}
+.topo__fim {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+}
+.topo__fim .ins-btn {
+  min-height: var(--alt);
+  padding: 4px 4px 4px 18px;
+  font-size: 14.5px;
+}
+.topo__fim .ins-btn__seta {
+  width: calc(var(--alt) - 8px);
+  height: calc(var(--alt) - 8px);
+}
+/* past the opening: a dark bar the width of the content */
+.topo--solto {
+  padding-top: 12px;
+}
+.topo--solto .topo__barra {
+  max-width: 1240px;
+  padding: 6px 6px 6px 14px;
+  background: rgba(11, 36, 32, 0.8);
+  border-color: rgba(240, 240, 228, 0.13);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  box-shadow: 0 16px 40px -22px rgba(0, 0, 0, 0.5);
+}
+.topo--solto .topo__nav {
+  background: transparent;
+  border-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ins[data-tema="aurora"] .topo--solto .topo__barra {
+  background: rgba(20, 58, 49, 0.82);
+}
+/* daylight: the bar turns paper and the ink goes dark */
+.ins[data-tema="dia"] .topo--solto {
+  color: var(--ink);
+}
+.ins[data-tema="dia"] .topo--solto .topo__barra {
+  background: rgba(251, 252, 250, 0.86);
+  border-color: rgba(12, 12, 10, 0.1);
+  box-shadow: 0 16px 40px -24px rgba(20, 58, 49, 0.35);
+}
+.ins[data-tema="dia"] .topo--solto .topo__nav a {
+  color: rgba(12, 12, 10, 0.7);
+}
+.ins[data-tema="dia"] .topo--solto .topo__nav a:is([aria-current], :hover) {
+  color: var(--ink);
+}
+.ins[data-tema="dia"] .topo--solto .topo__realce {
+  background: rgba(31, 111, 95, 0.12);
+}
+/* going down the bar leaves the screen; going up it comes back (never with keyboard focus inside) */
+.topo--some:not(:has(:focus-visible)) {
+  transform: translate3d(0, -190%, 0);
+}
+.ins .ins-cta-fixo {
+  z-index: 20;
+  transition:
+    transform 0.35s var(--ease),
+    opacity 0.25s var(--ease),
+    visibility 0s linear 0s;
+}
+/* hidden also leaves the layer (visibility, switched after the slide), so the browser bar does not pick up its lime */
+.ins .ins-cta-fixo--some {
+  transform: translate3d(0, 140%, 0);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.35s var(--ease),
+    opacity 0.25s var(--ease),
+    visibility 0s linear 0.35s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ins .ins-cta-fixo {
+    transition: none;
+  }
+}
+/* the visible pill stays 30px tall; the tap area grows to 44px */
+.topo__nav a::before {
+  content: "";
+  position: absolute;
+  inset: -7px -2px;
+}
+@media (max-width: 899px) {
+  .topo {
+    --alt: 40px;
+    padding: 12px 12px 0;
+  }
+  .topo__fim {
+    display: none;
+  }
+  .topo__barra {
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+  }
+  .topo__nav {
+    justify-self: end;
+  }
+  .topo__nav a {
+    padding: 0 10px;
+    font-size: 13.5px;
+  }
+  .topo--solto {
+    padding: 8px 12px 0;
+  }
+  .topo--solto .topo__barra {
+    padding: 4px 4px 4px 12px;
+  }
+}
+@media (max-width: 380px) {
+  .topo__nav a {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .ins-logo img {
+    width: 100px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topo--some:not(:has(:focus-visible)) {
+    transform: none;
+  }
+}
+
+/* phone menu (round 31): an icon button in place of the capsule, opening a panel with the anchors and the call to
+   action. The panel only fades and drops a little (transform and opacity); closed it also leaves the layer. */
+.topo__menu,
+.topo__painel {
+  display: none;
+}
+@media (max-width: 899px) {
+  .topo__nav {
+    display: none;
+  }
+  .topo__menu {
+    position: relative;
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(240, 240, 228, 0.3);
+    border-radius: 999px;
+    background: rgba(240, 240, 228, 0.07);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    color: var(--warm);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .topo--solto .topo__menu {
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border-color: rgba(240, 240, 228, 0.18);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .topo__menu:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 3px;
+  }
+  /* two strokes that cross into an X when open */
+  .topo__menu span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 1.6px;
+    margin-left: -8px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.3s var(--ease);
+  }
+  .topo__menu span:first-child {
+    transform: translateY(-3.5px);
+  }
+  .topo__menu span:last-child {
+    transform: translateY(3.5px);
+  }
+  .topo--aberto .topo__menu span:first-child {
+    transform: rotate(45deg);
+  }
+  .topo--aberto .topo__menu span:last-child {
+    transform: rotate(-45deg);
+  }
+  .topo__painel {
+    display: block;
+    margin-top: 8px;
+    padding: 8px;
+    border: 1px solid rgba(240, 240, 228, 0.13);
+    border-radius: 24px;
+    background: rgba(11, 36, 32, 0.94);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, -8px, 0);
+    transition:
+      opacity 0.2s var(--ease),
+      transform 0.25s var(--ease),
+      visibility 0s linear 0.25s;
+  }
+  .topo--aberto .topo__painel {
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.2s var(--ease),
+      transform 0.25s var(--ease),
+      visibility 0s linear 0s;
+  }
+  .topo__painel nav {
+    display: grid;
+  }
+  .topo__painel nav a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 16px;
+    font: 500 20px / 1.2 var(--f-display);
+    letter-spacing: -0.01em;
+    color: var(--warm);
+    text-decoration: none;
+  }
+  .topo__painel nav a:active {
+    background: rgba(240, 240, 228, 0.08);
+  }
+  .topo__painel nav a + a {
+    border-top: 1px solid rgba(240, 240, 228, 0.08);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+  .topo__painel-cta {
+    padding: 8px 0 0;
+  }
+  .topo__painel-cta .ins-btn {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    white-space: nowrap;
+  }
+  /* daylight: the panel turns paper with the bar */
+  .ins[data-tema="dia"] .topo--solto .topo__menu {
+    color: var(--ink);
+    border-color: rgba(12, 12, 10, 0.14);
+  }
+  .ins[data-tema="dia"] .topo--solto .topo__painel {
+    background: rgba(251, 252, 250, 0.96);
+    border-color: rgba(12, 12, 10, 0.1);
+    box-shadow: 0 24px 48px -28px rgba(20, 58, 49, 0.45);
+  }
+  .ins[data-tema="dia"] .topo--solto .topo__painel nav a {
+    color: var(--ink);
+  }
+  .ins[data-tema="dia"] .topo--solto .topo__painel nav a + a {
+    border-top-color: rgba(12, 12, 10, 0.08);
+  }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .topo__painel,
+  .topo--aberto .topo__painel {
+    transform: none;
+  }
+  .topo__menu span {
+    transition: none;
+  }
+}
+
+
+/* ══════════ swarm (movement 3) ══════════ */
+.enx {
+  --sel: var(--lime);
+  --sel-etiqueta: var(--ink);
+  --marcador: rgba(240, 240, 228, 0.1);
+  --marcador-grande: rgba(240, 240, 228, 0.07);
+  position: relative;
+  overflow: clip;
+}
+.enx__grade {
+  display: grid;
+  gap: 28px;
+  width: 100%;
+}
+/* below desktop the agents are a row under the content, never a column beside it */
+@media (max-width: 1023px) {
+  .enx {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .enx__grade {
+    padding-inline: 20px;
+  }
+}
+.enx .ins-tela {
+  margin-top: 0;
+  padding: 28px 26px;
+  border-radius: 16px;
+  font-size: 18px;
+}
+.ins .enx .ins-tela p {
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.45;
+}
+@media (min-width: 1024px) {
+  .enx__grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(40px, 5vw, 72px);
+    padding: 0 max(clamp(32px, 5vw, 80px), calc((100% - 1200px) / 2));
+  }
+  .enx .ins-tela {
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    padding: 40px;
+  }
+}
+
+/* while the section builds, what is not built yet is invisible but in place: the agents measure the final layout */
+.enx.monta [data-camada]:not(.c-pronta):not(.c-viva):not(.c-casca),
+.enx.monta [data-camada="texto"]:not(.c-pronta):not(.c-viva) {
+  opacity: 0;
+}
+/* a layer with layers inside (the screen box, marked .c-casca by enxame.ts: a :has() here made every DOM change of
+   the build re-check the whole section, round 38): only its fill and border wait */
+.enx.monta .c-casca:not(.c-pronta) {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.enx.monta .c-casca {
+  transition:
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+.enx.monta [data-camada="titulo"].c-viva .letra {
+  opacity: 0;
+}
+.enx .ch {
+  opacity: 0;
+}
+.enx .ch.on {
+  opacity: 1;
+}
+
+/* the agents (Codex pictures): rounded tiles around the copy, each one a job the AI takes; they float slowly */
+.enx__agentes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+.enx__ag {
+  width: 44px;
+  height: auto;
+  filter: drop-shadow(0 14px 22px rgba(0, 13, 8, 0.55));
+}
+@media (min-width: 1024px) {
+  .enx__agentes {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    margin: 0;
+    pointer-events: none;
+  }
+  .enx__grade {
+    position: relative;
+    z-index: 1;
+  }
+  .enx__ag {
+    position: absolute;
+    width: clamp(96px, 8vw, 150px);
+  }
+  .enx__ag--1 { left: 6%; top: 10%; }
+  .enx__ag--2 { left: 30%; top: 4%; width: clamp(72px, 6vw, 110px); }
+  .enx__ag--3 { right: 10%; top: 8%; }
+  .enx__ag--4 { left: 4%; bottom: 8%; width: clamp(80px, 6.5vw, 120px); }
+  .enx__ag--5 { left: 40%; bottom: 5%; }
+  .enx__ag--6 { right: 5%; bottom: 10%; width: clamp(80px, 6.5vw, 120px); }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .enx__ag {
+    animation: enx-flutua 7s ease-in-out infinite alternate;
+  }
+  .enx__ag--2,
+  .enx__ag--5 {
+    animation-duration: 9s;
+    animation-delay: -3s;
+  }
+  .enx__ag--3,
+  .enx__ag--6 {
+    animation-duration: 8s;
+    animation-delay: -5s;
+  }
+}
+@keyframes enx-flutua {
+  from {
+    transform: translate3d(0, -8px, 0) rotate(-3deg);
+  }
+  to {
+    transform: translate3d(0, 10px, 0) rotate(3deg);
+  }
+}
+
+.enx__palco {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: clip;
+  pointer-events: none;
+}
+.ag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.ag svg {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  max-width: none;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgba(12, 12, 10, 0.6));
+}
+.ag__seta {
+  left: -3.6px;
+  top: -2.4px;
+}
+.ag__seta path {
+  fill: var(--c);
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.ag__mira,
+.ag__ibeam {
+  left: -10px;
+  top: -10px;
+  display: none;
+}
+.ag__mira path {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.ag__mira path.f {
+  stroke: var(--ink);
+  stroke-width: 4.8;
+}
+.ag__ibeam path {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.ag__ibeam path.f {
+  stroke: rgba(12, 12, 10, 0.75);
+  stroke-width: 3.8;
+}
+.ag.is-mira .ag__seta,
+.ag.is-texto .ag__seta {
+  display: none;
+}
+.ag.is-mira .ag__mira,
+.ag.is-texto .ag__ibeam {
+  display: block;
+}
+.clique {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 1.5px solid var(--c);
+  border-radius: 50%;
+}
+.cx {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 1px solid var(--sel);
+}
+.cx__fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--marcador);
+  opacity: 0;
+}
+.cx__fill--grande {
+  background: var(--marcador-grande);
+}
+.cx__fill svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: rgba(240, 240, 228, 0.5);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cx__h {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--white);
+  border: 1px solid var(--sel);
+  opacity: 0;
+}
+.cx__h:nth-of-type(1) {
+  left: -3.5px;
+  top: -3.5px;
+}
+.cx__h:nth-of-type(2) {
+  right: -3.5px;
+  top: -3.5px;
+}
+.cx__h:nth-of-type(3) {
+  left: -3.5px;
+  bottom: -3.5px;
+}
+.cx__h:nth-of-type(4) {
+  right: -3.5px;
+  bottom: -3.5px;
+}
+.cx.fixa .cx__h {
+  opacity: 1;
+}
+.cx__tam {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: 3px 5px;
+  border-radius: 3px;
+  background: var(--sel-etiqueta);
+  color: var(--lime);
+  font: 500 11px / 1 var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cx.digitando .cx__tam,
+.cx.digitando .cx__h,
+.cx.sem-medida .cx__tam {
+  opacity: 0;
+}
+.caret {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  background: var(--lime);
+  animation: enx-caret 0.9s steps(1) infinite;
+}
+@keyframes enx-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.guia {
+  position: absolute;
+  background: var(--teal-300);
+}
+
+/* the build runs by itself once the section is in view (motion/enxame.ts, round 34): no scroll runway, no pin */
+.tem-pecas .enx-trilho > .enx {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .tem-pecas .enx-trilho > .enx {
+    min-height: 0;
+    display: block;
+  }
+}
+
+/* ══════════ dawn (movement 4) ══════════
+   --hu is 1 design px of a 1440 x 880 screen and follows the limiting side. The landscape fills the width; its top
+   comes from the canopy crest (the valley is 373 design px below the top of the panel), so canopy and panel keep
+   the same relation at any width. */
+.ins-mov.am {
+  --hu: min(calc(100vw / 1440), calc(100svh / 880));
+  --palco-h: calc(100vw * 941 / 1672);
+  --painel-topo: calc(var(--hu) * 532);
+  --crista: calc(var(--painel-topo) + var(--hu) * 560);
+  --palco-topo: calc(var(--crista) - var(--palco-h) * 0.6854);
+  position: relative;
+  display: block;
+  min-height: 0;
+  height: calc(var(--palco-topo) + var(--palco-h));
+  padding: 0;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--teal-700);
+  color: var(--warm);
+}
+.am__camada {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+/* the sky continues the teal of movement 3 above and melts into the top of the landscape (#033a38, sampled from the
+   image), and the layer carries teal above its own top so the parallax never opens a band of another colour */
+.am__fundo {
+  z-index: 1;
+  background: linear-gradient(180deg, var(--teal-700) 0%, #033a38 var(--palco-topo), #000d08 100%);
+}
+.am__fundo::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 120svh;
+  background: var(--teal-700);
+}
+.am__palco {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: var(--palco-topo);
+  height: var(--palco-h);
+}
+.am__paisagem {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+}
+.am__painel {
+  z-index: 2;
+  pointer-events: none;
+}
+.am__painel-sobe {
+  position: absolute;
+  left: 50%;
+  top: var(--painel-topo);
+  width: calc(var(--hu) * 1240);
+  margin-left: calc(var(--hu) * -620);
+  pointer-events: auto;
+}
+/* the panel is born behind the canopy: 330 design px lower (only its tip in the valley), then it rises */
+.tem-pecas .am__painel-sobe {
+  transform: translateY(calc(var(--hu) * 330));
+  opacity: 0;
+}
+.tem-pecas .am.entrou .am__painel-sobe {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 2.1s var(--ease) 0.3s,
+    opacity 0.35s linear 0.3s;
+}
+.am__copa {
+  z-index: 4;
+  pointer-events: none;
+}
+.am__copa-img {
+  position: absolute;
+  left: 0;
+  top: 54.84%;
+  width: 100%;
+  height: 45.16%;
+}
+/* the foot of the scene always ends in the paper of the next movement */
+.ins-mov.am::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 5;
+  height: calc(var(--hu) * 140);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(238, 244, 239, 0) 0%, rgba(238, 244, 239, 0.7) 55%, var(--paper) 100%);
+}
+.am__texto {
+  position: relative;
+  z-index: 3;
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: calc(var(--hu) * 120) 20px 0;
+}
+.ins .am__texto p {
+  max-width: 58ch;
+  text-wrap: balance;
+  color: var(--warm);
+  text-shadow:
+    0 0 2px rgba(3, 30, 26, 0.9),
+    0 1px 16px rgba(3, 30, 26, 0.85);
+}
+/* what you get sits over the brightest band of the horizon: it gets its own dark glass */
+.am__captura {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--hu) * 18);
+  box-shadow: 0 30px 80px rgba(12, 12, 10, 0.45);
+}
+/* the screenshot is a button that opens it full screen */
+.am__abrir {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: calc(var(--hu) * 18);
+  cursor: zoom-in;
+}
+.am__abrir:focus-visible {
+  outline: 2px solid var(--lime, #c6ff34);
+  outline-offset: 4px;
+}
+.am__ampliar {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: #0e0e0c;
+  background: var(--lime, #c6ff34);
+  box-shadow: 0 6px 18px rgba(12, 12, 10, 0.35);
+  transition: transform 0.25s var(--ease);
+}
+.am__abrir:hover .am__ampliar {
+  transform: scale(1.08);
+}
+@media (min-width: 761px) {
+  .am__ampliar {
+    right: 18px;
+    bottom: 18px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.tela-cheia {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0b0d0c;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.tela-cheia::backdrop {
+  background: #0b0d0c;
+}
+.tela-cheia[open] {
+  animation: tela-cheia-entra 0.25s var(--ease);
+}
+@keyframes tela-cheia-entra {
+  from {
+    opacity: 0;
+  }
+}
+/* data-tela-cheia is set by PrintTelaCheia.tsx while the dialog is open (was html:has(), round 39) */
+html[data-tela-cheia] {
+  overflow: hidden;
+}
+.tela-cheia__img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+/* phone held upright: the image lies down to fill the screen; turning the phone sideways reads it straight */
+@media (orientation: portrait) and (max-width: 760px) {
+  .tela-cheia__img {
+    width: 100dvh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+.tela-cheia__fechar {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  color: #f0f0e4;
+  background: rgba(11, 13, 12, 0.78);
+  box-shadow: 0 4px 14px rgba(11, 13, 12, 0.3);
+  cursor: pointer;
+}
+.tela-cheia__fechar:focus-visible {
+  outline: 2px solid var(--lime, #c6ff34);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tela-cheia[open] {
+    animation: none;
+  }
+  .am__ampliar {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .ins-mov.am {
+    --hu: calc(100vw / 390);
+    --palco-h: calc(var(--hu) * 640);
+    --painel-topo: calc(var(--hu) * 460);
+    --crista: calc(var(--painel-topo) + var(--hu) * 175);
+    --palco-topo: calc(var(--crista) - var(--palco-h) * 0.6854);
+  }
+  .am__palco {
+    left: 50%;
+    width: calc(var(--palco-h) * 1672 / 941);
+    margin-left: calc(var(--palco-h) * -836 / 941);
+  }
+  .am__texto {
+    padding-top: calc(var(--hu) * 72);
+  }
+  .am__painel-sobe {
+    left: 0;
+    width: calc(100vw - 40px);
+    margin-left: 20px;
+  }
+}
+
+/* reduced motion: every piece shows its final state, nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  .am__camada,
+  .am__texto {
+    transform: none !important;
+  }
+}
+
+/* ══════════ integrations (movement 5) ══════════
+   Trami section 04: a wide card with the Painel OS in the middle and the systems around it, wires drawn from the
+   design positions (1200 x 480, standing 600 x 700 on phones) and scaled whole like a print (--escala, set by
+   motion/integracoes.ts). The forest of movement 4 climbs the foot of the card. */
+.ins-mov--conecta {
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(28px, 4vw, 48px);
+}
+/* movement 5 is already daylight when it arrives: its own paper, so the page never shows teal under dark copy while
+   the fixed sky is still turning (the sky and the bar still switch to day at the middle of the screen) */
+.ins.is-js .ins-mov--conecta {
+  background-color: var(--paper);
+  background-image: var(--pauta);
+}
+/* copy centred over the card, both on the same axis */
+.ins-mov--conecta .conecta__texto {
+  max-width: min(960px, 100%);
+  margin-inline: auto;
+  text-align: center;
+}
+.ins-mov--conecta .conecta__texto p {
+  margin-inline: auto;
+}
+.itg {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.itg__card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1200 / 480;
+  border-radius: 24px;
+  background:
+    radial-gradient(70% 60% at 50% 110%, rgba(59, 208, 160, 0.22) 0%, rgba(20, 58, 49, 0.25) 45%, transparent 75%),
+    radial-gradient(60% 70% at 50% 40%, #171a18 0%, var(--ink) 70%);
+  box-shadow: inset 0 0 0 1px rgba(240, 240, 228, 0.08);
+}
+.itg__palco {
+  --escala: 1;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1200px;
+  height: 480px;
+  transform: scale(var(--escala));
+  transform-origin: 0 0;
+}
+.itg__fios {
+  position: absolute;
+  inset: 0;
+  width: 1200px;
+  height: 480px;
+  overflow: visible;
+}
+.itg__fios path {
+  fill: none;
+  stroke: rgba(240, 240, 228, 0.24);
+  stroke-width: 1.6;
+  transition: stroke 0.5s var(--ease);
+}
+.itg__fios path.aceso {
+  stroke: var(--lime);
+  stroke-width: 2;
+}
+.itg__fios circle {
+  fill: var(--lime);
+  filter: drop-shadow(0 0 6px rgba(198, 255, 52, 0.95));
+}
+.itg__apps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.itg__app {
+  position: absolute;
+  z-index: 1;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  margin: -35px 0 0 -35px;
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset,
+    0 16px 30px -14px rgba(0, 0, 0, 0.7);
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+.itg__app > svg {
+  width: 30px;
+  height: 30px;
+}
+.itg__nome {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--warm);
+  box-shadow: 0 0 0 1px rgba(240, 240, 228, 0.14);
+  font: 500 13px / 1.2 var(--f-corpo);
+  white-space: nowrap;
+  transform: translate(-50%, -4px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.3s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .itg__app:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.5) inset,
+      0 22px 36px -14px rgba(0, 0, 0, 0.8),
+      0 0 0 4px rgba(198, 255, 52, 0.28);
+  }
+  .itg__app:hover .itg__nome {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+.itg__ok {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--teal-500, #29a383);
+  color: var(--white);
+  box-shadow: 0 0 0 2.5px var(--ink);
+  transform: scale(0);
+  transition: transform 0.5s var(--ease);
+}
+.itg__ok svg {
+  width: 15px;
+  height: 15px;
+}
+.itg__app.feito .itg__ok {
+  transform: scale(1);
+}
+.itg__hub {
+  position: absolute;
+  z-index: 2;
+  left: 600px;
+  top: 218px;
+  display: grid;
+  place-items: center;
+  width: 126px;
+  height: 126px;
+  margin: -63px 0 0 -63px;
+  border-radius: 32px;
+  background: var(--ink);
+  box-shadow:
+    0 0 0 1px rgba(198, 255, 52, 0.35) inset,
+    0 30px 60px -20px rgba(0, 0, 0, 0.8),
+    0 0 80px -10px rgba(198, 255, 52, 0.25);
+}
+.itg__hub i {
+  display: block;
+  width: 70px;
+  height: 51px;
+  background: var(--lime);
+  -webkit-mask: url("/institucional/icone.svg") no-repeat center / contain;
+  mask: url("/institucional/icone.svg") no-repeat center / contain;
+}
+.itg__hub--chega {
+  animation: itg-hub 0.9s var(--ease);
+}
+@keyframes itg-hub {
+  30% {
+    transform: scale(1.05);
+  }
+}
+.itg__copa {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  left: 50%;
+  width: 112%;
+  max-width: none;
+  height: auto;
+  bottom: -58%;
+  transform: translateX(-50%) scaleX(-1);
+}
+@media (max-width: 760px) {
+  .itg__card {
+    aspect-ratio: 600 / 700;
+  }
+  .itg__palco {
+    width: 600px;
+    height: 700px;
+  }
+  .itg__fios {
+    width: 600px;
+    height: 700px;
+  }
+  .itg__hub {
+    left: 300px;
+    top: 300px;
+  }
+  .itg {
+    box-sizing: border-box;
+    padding-inline: 16px;
+  }
+  .itg__card {
+    border-radius: 20px;
+  }
+  .itg__copa {
+    width: 220%;
+    bottom: -36%;
+  }
+}
+/* before the script scales it (no JS), the stage fits by CSS: the viewport minus the page gutters */
+.itg__palco {
+  --escala: min(1, calc((100vw - 64px) / 1200px));
+}
+@media (max-width: 760px) {
+  .itg__palco {
+    --escala: calc((100vw - 32px) / 600px);
+  }
+  .itg__app {
+    left: var(--xm);
+    top: var(--ym);
+  }
+}
+
+/* ══════════ reveal (motion/revela.ts) ══════════ */
+.tem-pecas .ins-figura {
+  opacity: 0;
+  transform: translateY(32px) scale(0.98);
+}
+.tem-pecas .ins-figura.entrou {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s var(--ease),
+    transform 1.1s var(--ease);
+}
+
+/* ══════════ the cause (Ceru "pesquisa", motion/rasgo.ts) ══════════ */
+/* a night sky in pixel cells that tears open on the dawn; copy on the left, the two stories stacked in the middle,
+   the five movements on the right, each one lighting up when the tear reaches it */
+.ins-sec.rasgo {
+  padding: 32px 12px;
+}
+.rasgo__painel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: 28px;
+  padding: 32px 20px;
+  border-radius: 24px;
+  background: var(--teal-900);
+  box-shadow: 0 40px 80px -40px rgba(0, 13, 8, 0.8);
+}
+.rasgo__ceu {
+  --celula: 3;
+  --px-0: #f0f0e4;
+  --px-1: #c9e6d6;
+  --px-2: #3bd0a0;
+  --px-3: #2fa084;
+  --px-4: #1f6f5f;
+  --px-5: #143a31;
+  --px-6: #5f7f74;
+  --px-7: #0b2420;
+  --px-fundo: #143a31;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--teal-900) url("/institucional/ceu/ceu-poster.webp") center / cover;
+}
+.rasgo.is-gl .rasgo__ceu {
+  background-image: none;
+}
+.rasgo__gl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.rasgo__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ins .rasgo__texto h2 {
+  margin-bottom: 18px;
+  font-size: clamp(30px, 3vw, 46px);
+  text-shadow: 0 2px 24px rgba(7, 26, 22, 0.8);
+}
+.ins .rasgo__texto p {
+  color: var(--warm);
+  text-shadow: 0 1px 14px rgba(7, 26, 22, 0.9);
+}
+.ins .rasgo__texto .ins-forte {
+  margin: 8px 0 0;
+  color: var(--lime);
+}
+.rasgo__pilha {
+  display: grid;
+  gap: 12px;
+}
+.rasgo__card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  padding: 10px 16px 10px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(240, 240, 228, 0.16);
+  background: rgba(11, 36, 32, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 48px -28px rgba(0, 13, 8, 0.9);
+}
+.rasgo__img {
+  display: block;
+  min-height: 112px;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.rasgo__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rasgo__card > div,
+.rasgo__card > p {
+  align-self: center;
+  padding: 6px 0;
+}
+.ins .rasgo__card h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--warm);
+}
+.ins .rasgo__card p {
+  margin: 0;
+  max-width: none;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(240, 240, 228, 0.88);
+}
+.ins .rasgo__card p.causa__golpe {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--lime);
+}
+@media (max-width: 600px) {
+  .rasgo__card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px 10px 14px;
+  }
+  .rasgo__img {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .rasgo__card > div,
+  .rasgo__card > p {
+    padding: 4px 8px 0;
+  }
+}
+.rasgo__card--fim {
+  border-color: var(--warm);
+  background: var(--warm);
+}
+.ins .rasgo__card--fim p {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.rasgo__card--fim strong {
+  font-weight: 700;
+  color: var(--teal-900);
+}
+@media (min-width: 1024px) {
+  .ins-sec.rasgo {
+    padding: 48px clamp(20px, 3vw, 40px);
+  }
+  .rasgo__painel {
+    display: block;
+    height: min(860px, calc(100svh - 40px));
+    min-height: 680px;
+    padding: 0;
+  }
+  .rasgo__texto {
+    position: absolute;
+    left: clamp(28px, 3vw, 48px);
+    top: clamp(28px, 3vw, 48px);
+    bottom: clamp(28px, 3vw, 48px);
+    width: min(30%, 420px);
+  }
+  .ins .rasgo__texto .ins-forte {
+    margin-top: auto;
+  }
+  .rasgo__pilha {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(480px, 36%);
+    transform: translate(-46%, -50%);
+  }
+}
+
+/* ══════════ protocol (the name first, the five movements as a track, then the situation that becomes the example) ══════════ */
+.ins-sec.proto {
+  --miolo: max(20px, calc((100% - 1200px) / 2));
+  padding: 88px 0 72px;
+}
+.proto__cab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--miolo);
+  text-align: center;
+}
+.ins .proto__nome {
+  margin: 0 0 20px;
+  max-width: none;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(48px, 8.6vw, 148px);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: var(--white);
+}
+/* the name is a two-line lockup at every width, one word per line, never a word left alone by the wrap */
+.proto__nome span {
+  display: block;
+  color: var(--lime);
+}
+.ins .proto__cab h2 {
+  margin: 0 0 14px;
+  font-size: clamp(26px, 2.6vw, 38px);
+}
+.ins .proto__intro {
+  margin: 0 auto;
+  max-width: 40em;
+  font-size: 18px;
+  color: rgba(240, 240, 228, 0.86);
+}
+/* the five movements as a connected route: numbered stops on one line, the IA stop lit in lime */
+.proto__trilha {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 880px;
+  margin: 44px auto 0;
+  padding: 0;
+  list-style: none;
+}
+.proto__trilha li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  font: 500 14px/1.2 var(--f-mono);
+  color: var(--warm);
+}
+.proto__trilha li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: calc(50% + 32px);
+  right: calc(-50% + 32px);
+  height: 1px;
+  background: rgba(240, 240, 228, 0.32);
+}
+.proto__trilha li:nth-child(2)::before {
+  background: linear-gradient(90deg, rgba(240, 240, 228, 0.32), var(--lime));
+}
+.proto__trilha li.is-ia::before {
+  background: linear-gradient(90deg, var(--lime), rgba(240, 240, 228, 0.32));
+}
+.proto__trilha b {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 240, 228, 0.36);
+  background: rgba(11, 36, 32, 0.72);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--white);
+}
+.proto__trilha li.is-ia {
+  color: var(--lime);
+}
+.proto__trilha li.is-ia b {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 0 0 7px rgba(198, 255, 52, 0.16);
+}
+@media (max-width: 640px) {
+  .proto__trilha {
+    grid-template-columns: 1fr;
+    width: fit-content;
+    margin-top: 32px;
+  }
+  .proto__trilha li {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 16px;
+    font-size: 15px;
+  }
+  .proto__trilha li:last-child {
+    padding-bottom: 0;
+  }
+  .proto__trilha li:not(:last-child)::before {
+    top: 46px;
+    bottom: 0;
+    left: 22px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+  .proto__trilha li:nth-child(2)::before {
+    background: linear-gradient(180deg, rgba(240, 240, 228, 0.32), var(--lime));
+  }
+  .proto__trilha li.is-ia::before {
+    background: linear-gradient(180deg, var(--lime), rgba(240, 240, 228, 0.32));
+  }
+}
+
+.abas {
+  margin-top: 64px;
+  padding: 0 var(--miolo);
+}
+.abas__grade {
+  display: grid;
+  gap: 32px;
+}
+.abas__escolha {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.abas__escolha legend {
+  margin-bottom: 18px;
+  padding: 0;
+  max-width: 34em;
+  font-size: 17px;
+  line-height: 1.45;
+  color: rgba(240, 240, 228, 0.8);
+}
+.abas__escolha legend strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+/* the four situations as a 2 x 2 of cards: icon and label on top, the sentence the reader recognizes underneath */
+.abas__opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.aba {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 18px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(240, 240, 228, 0.16);
+  background: rgba(11, 36, 32, 0.7);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+.aba input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .aba:not(:has(input:checked)):hover {
+    border-color: rgba(240, 240, 228, 0.36);
+  }
+}
+.aba__cab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.aba__icone {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(59, 208, 160, 0.16);
+  color: var(--teal-300);
+}
+.aba__rotulo {
+  font: 500 13px/1 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(240, 240, 228, 0.78);
+}
+.aba__fala {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--warm);
+}
+.aba:has(input:checked) {
+  border-color: var(--warm);
+  background: var(--warm);
+}
+.aba:has(input:checked) .aba__icone {
+  background: var(--teal-900);
+  color: var(--lime);
+}
+.aba:has(input:checked) .aba__rotulo {
+  color: var(--teal-700);
+}
+.aba:has(input:checked) .aba__fala {
+  color: var(--ink);
+}
+.aba:has(input:focus-visible) {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.aba__tempo {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--teal-500);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.abas.is-girando .aba:has(input:checked) .aba__tempo {
+  animation: aba-tempo 6s linear forwards;
+}
+@keyframes aba-tempo {
+  to {
+    transform: scaleX(1);
+  }
+}
+.abas__visual {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--teal-700);
+  box-shadow: 0 40px 80px -40px rgba(0, 13, 8, 0.8);
+  display: grid;
+}
+.abas__fotos {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+.abas__fotos img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 1.2s var(--ease);
+}
+.abas__fotos [data-sit="1"] {
+  opacity: 1;
+  transform: none;
+}
+.ins[data-situacao="2"] .abas__fotos [data-sit="1"],
+.ins[data-situacao="3"] .abas__fotos [data-sit="1"],
+.ins[data-situacao="4"] .abas__fotos [data-sit="1"] {
+  opacity: 0;
+  transform: scale(1.04);
+}
+.ins[data-situacao="2"] .abas__fotos [data-sit="2"],
+.ins[data-situacao="3"] .abas__fotos [data-sit="3"],
+.ins[data-situacao="4"] .abas__fotos [data-sit="4"] {
+  opacity: 1;
+  transform: none;
+}
+.abas__cartao {
+  padding: 18px 22px 22px;
+  border-top: 1px solid rgba(240, 240, 228, 0.16);
+  background: rgba(11, 36, 32, 0.92);
+}
+.ins .abas__cartao-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 0 10px;
+  max-width: none;
+  font-size: 13px;
+  color: rgba(240, 240, 228, 0.78);
+}
+.abas__cartao-topo span:first-child {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.abas__cartao .ins-tela {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+@media (min-width: 1024px) {
+  .ins-sec.proto {
+    padding: 120px 0 96px;
+  }
+  .abas {
+    margin-top: 88px;
+  }
+  .abas__grade {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 48px;
+    align-items: center;
+  }
+}
+@media (max-width: 600px) {
+  .abas__opcoes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ══════════ movements 1 and 2 (Ceru "como"): a light v2 panel, the two steps aligned row by row ══════════ */
+.ins-sec.passos-sec {
+  padding: 32px 12px;
+}
+.passos {
+  display: grid;
+  gap: 48px;
+  margin: 0 auto;
+  max-width: 1280px;
+  padding: 28px 20px 36px;
+  list-style: none;
+  border-radius: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 40px 80px -48px rgba(0, 13, 8, 0.8);
+}
+.passo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 24px;
+  border-top: 1px solid rgba(12, 12, 10, 0.12);
+}
+/* the wire draws itself over each step when it reaches the screen */
+.passo::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--teal-500);
+  transform-origin: left;
+}
+.tem-pecas .passo::before {
+  transform: scaleX(0);
+  transition: transform 1.2s var(--ease);
+}
+.tem-pecas .passo.entrou::before {
+  transform: scaleX(1);
+}
+.passo__img {
+  margin: 0 0 22px;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.passo__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.passo__cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.passo__icone {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--teal-900);
+  color: var(--lime);
+}
+.passo__num {
+  font: 500 13px/1 var(--f-mono);
+  color: var(--teal-700);
+}
+.ins .passo h3 {
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+.ins .passo .ins-mov-n {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--teal-700);
+}
+.ins .passo .ins-mov-t {
+  font-size: clamp(24px, 2.2vw, 32px);
+  color: var(--ink);
+}
+.ins .passo p {
+  color: rgba(12, 12, 10, 0.78);
+  text-shadow: none;
+}
+.ins .passo .ins-tela {
+  margin-top: 20px;
+  border-color: rgba(31, 111, 95, 0.24);
+  background: var(--white, #fff);
+}
+.ins .passo .ins-tela p {
+  color: var(--ink);
+}
+@media (min-width: 1024px) {
+  .ins-sec.passos-sec {
+    padding: 48px clamp(20px, 3vw, 40px);
+  }
+  /* both steps share the same rows, so picture, title, copy and example screen line up and end at the same height */
+  .passos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(6, auto);
+    column-gap: clamp(32px, 4vw, 64px);
+    row-gap: 0;
+    padding: clamp(40px, 4vw, 64px);
+  }
+  .passo {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+  }
+  .ins .passo .ins-tela {
+    align-self: stretch;
+  }
+}
+
+/* ══════════ closing (Colina "rodape") ══════════
+   The landscape in full daylight closes the night-to-day story. The copy sits on the calm sky, a glass panel carries
+   the links and the giant Infuser mark, and the front hill hides the foot of the mark. Landscape: Codex. */
+.fim {
+  position: relative;
+  z-index: 1;
+  display: block;
+  min-height: max(100svh, 860px);
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink);
+  background: #dceee6;
+}
+.ins.is-js .fim {
+  background: #dceee6;
+}
+.fim__ceu {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.fim__ceu img {
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.fim__copy {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 9vh) 20px 0;
+  text-align: center;
+}
+.ins .fim__pergunta {
+  font-family: var(--f-display);
+  font-weight: 650;
+  font-size: clamp(36px, 4.6vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--teal-900);
+  text-wrap: balance;
+}
+.ins .fim p.fim__texto {
+  max-width: 52ch;
+  margin: 20px auto 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: rgba(12, 12, 10, 0.78);
+}
+.ins .fim p.fim__titulo {
+  margin: 26px 0 0;
+  color: var(--ink);
+}
+.fim__cta {
+  margin-top: 30px;
+}
+.fim__painel {
+  position: absolute;
+  z-index: 1;
+  left: clamp(16px, 2.8vw, 48px);
+  right: clamp(16px, 2.8vw, 48px);
+  top: 58%;
+  bottom: 0;
+  padding: 24px clamp(24px, 3vw, 44px);
+  border: 1px solid rgba(251, 252, 250, 0.55);
+  border-bottom: 0;
+  border-radius: 32px 32px 0 0;
+  overflow: hidden;
+  color: var(--white);
+  background: rgba(20, 58, 49, 0.16);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(251, 252, 250, 0.4);
+}
+.fim__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 30px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.fim__links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  text-shadow: 0 1px 12px rgba(7, 26, 22, 0.45);
+}
+.fim__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease);
+}
+.fim__links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+/* the mark: the Infuser logo as a giant mask, its foot behind the front hill */
+.fim__marca {
+  position: absolute;
+  left: 50%;
+  top: 66px;
+  width: 88vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.fim__marca i {
+  display: block;
+  width: 100%;
+  aspect-ratio: 104 / 22;
+  background: rgba(251, 252, 250, 0.94);
+  -webkit-mask: url("/institucional/logo.svg") no-repeat center / contain;
+  mask: url("/institucional/logo.svg") no-repeat center / contain;
+}
+.fim__frente {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: calc(-9vw - 2px);
+  pointer-events: none;
+}
+.fim__frente img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fim__topo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+.ins .fim p.fim__legal {
+  margin: 0;
+  max-width: none;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: rgba(251, 252, 250, 0.92);
+  text-shadow: 0 1px 12px rgba(7, 26, 22, 0.6);
+}
+/* arrival: the copy rises line by line and the mark climbs from behind the hill (only with the pieces running) */
+.tem-pecas .fim [data-fim],
+.tem-pecas .fim__marca i {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.tem-pecas .fim__marca i {
+  transform: translateY(38%);
+}
+.tem-pecas .fim.entrou [data-fim],
+.tem-pecas .fim.entrou .fim__marca i {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.9s var(--ease),
+    transform 1.1s var(--ease);
+}
+.tem-pecas .fim.entrou [data-fim]:nth-child(2) {
+  transition-delay: 0.08s;
+}
+.tem-pecas .fim.entrou [data-fim]:nth-child(3) {
+  transition-delay: 0.16s;
+}
+.tem-pecas .fim.entrou [data-fim]:nth-child(4) {
+  transition-delay: 0.24s;
+}
+.tem-pecas .fim.entrou .fim__marca i {
+  transition-delay: 0.3s;
+  transition-duration: 1.2s, 1.6s;
+}
+@media (max-width: 760px) {
+  .fim {
+    min-height: 860px;
+  }
+  .fim__copy {
+    padding-top: 108px;
+  }
+  .ins .fim p.fim__texto {
+    font-size: 16px;
+  }
+  .fim__painel {
+    left: 10px;
+    right: 10px;
+    top: 64%;
+    padding: 14px 18px;
+    border-radius: 24px 24px 0 0;
+  }
+  .fim__links {
+    gap: 0 20px;
+    font-size: 14.5px;
+  }
+  .fim__marca {
+    top: 104px;
+    width: 92vw;
+  }
+  .fim__frente img {
+    width: 180%;
+    max-width: none;
+    margin-left: -40%;
+  }
+  .ins .fim p.fim__legal {
+    font-size: 11px;
+  }
+}
+
+/* ══════════ example screens as app windows (ProfitizeBuild "Relevo", adapted) ══════════
+   Movements 1, 2 and 3: the example sentence sits in a product window with a bar (Infuser mark, movement, chosen
+   situation). The stage is in perspective and the window leans under the mouse (motion/inclina.ts, transform only). */
+.tela-palco {
+  perspective: 1400px;
+}
+.tela-inclina {
+  transform: rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+  transition: transform 0.3s var(--ease);
+}
+.ins .ins-tela--janela {
+  position: relative;
+  display: block;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(31, 111, 95, 0.22);
+  background: var(--white);
+  box-shadow: 0 30px 60px -34px rgba(20, 58, 49, 0.45);
+}
+/* a soft cold light from the top left corner, still */
+.ins-tela--janela::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at 18% 0%, rgba(31, 111, 95, 0.07), transparent 62%);
+}
+.tela__barra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(31, 111, 95, 0.14);
+  background: rgba(31, 111, 95, 0.04);
+  font: 500 13px/1 var(--f-mono);
+  color: var(--ink);
+}
+.tela__marca {
+  flex: none;
+  width: 22px;
+  height: auto;
+}
+.tela__marca--lime {
+  display: none;
+}
+.tela__nome {
+  letter-spacing: 0.02em;
+}
+.tela__sit {
+  margin-left: auto;
+}
+.tela__sit span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(31, 111, 95, 0.1);
+  color: var(--teal-700);
+}
+.ins .ins-tela--janela .tela__sit [data-sit] {
+  display: none;
+}
+.ins .ins-tela--janela .tela__sit [data-sit="1"],
+.ins[data-situacao="2"] .ins-tela--janela .tela__sit [data-sit="2"],
+.ins[data-situacao="3"] .ins-tela--janela .tela__sit [data-sit="3"],
+.ins[data-situacao="4"] .ins-tela--janela .tela__sit [data-sit="4"] {
+  display: inline-block;
+}
+.ins:is([data-situacao="2"], [data-situacao="3"], [data-situacao="4"]) .ins-tela--janela .tela__sit [data-sit="1"] {
+  display: none;
+}
+.tela__corpo {
+  position: relative;
+  padding: 22px 24px 26px 28px;
+}
+.tela__corpo::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 28px;
+  left: 16px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--lime);
+}
+.ins .ins-tela--janela .tela__corpo p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+/* movement 3 is on the aurora: the window turns dark glass and the mark goes lime */
+.ins .enx .ins-tela--janela {
+  border-color: rgba(240, 240, 228, 0.18);
+  background: rgba(11, 36, 32, 0.78);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: 0 40px 90px -36px rgba(0, 13, 8, 0.85);
+}
+.enx .ins-tela--janela::after {
+  background: radial-gradient(520px circle at 18% 0%, rgba(198, 255, 52, 0.08), transparent 62%);
+}
+.enx .tela__barra {
+  border-bottom-color: rgba(240, 240, 228, 0.12);
+  background: rgba(240, 240, 228, 0.04);
+  color: var(--warm);
+}
+.enx .tela__marca--lime {
+  display: block;
+}
+.enx .tela__marca--teal {
+  display: none;
+}
+.enx .tela__sit span {
+  background: rgba(198, 255, 52, 0.14);
+  color: var(--lime);
+}
+.ins .enx .ins-tela--janela .tela__corpo p {
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 1.45;
+  color: var(--white);
+}
+@media (min-width: 1024px) {
+  .enx .tela__corpo {
+    padding: 36px 40px 40px 48px;
+  }
+  .enx .tela__corpo::before {
+    top: 40px;
+    bottom: 44px;
+    left: 26px;
+  }
+  .enx .ins-tela--janela {
+    min-height: 0;
+  }
+}
+@media (max-width: 380px) {
+  .tela__barra {
+    flex-wrap: wrap;
+  }
+}
+/* in the two steps the window fills its row, so both end at the same height */
+.passo .tela-palco,
+.passo .tela-inclina {
+  display: grid;
+}
+
+/* wide screens: the closing copy gets room, so each line holds a whole thought */
+@media (min-width: 1280px) {
+  .fim__copy {
+    max-width: 1080px;
+  }
+}
+
+/* ══════════ movement 3: the three ways the AI enters a process ══════════
+   One card per use (automation executes, agent prepares, assistant answers), in the dark glass of the movement 3
+   window. The swarm builds them: the card is a block dragged into place, then its name and sentence are written. */
+.ins .usos {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.uso {
+  position: relative;
+  color: var(--warm);
+}
+/* HoloCard (Profitize): the wrapper gives the perspective, the card tilts, the glare rides on top */
+.uso .hc {
+  position: relative;
+}
+.uso .hc__shadow {
+  position: absolute;
+  right: 10%;
+  bottom: -18px;
+  left: 10%;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 13, 8, 0.7), transparent 70%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.uso__cartao {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(240, 240, 228, 0.16);
+  border-radius: 16px;
+  background: rgba(11, 36, 32, 0.78);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 240, 228, 0.08),
+    0 30px 70px -40px rgba(0, 13, 8, 0.85);
+  transform-style: preserve-3d;
+  transition:
+    background-color 0.5s var(--ease),
+    border-color 0.5s var(--ease);
+}
+.uso .hc__body {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  padding: 12px 24px 12px 12px;
+}
+.uso__foto {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  background: #0b2a23;
+}
+.uso__foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 50%;
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.5s var(--ease);
+}
+.uso .hc__luz {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.uso .hc__glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(240, 240, 228, 0.22), rgba(198, 255, 52, 0.06) 55%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.ins .uso__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 0 6px;
+}
+.uso__topo strong {
+  font-family: var(--f-display);
+  font-weight: 650;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+.uso__verbo {
+  padding: 2px 10px;
+  border: 1px solid rgba(198, 255, 52, 0.45);
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--lime);
+}
+.ins .uso__texto {
+  max-width: none;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(240, 240, 228, 0.86);
+}
+/* while the swarm builds, the card is only its outline: glass and photo wait for it to be ready */
+.enx.monta .uso:not(.c-pronta) .uso__cartao {
+  background-color: transparent;
+  border-color: rgba(198, 255, 52, 0.35);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.enx.monta .uso:not(.c-pronta) .uso__foto img {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .enx.pronta .uso:hover .uso__foto img,
+  .ins:not(.is-js) .uso:hover .uso__foto img {
+    transform: scale(1.07);
+  }
+  .enx.pronta .uso:hover .uso__cartao,
+  .ins:not(.is-js) .uso:hover .uso__cartao {
+    border-color: rgba(198, 255, 52, 0.4);
+  }
+}
+@media (max-width: 640px) {
+  .uso .hc__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 10px 10px 18px;
+  }
+  .uso__foto {
+    aspect-ratio: 16 / 9;
+  }
+  .uso__corpo {
+    padding: 0 8px;
+  }
+  .uso__topo strong {
+    font-size: 20px;
+  }
+  .ins .uso__texto {
+    font-size: 15.5px;
+  }
+}
+
+/* ══════════ movement 5 steps (Colina "como funciona", motion/integracoes.ts) ══════════
+   The copy on the left, the step control and its changing line on the right; the pill slides (transform), the lime
+   bar inside it is the clock of each step, and the card lights only the systems of the situation on. */
+.conecta__topo {
+  display: grid;
+  gap: 28px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.giro {
+  display: grid;
+  gap: 18px;
+  align-content: end;
+  width: min(560px, 100%);
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding-inline: 20px;
+}
+.giro__controle {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(11, 36, 32, 0.06);
+  box-shadow:
+    inset 0 0 0 1px rgba(11, 36, 32, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.giro__pilula {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / 4);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow: 0 10px 24px -12px rgba(0, 13, 8, 0.6);
+  transform: translateX(calc(var(--i, 0) * 100%));
+  transition: transform 0.75s var(--ease);
+}
+.giro__pilula i {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: opacity 0.3s var(--ease);
+}
+.giro-parado .giro__pilula i {
+  opacity: 0;
+}
+.giro__botao {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 10px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: rgba(11, 36, 32, 0.74);
+  font: 600 14px / 1.2 var(--f-corpo);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.4s var(--ease);
+}
+.giro__botao[aria-pressed="true"] {
+  color: var(--warm);
+}
+.giro__botao:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .giro__botao[aria-pressed="false"]:hover {
+    color: var(--ink);
+  }
+}
+.giro__frases {
+  display: grid;
+}
+.giro__frase {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--ink);
+  font: 500 clamp(17px, 1.6vw, 20px) / 1.45 var(--f-corpo);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.6s var(--ease);
+}
+.giro__frase[aria-hidden="false"] {
+  opacity: 1;
+  transform: none;
+}
+.itg__app {
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    opacity 0.5s var(--ease);
+}
+.itg__app.fora {
+  opacity: 0.3;
+  transform: scale(0.9);
+}
+.itg__fios path {
+  transition:
+    stroke 0.5s var(--ease),
+    opacity 0.5s var(--ease);
+}
+.itg__fios path.fora {
+  opacity: 0.2;
+}
+@media (min-width: 1024px) {
+  .conecta__topo {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(40px, 5vw, 72px);
+    padding-inline: clamp(32px, 5vw, 80px);
+    box-sizing: border-box;
+  }
+  .ins-mov--conecta .conecta__topo .conecta__texto {
+    max-width: 600px;
+    margin: 0;
+    text-align: left;
+  }
+  .ins-mov--conecta .conecta__topo .conecta__texto p {
+    margin-inline: 0;
+  }
+  .giro {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .giro__frase {
+    min-height: 2.9em;
+    text-align: left;
+  }
+}
+@media (max-width: 420px) {
+  .giro__botao {
+    font-size: 12.5px;
+    padding-inline: 2px;
+  }
+}
+
+/* ══════════ "Antes de valer": the comparator (Kenji "processo", motion/compara.ts) ══════════
+   --p (0 to 100) is the handle's place. The old picture's frame slides left and the picture inside it slides right by
+   the same amount, so the cut moves while the desk stays put: transform only. */
+.cmp__quadro {
+  --p: 50;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  box-shadow: 0 30px 60px -30px rgba(0, 13, 8, 0.6);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ins .cmp .cmp__quadro img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+.cmp__antes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translateX(calc((var(--p) - 100) * 1%));
+}
+.ins .cmp .cmp__antes img {
+  transform: translateX(calc((100 - var(--p)) * 1%));
+}
+.cmp__trilho {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateX(calc((var(--p) - 50) * 1%));
+}
+.cmp__alca {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 44px;
+  margin-left: -22px;
+  outline: none;
+  pointer-events: auto;
+}
+.cmp__alca::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--lime);
+  box-shadow: 0 0 0 1px rgba(11, 36, 32, 0.22);
+}
+.cmp__bola {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 8px 22px -10px rgba(0, 13, 8, 0.55);
+  transition: transform 0.35s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cmp__quadro:hover .cmp__bola {
+    transform: scale(1.08);
+  }
+}
+.cmp__quadro.is-arrasto .cmp__bola {
+  transform: scale(0.94);
+}
+.cmp__alca:focus-visible .cmp__bola {
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 5px var(--ink);
+}
+.cmp__legenda {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  color: rgba(11, 36, 32, 0.72);
+  font: 500 13px / 1.2 var(--f-mono);
+  letter-spacing: 0.04em;
+}
+
+/* ══ Casos, from the ProfitizeBuild "Margem" index: typographic rows, the accent floods the row edge to edge ══ */
+#casos,
+#duvidas {
+  scroll-margin-top: 24px;
+}
+.indice__miolo,
+.duvidas__miolo {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.indice__topo {
+  margin-bottom: 36px;
+}
+.ins .indice__titulo {
+  margin-bottom: 16px;
+  font-size: clamp(38px, 5.4vw, 84px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.indice__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(12, 12, 10, 0.16);
+}
+.indice__lista > li {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 1px solid rgba(12, 12, 10, 0.16);
+}
+.ins .linha {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 28px;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 18px 0;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+}
+.linha::-webkit-details-marker {
+  display: none;
+}
+/* the accent wash: a fixed block that only scales, edge to edge of the page */
+.linha::before {
+  content: "";
+  position: absolute;
+  inset: -1px -100vw;
+  z-index: -1;
+  background: var(--lime);
+  transform: scaleY(0);
+  transition: transform 0.35s var(--ease);
+}
+.linha:focus-visible::before {
+  transform: scaleY(1);
+}
+@media (hover: hover) {
+  .linha:hover::before {
+    transform: scaleY(1);
+  }
+}
+.ins .linha:focus-visible {
+  outline: none;
+}
+.linha__area {
+  grid-column: 1;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--teal-700);
+}
+.linha__segmento {
+  grid-column: 1;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(22px, 2.6vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.linha__resumo {
+  grid-column: 1;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(12, 12, 10, 0.72);
+}
+.linha__seta,
+.linha__abre {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  justify-self: end;
+  transition: transform 0.35s var(--ease);
+}
+.linha__abre {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(12, 12, 10, 0.3);
+}
+@media (hover: hover) {
+  .linha:hover .linha__seta {
+    transform: translate(3px, -3px);
+  }
+}
+.caso[open] .linha__abre {
+  transform: rotate(45deg);
+}
+.indice__conta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 18px 0 0 !important;
+  max-width: none !important;
+  font-family: var(--f-mono);
+  font-size: 13px;
+}
+.indice__todos {
+  font-family: var(--f-corpo);
+  font-size: 16px;
+}
+.indice__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.indice__pilula {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(12, 12, 10, 0.25);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 15px/1 var(--f-corpo);
+  cursor: pointer;
+  transition: transform 180ms var(--ease);
+}
+.indice__pilula[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.indice__pilula:active {
+  transform: scale(0.97);
+}
+.indice__pilula:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.caso__entregas {
+  margin: 0;
+  padding: 4px 0 26px;
+  max-width: 70ch;
+}
+/* numbered in reading order, so the reader knows where the list starts and ends */
+.caso__entregas {
+  list-style: none;
+  counter-reset: entrega;
+}
+.ins .caso__entregas li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  align-items: baseline;
+  margin-bottom: 10px;
+  color: rgba(12, 12, 10, 0.84);
+  counter-increment: entrega;
+}
+.caso__entregas li::before {
+  content: counter(entrega, decimal-leading-zero);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--teal-500);
+}
+.caso[open] .caso__entregas {
+  animation: ins-entra 0.5s var(--ease);
+}
+@keyframes ins-entra {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* cases page: night header, day list, the page ends at the footer */
+.casos-cab {
+  padding: 120px 0 40px;
+}
+.ins--casos h1 {
+  max-width: 18ch;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 1024px) {
+  .indice__miolo,
+  .duvidas__miolo {
+    padding: 0 clamp(32px, 5vw, 80px);
+  }
+  #casos,
+  #duvidas {
+    scroll-margin-top: var(--nav-h);
+  }
+  .ins .linha {
+    /* fixed tracks: every row is its own grid, so a content-sized column would start each segment at a different x */
+    grid-template-columns: 208px minmax(0, 1.5fr) minmax(0, 1fr) 28px;
+    gap: 20px;
+    min-height: clamp(72px, 6vw, 92px);
+    padding: 12px 0;
+  }
+  .linha__area,
+  .linha__segmento,
+  .linha__resumo {
+    grid-column: auto;
+  }
+  .linha__seta,
+  .linha__abre {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .caso__entregas {
+    margin-left: calc(17% + 24px);
+  }
+  .casos-cab {
+    padding: 140px 0 56px;
+  }
+}
+
+/* ══ Dúvidas, from the ProfitizeBuild "Tona" template: title pinned left, accordion right, one open at a time ══ */
+.duvidas__cab {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin-bottom: 28px;
+}
+.duvidas__cab h2 {
+  margin-bottom: 12px !important;
+}
+.duvida {
+  border-top: 1px solid rgba(12, 12, 10, 0.16);
+}
+.duvida:last-child {
+  border-bottom: 1px solid rgba(12, 12, 10, 0.16);
+}
+.duvida__p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 18px 0;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+.duvida__p::-webkit-details-marker {
+  display: none;
+}
+.duvida__p:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.duvida__mais {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(12, 12, 10, 0.25);
+  transition: transform 0.35s var(--ease);
+}
+.duvida[open] .duvida__mais {
+  transform: rotate(45deg);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--lime);
+}
+.ins .duvida__r {
+  margin: 0;
+  padding: 0 8px 22px 0;
+  max-width: 62ch;
+}
+.duvida[open] .duvida__r {
+  animation: ins-entra 0.5s var(--ease);
+}
+@media (hover: hover) {
+  .duvida__p:hover .duvida__mais {
+    transform: rotate(90deg);
+  }
+  .duvida[open] .duvida__p:hover .duvida__mais {
+    transform: rotate(45deg);
+  }
+}
+@media (min-width: 1024px) {
+  .duvidas__miolo {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 5vw, 80px);
+    align-items: start;
+  }
+  .duvidas__cab {
+    position: sticky;
+    top: calc(var(--nav-h) + 40px);
+    margin: 0;
+  }
+  .duvida__p {
+    font-size: 21px;
+    padding: 22px 0;
+  }
+  .ins .duvida__r {
+    padding-right: 56px;
+  }
+}
+
+/* ══ case flowchart (rounds 24 and 25): numbered short cards, the AI lane on top, curved connectors measured in the
+   browser. A card leans under the mouse like the movement windows (motion/inclina.ts) and turns over on click to show
+   the detail of the step; opening a case draws the flow with cursors (motion/desenhaFluxo.ts). ══ */
+.caso__corpo {
+  padding: 4px 0 32px;
+}
+.caso[open] .caso__corpo {
+  animation: ins-entra 0.5s var(--ease);
+}
+.caso__corpo .caso__entregas {
+  padding-bottom: 22px;
+}
+.fluxo {
+  position: relative;
+}
+.fluxo__trilho {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fluxo__raia {
+  display: none;
+}
+.ins .fluxo__passo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 84%;
+  margin: 0;
+}
+.fluxo__passo--ia {
+  justify-self: end;
+}
+/* the card: stage in perspective (lean), inner wrapper turns (flip), two faces stacked in one cell */
+.ins .fluxo__palco {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  perspective: 1100px;
+  -webkit-tap-highlight-color: transparent;
+}
+.fluxo__palco:focus-visible {
+  outline: none;
+}
+.fluxo__inclina {
+  display: grid;
+  transform: rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.3s var(--ease);
+}
+.fluxo__vira {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--ease-spring);
+}
+.is-virado .fluxo__vira {
+  transform: rotateY(180deg);
+}
+.fluxo__face {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+  padding: 14px 16px 16px;
+  border: 1px solid rgba(12, 12, 10, 0.12);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 14px 28px -18px rgba(20, 58, 49, 0.45);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.fluxo__face--verso {
+  transform: rotateY(180deg);
+  border-color: rgba(31, 111, 95, 0.3);
+  background: var(--paper);
+}
+.fluxo__palco:focus-visible .fluxo__face {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.fluxo__passo--ia .fluxo__face--frente {
+  border-color: var(--teal-900);
+  background: var(--teal-900);
+  box-shadow:
+    inset 0 1px 0 rgba(198, 255, 52, 0.18),
+    0 16px 30px -16px rgba(20, 58, 49, 0.7);
+}
+.fluxo__passo--ia .fluxo__face--verso {
+  border-color: var(--teal-700);
+  background: var(--teal-700);
+}
+.fluxo__passo--entrada .fluxo__face--frente {
+  background: var(--warm);
+}
+.fluxo__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--teal-700);
+}
+.fluxo__titulo {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.fluxo__detalhe {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(12, 12, 10, 0.84);
+}
+/* the hint that the card turns over: a small mono line at the foot of each face */
+.fluxo__dica {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--teal-700);
+}
+.fluxo__dica svg {
+  transition: transform 0.4s var(--ease);
+}
+.fluxo__passo--ia .fluxo__tag,
+.fluxo__passo--ia .fluxo__dica {
+  color: var(--lime);
+}
+.fluxo__passo--ia .fluxo__titulo,
+.fluxo__passo--ia .fluxo__detalhe {
+  color: var(--white);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fluxo__palco:hover .fluxo__dica svg {
+    transform: rotate(180deg);
+  }
+}
+.fluxo__linhas {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.fluxo__linhas path {
+  fill: none;
+  stroke: var(--teal-500);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+.fluxo__linhas marker circle {
+  fill: var(--teal-500);
+}
+.fluxo__agentes {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fluxo__inclina,
+  .fluxo__vira {
+    transition: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .caso__corpo {
+    padding: 8px 0 40px;
+  }
+  .caso__corpo .caso__entregas {
+    columns: 2;
+    column-gap: 48px;
+    max-width: none;
+    margin-right: 52px;
+  }
+  .caso__corpo .caso__entregas li {
+    break-inside: avoid;
+  }
+  .fluxo__trilho {
+    /* the first track is empty: the lane label sits on top of its band, so the cards get the whole width */
+    grid-template-columns: 0 repeat(var(--n), minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    row-gap: 18px;
+  }
+  /* the lanes: a tinted band per row, its label in the first column */
+  .fluxo__raia {
+    display: flex;
+    align-items: center;
+    grid-column: 1 / -1;
+    align-items: flex-start;
+    min-height: 140px;
+    padding: 14px 0 0 16px;
+    border-radius: 22px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    color: var(--teal-700);
+  }
+  .fluxo__raia span {
+    white-space: nowrap;
+  }
+  .fluxo__raia--ia {
+    grid-row: 1;
+    background: rgba(198, 255, 52, 0.22);
+  }
+  .fluxo__raia--equipe {
+    grid-row: 2;
+    border: 1px dashed rgba(20, 58, 49, 0.22);
+  }
+  .ins .fluxo__passo {
+    grid-column: var(--col);
+    grid-row: 2;
+    align-self: center;
+    width: auto;
+    min-width: 0;
+    margin: 42px 0 16px;
+  }
+  .fluxo__face {
+    min-height: 112px;
+  }
+  .fluxo__passo--ia {
+    justify-self: stretch;
+  }
+  .ins .fluxo__passo--ia {
+    grid-row: 1;
+  }
+}
+
+/* ══ cases header (round 27), from the ProfitizeBuild "Esteira" component: the eleven cases on two rows that slide in
+   opposite directions with the scroll (motion/esteira.ts). Adapted to the night colour: glass cards, lime action,
+   each card the whole link to its case, the case flow in miniature with the AI steps in lime. ══ */
+.esteira {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 44px 0 8px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.esteira__row {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  will-change: transform;
+}
+.ins .esteira-card {
+  flex: none;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  height: 232px;
+  padding: 22px 24px;
+  /* glass, the same recipe as the footer panel (.fim__painel) */
+  border: 1px solid rgba(251, 252, 250, 0.4);
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(10, 34, 29, 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(251, 252, 250, 0.4);
+  color: var(--white);
+  text-decoration: none;
+  transition:
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ins .esteira-card:hover {
+    border-color: rgba(198, 255, 52, 0.7);
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 rgba(251, 252, 250, 0.5),
+      0 14px 34px rgba(5, 20, 16, 0.4);
+  }
+}
+.ins .esteira-card:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.esteira-kicker {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #6be3bc;
+}
+.esteira-title {
+  margin-top: 10px;
+  font-family: var(--f-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--white);
+}
+.esteira-body {
+  display: -webkit-box;
+  margin-top: 10px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(251, 252, 250, 0.9);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.esteira-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+/* the case flow in miniature (round 29): one chip per step with the icon of its type, joined by a thin line,
+   lime where the AI acts; on hover the chips rise one after the other, as the flow being walked */
+.esteira-mini {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.esteira-mini::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(251, 252, 250, 0.35), rgba(198, 255, 52, 0.55), rgba(251, 252, 250, 0.35));
+}
+.esteira-etapa {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1px solid rgba(251, 252, 250, 0.32);
+  background: rgba(12, 38, 32, 0.9);
+  color: var(--warm);
+  transition: transform 0.35s var(--ease-spring);
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+.esteira-etapa--ia {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(198, 255, 52, 0.18);
+}
+.esteira-etapa--equipe {
+  color: var(--teal-300);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ins .esteira-card:hover .esteira-etapa {
+    transform: translateY(-3px);
+  }
+}
+.esteira-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .esteira {
+    gap: 12px;
+    padding-top: 32px;
+  }
+  .esteira__row {
+    gap: 12px;
+  }
+  .ins .esteira-card {
+    width: 280px;
+    height: 208px;
+    padding: 18px 20px;
+  }
+  .esteira-title {
+    font-size: 18px;
+  }
+  .esteira-mini {
+    gap: 5px;
+  }
+  .esteira-etapa {
+    width: 19px;
+    height: 19px;
+    border-radius: 6px;
+  }
+}
+
+/* ══ cases header landscape (round 28): the movement 4 dawn in two layers, sky and mountains behind the conveyor and
+   the canopy in front, so the lower row of cards passes behind the trees. The foot fades into the paper of the list. ══ */
+.casos-cab {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: clamp(150px, 15vw, 240px) !important;
+}
+.casos-cab > .indice__miolo {
+  position: relative;
+  z-index: 1;
+}
+.casos-cab .esteira {
+  z-index: 2;
+}
+.cab__camada {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+.cab__fundo {
+  z-index: 0;
+}
+.cab__copa {
+  z-index: 3;
+}
+.cab__palco {
+  position: relative;
+  left: 50%;
+  width: max(100%, 1100px);
+  aspect-ratio: 1672 / 941;
+  transform: translateX(-50%);
+}
+.cab__paisagem {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 26%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 26%);
+}
+.cab__copa-img {
+  position: absolute;
+  left: 0;
+  top: 54.84%;
+  width: 100%;
+  height: 45.16%;
+}
+.casos-cab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 4;
+  height: 90px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(238, 244, 239, 0) 0%, rgba(238, 244, 239, 0.7) 55%, var(--paper) 100%);
+}
+
+/* cases header: title and line centered over the landscape (round 28) */
+.casos-cab > .indice__miolo {
+  text-align: center;
+}
+.casos-cab > .indice__miolo > * {
+  margin-inline: auto;
+}
+
+/* ══ "O que você recebe" (round 28): a glass pass that tilts under the pointer (HoloCard, as in movement 3).
+   Dark over teal and night, paper glass over the day sections. ══ */
+.recebe {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  margin: 28px 0 8px;
+}
+.am__texto .recebe {
+  margin-inline: auto;
+}
+.recebe .hc__shadow {
+  position: absolute;
+  right: 12%;
+  bottom: -16px;
+  left: 12%;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 13, 8, 0.55), transparent 70%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.recebe__cartao {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  touch-action: pan-y;
+}
+.recebe--escuro .recebe__cartao {
+  border: 1px solid rgba(251, 252, 250, 0.4);
+  background: rgba(20, 58, 49, 0.22);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 252, 250, 0.4),
+    0 30px 70px -40px rgba(0, 13, 8, 0.85);
+  color: var(--white);
+}
+.recebe--claro .recebe__cartao {
+  border: 1px solid rgba(20, 58, 49, 0.16);
+  background: rgba(251, 252, 250, 0.74);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 26px 60px -38px rgba(20, 58, 49, 0.5);
+  color: var(--ink);
+}
+.recebe .hc__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 20px 24px 20px 20px;
+  text-align: left;
+}
+.recebe__selo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 0 0 6px rgba(198, 255, 52, 0.16);
+}
+.ins .recebe__texto {
+  max-width: none;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  text-shadow: none;
+}
+.recebe__texto strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.recebe--escuro .recebe__texto strong {
+  color: var(--teal-300);
+}
+.recebe--claro .recebe__texto strong {
+  color: var(--teal-700);
+}
+.recebe .hc__luz {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.recebe .hc__glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(240, 240, 228, 0.3), rgba(198, 255, 52, 0.1) 55%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.recebe--claro .hc__glare {
+  background: radial-gradient(closest-side, rgba(198, 255, 52, 0.4), rgba(198, 255, 52, 0.12) 55%, transparent);
+  mix-blend-mode: multiply;
+}
+@media (max-width: 600px) {
+  .recebe .hc__body {
+    gap: 14px;
+    padding: 16px 18px 16px 16px;
+  }
+  .recebe__selo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .ins .recebe__texto {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .recebe--escuro .recebe__cartao {
+    background: #143a31;
+  }
+  .recebe--claro .recebe__cartao {
+    background: var(--white);
+  }
+}
+
+/* no widows (round 28, Yan's rule): every line of text balances, so no block ends on a short last line.
+   Inherited by everything under .ins; white-space: nowrap still wins where a label must stay on one line. */
+.ins,
+.ins :is(h1, h2, h3, h4, p, li, span, strong, a, dt, dd, summary, figcaption, blockquote) {
+  text-wrap: balance;
+}
+
+/* round 29: legibility over the bright dawn sky, a darker band behind the title and the line, and the canopy
+   lowered so the lower row of cards shows most of itself above the trees */
+.casos-cab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, var(--teal-900) 0%, rgba(20, 58, 49, 0.75) 14%, rgba(20, 58, 49, 0) 34%);
+  pointer-events: none;
+}
+/* a soft dark halo right behind the title and the line, so the bright horizon never washes the text */
+.casos-cab > .indice__miolo::before {
+  content: "";
+  position: absolute;
+  inset: -40px -12% -50px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(12, 38, 32, 0.78), rgba(12, 38, 32, 0.45) 60%, rgba(12, 38, 32, 0));
+  pointer-events: none;
+}
+.casos-cab .cab__fundo {
+  z-index: -1;
+}
+.casos-cab h1,
+.casos-cab .indice__miolo p {
+  text-shadow: 0 2px 24px rgba(5, 20, 16, 0.55);
+}
+.casos-cab .indice__miolo p {
+  color: var(--warm);
+  opacity: 1;
+}
+.casos-cab h1 {
+  max-width: 24ch;
+}
+.cab__copa {
+  transform: translateY(clamp(70px, 9vw, 190px));
+}
+@media (max-width: 900px) {
+  .cab__copa {
+    transform: translateY(40px);
+  }
+}
+/* the top bar call to action never breaks in two (round 29) */
+.ins .topo__fim .ins-btn {
+  white-space: nowrap;
+}
+/* case names stay whole: a segment fits on one line, or breaks with four words or more on the last (round 29) */
+@media (min-width: 901px) {
+  .ins .linha__segmento {
+    font-size: clamp(22px, 1.95vw, 28px);
+  }
+}
+@media (min-width: 901px) {
+  .ins .linha__area {
+    white-space: nowrap;
+  }
+}
+
+/* round 31, phone: the four filters as a 2 by 2 grid of equal buttons, the label on one line */
+@media (max-width: 640px) {
+  .indice__filtros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .indice__pilula {
+    padding: 0 8px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+
+/* round 31, conveyor cards: the height follows the text (each row takes its tallest card), so a three-line title
+   never pushes the summary under the footer */
+.ins .esteira-card {
+  height: auto;
+  min-height: 232px;
+}
+.esteira-foot {
+  padding-top: 14px;
+}
+@media (max-width: 900px) {
+  .ins .esteira-card {
+    min-height: 208px;
+  }
+}
+
+/* round 31, touch screens: the rows drift by a CSS animation on the compositor (motion/esteira.ts), smooth while the
+   finger scrolls; the cards drop the backdrop blur, too costly to repaint on every frame of a phone */
+@keyframes esteira-direita {
+  from {
+    transform: translate3d(calc(var(--set) * -1), 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes esteira-esquerda {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(var(--set) * -1), 0, 0);
+  }
+}
+.esteira--auto .esteira__row:first-child {
+  animation: esteira-direita var(--dur, 120s) linear infinite;
+}
+.esteira--auto .esteira__row:last-child {
+  animation: esteira-esquerda var(--dur, 120s) linear infinite;
+}
+.esteira--auto:not(.esteira--visivel) .esteira__row {
+  animation-play-state: paused;
+}
+@media (max-width: 900px), (pointer: coarse) {
+  .ins .esteira-card {
+    background: rgba(10, 34, 29, 0.78);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .esteira--auto .esteira__row {
+    animation: none;
+  }
+}
+
+/* round 31, cases page: the ruled paper stays still while the content scrolls over it, as the daylight sky of the
+   home (.ins-ceu). A fixed layer instead of background-attachment, which iOS ignores. */
+.ins--casos {
+  isolation: isolate;
+  background-image: none;
+}
+.ins--casos::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--paper);
+  background-image: var(--pauta);
+  pointer-events: none;
+}
+.ins--casos .ins-sec.indice,
+.ins--casos .ins-sec.fim {
+  background: transparent;
+}
+@media (max-width: 360px) {
+  .indice__pilula {
+    padding: 0 4px;
+    font-size: 13px;
+  }
+}
+
+/* round 32, desktop: the filters centred over the list */
+@media (min-width: 641px) {
+  .indice__filtros {
+    justify-content: center;
+  }
+}
+
+/* round 33: the strip behind the bar (main's top padding) shows the fixed paper; paint it the header green */
+.ins--casos > main {
+  background: linear-gradient(var(--teal-900) 0 var(--nav-h), transparent var(--nav-h));
+}
+
+/* round 34: the five movements track is back beside the tear on a wide screen (removed in round 23); still hidden on a phone */
+/* the five movements track only exists beside the tear on a wide screen; on a phone the pills were noise (round 22) */
+.rasgo__linha {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rasgo__linha span {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(7, 26, 22, 0.62);
+  font: 500 13px/1.1 var(--f-mono);
+  color: var(--warm);
+}
+.rasgo__linha span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--lime);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.rasgo__linha b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(240, 240, 228, 0.18);
+  font-size: 11px;
+  transition: transform 0.4s var(--ease);
+}
+.rasgo__linha li.is-on span {
+  color: var(--ink);
+}
+.rasgo__linha li.is-on span::before {
+  opacity: 1;
+}
+.rasgo__linha li.is-on b {
+  background: var(--ink);
+  color: var(--lime);
+  transform: scale(1.08);
+}
+@media (min-width: 1024px) {
+  .rasgo__linha {
+    position: absolute;
+    right: clamp(28px, 3vw, 48px);
+    top: 72px;
+    bottom: 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .rasgo__linha::before {
+    content: "";
+    position: absolute;
+    right: 18px;
+    top: 16px;
+    bottom: 16px;
+    width: 1px;
+    background: rgba(240, 240, 228, 0.4);
+  }
+  .rasgo__linha li {
+    position: relative;
+  }
+  .rasgo__linha span {
+    flex-direction: row-reverse;
+    padding: 8px 8px 8px 14px;
+    font-size: 14px;
+  }
+}
+
+/* round 36: Central Infuser, a quiet glass button beside the call to action (same glass as the link capsule) */
+.topo__central {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alt);
+  margin-right: 8px;
+  padding: 0 18px;
+  border: 1px solid rgba(240, 240, 228, 0.3);
+  border-radius: 999px;
+  background: rgba(240, 240, 228, 0.07);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  font: 500 14.5px / 1 var(--f-corpo);
+  white-space: nowrap;
+  color: var(--warm);
+  text-decoration: none;
+  transition:
+    background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+.topo__central:hover {
+  background: rgba(240, 240, 228, 0.16);
+}
+.topo--solto .topo__central {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ins[data-tema="dia"] .topo--solto .topo__central {
+  color: var(--ink);
+  border-color: rgba(12, 12, 10, 0.16);
+  background: transparent;
+}
+.ins[data-tema="dia"] .topo--solto .topo__central:hover {
+  background: rgba(31, 111, 95, 0.1);
+}
+@media (max-width: 899px) {
+  .topo__painel-cta {
+    display: grid;
+    gap: 8px;
+  }
+  .topo__painel-cta .topo__central {
+    min-height: 50px;
+    margin: 0;
+    font-size: 15px;
+  }
+}
+
+/* ══════════ opening (Entrada.tsx, round 36): the client area intro, its CSS copied as is (infuser-mcp
+   client-area/ui/approved.css, .introScreen4). The layer is server-rendered so the page never flashes before it;
+   without JS it fades out by itself. ══════════ */
+.introScreen4 {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #171717;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.optical4 {
+  position: absolute;
+  inset: 0;
+}
+.reveal4 {
+  width: clamp(180px, 24vw, 340px);
+  filter: brightness(0) invert(1);
+  opacity: 0;
+  clip-path: inset(0 76% 0 0);
+  transition:
+    clip-path 0.62s ease-out,
+    opacity 0.18s;
+}
+.introScreen4.revealed .reveal4 {
+  opacity: 1;
+  clip-path: inset(0);
+}
+.introScreen4.revealed .optical4 {
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+.introScreen4.revealed {
+  animation: fade4 0.35s 0.73s both;
+}
+@keyframes fade4 {
+  to {
+    opacity: 0;
+  }
+}
+/* never keep the page covered: without JS it leaves at once; if the script never runs it leaves after 9 s */
+.introScreen4 {
+  animation: some4 0.35s 9s both;
+}
+.introScreen4.sem-js {
+  animation: some4 0.35s 0.2s both;
+}
+@keyframes some4 {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+html[data-entrada="aberta"] {
+  overflow: hidden;
+}
+html[data-entrada="vista"] .introScreen4 {
+  display: none;
+}
