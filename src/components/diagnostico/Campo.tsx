@@ -81,8 +81,11 @@ export function Campo({ pergunta, valor, aoMudar, aoConfirmar }: CampoProps) {
 
   // multipla_escolha
   const marcadas = comoLista(valor);
+  // Lista longa (os sistemas, 19 opções) vira grade de duas colunas: em coluna
+  // única, no celular, ela ocupava três telas de rolagem.
+  const densa = (pergunta.opcoes?.length ?? 0) > 8;
   return (
-    <div className="dg-opcoes">
+    <div className="dg-opcoes" data-densa={densa ? "true" : undefined}>
       {pergunta.opcoes?.map((opcao) => {
         const marcada = marcadas.includes(opcao.id);
         return (

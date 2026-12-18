@@ -1,21 +1,18 @@
 {
-  "versao": "2026-08-30.1",
+  "versao": "2026-12-18.1",
   "_nota": "Pesos calibráveis sem tocar em código (FR-018). São chute informado pelo ICP, não verdade medida: recalibrar contra os primeiros leads reais comparando a faixa dada com a leitura de quem conduziu a call. Fonte: specs/001-funil-diagnostico-captura/contracts/score.md",
-
   "limiares": {
     "qualificadoMin": 11,
     "revisaoMin": 6
   },
-
   "tetos": {
     "operacao_existente": 5,
     "dor_relevante": 3,
     "informacao_disponivel": 3,
-    "patrocinador": 2,
+    "patrocinador": 0,
     "caminho_decisao": 2,
     "disposicao_colaborar": 2
   },
-
   "pontos": {
     "frequencia": {
       "varias_dia": 4,
@@ -27,27 +24,44 @@
     },
     "descricaoLongaMinChars": 120,
     "descricaoLongaPontos": 1,
-
     "consequenciaPorQuantidade": {
-      "3": 3,
-      "2": 2,
+      "0": 0,
       "1": 1,
-      "0": 0
+      "2": 2,
+      "3": 3
     },
-    "consequenciaBonus": ["dinheiro_errado", "perde_prazo"],
-
-    "fontesDigitais": ["planilha", "sistema_erp", "email", "sistema_proprio"],
+    "consequenciaBonus": [
+      "dinheiro_errado",
+      "perde_prazo"
+    ],
+    "fontesDigitais": [
+      "planilha",
+      "google",
+      "microsoft",
+      "omie",
+      "conta_azul",
+      "bling",
+      "tiny",
+      "totvs",
+      "sap",
+      "sankhya",
+      "ploomes",
+      "kommo",
+      "pipedrive",
+      "rd_station",
+      "hubspot",
+      "sistema_proprio",
+      "outros"
+    ],
     "fonteUnicaDigital": 2,
     "fonteMultiplaDigital": 3,
     "fonteApenasWhatsapp": 1,
-
     "patrocinador": {
       "eu_mesmo": 2,
       "alguem_do_time": 2,
       "espalhado": 1,
       "ninguem": 0
     },
-
     "decisao": {
       "so_eu": 2,
       "eu_e_socio": 2,
@@ -55,21 +69,34 @@
       "outra_area": 1,
       "nao_sou_eu": 0
     },
-
     "colaboracao": {
-      "sim_sem_problema": 2,
-      "sim_com_aprovacao": 1,
-      "dificil": 0,
-      "nao_sei": 1
+      "sim": 2,
+      "so_eu": 1,
+      "nao": 0
     }
   },
-
   "cortesDuros": {
     "frequenciaEliminatoria": "esporadico",
-    "patrocinadorAusente": "ninguem",
-    "decisaoAusente": "nao_sou_eu",
-    "_nota_gates": "Os dois gates sao LISTA DE PERMISSAO e nao de eliminacao, ao contrario dos cortes acima. Motivo: a rota de submissao e publica, e resposta ausente ou desconhecida precisa REPROVAR o gate, nao passar por omissao. Gate que um POST sem o campo atravessa nao e gate.",
-    "tempoAceito": ["sim", "so_eu"],
-    "investimentoAceito": ["de_3_a_5", "de_5_a_9", "de_9_a_12", "acima_de_12"]
-  }
+    "_nota_gates": "Gates sao LISTA DE PERMISSAO: a rota de submissao e publica, e resposta ausente ou desconhecida precisa REPROVAR. Desde 18/12 a faixa vem dos gates; o score fica so como informacao para quem conduz a call (66 leads medidos: o score nao separava qualificado de nao qualificado).",
+    "tempoAceito": [
+      "sim",
+      "so_eu"
+    ],
+    "investimentoAceito": [
+      "de_3000_a_5000",
+      "acima_de_5000"
+    ],
+    "investimentoMapeamento": [
+      "de_500_a_1500",
+      "de_1500_a_3000"
+    ],
+    "faturamentoAceito": [
+      "de_15_a_50",
+      "de_50_a_200",
+      "de_200_a_1000",
+      "acima_de_1000",
+      "nao_sei"
+    ]
+  },
+  "_nota_patrocinador": "patrocinador tem teto 0 desde 18/12: a pergunta de responsavel saiu do formulario e o porte nao corta mais. A pontuacao antiga fica no historico de cada lead."
 }

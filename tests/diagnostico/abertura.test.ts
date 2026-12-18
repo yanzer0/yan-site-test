@@ -32,7 +32,7 @@ const CONVERSA = join(RAIZ, "src/components/diagnostico/Conversa.tsx");
 
 /** Trechos da abertura. Se a copy mudar, o teste falha e alguém relê a regra. */
 const FRASES_DA_ABERTURA = [
-  "São 16 perguntas",
+  "São 18 perguntas",
   "Na call a gente mapeia",
   "Não é apresentação comercial",
 ];

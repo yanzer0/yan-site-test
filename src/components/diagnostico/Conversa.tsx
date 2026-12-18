@@ -15,10 +15,18 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { Campo } from "./Campo";
 import { Desfecho } from "./Desfecho";
-import { P, RESPOSTA_USO_PESSOAL, perguntasDaTrilha } from "@/lib/diagnostico/perguntas";
+import {
+  P,
+  RESPOSTA_USO_PESSOAL,
+  SISTEMA_OUTROS,
+  perguntasDaTrilha,
+  respostaGenerica,
+} from "@/lib/diagnostico/perguntas";
 import type { Pergunta, ResultadoSubmissao, ValorResposta } from "@/lib/diagnostico/tipos";
 
-const CHAVE_LOCAL = "infuser:diagnostico:v1";
+// v2 desde 18/12: as perguntas mudaram de ordem, e um rascunho v1 retomado
+// cairia no passo errado.
+const CHAVE_LOCAL = "infuser:diagnostico:v2";
 
 /** Campos de identificação. Ficam fora de `respostas` porque não pontuam. */
 interface Extras {
@@ -80,6 +88,8 @@ export function Conversa({ urlCal, urlMapa, urlPolitica, children }: ConversaPro
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
   const [resultado, setResultado] = useState<ResultadoSubmissao | null>(null);
+  /** Pergunta cuja resposta genérica já recebeu o aviso. O segundo clique segue. */
+  const [avisoEm, setAvisoEm] = useState<string | null>(null);
 
   // Retoma o rascunho local. Roda uma vez, no cliente.
   useEffect(() => {
@@ -137,6 +147,10 @@ export function Conversa({ urlCal, urlMapa, urlPolitica, children }: ConversaPro
       }
 
       const valor = respostas[pergunta.id];
+      if (pergunta.id === P.SISTEMAS && Array.isArray(valor) && valor.includes(SISTEMA_OUTROS)) {
+        const outros = respostas[P.SISTEMAS_OUTROS];
+        return typeof outros === "string" && outros.trim().length > 0;
+      }
       if (Array.isArray(valor)) return valor.length > 0;
       return typeof valor === "string" && valor.trim().length > 0;
     },
@@ -169,10 +183,21 @@ export function Conversa({ urlCal, urlMapa, urlPolitica, children }: ConversaPro
   function avancar() {
     if (!atual) return;
     if (!respondida(atual)) {
-      setErro("Precisa responder essa para seguir.");
+      setErro(
+        atual.id === P.SISTEMAS
+          ? "Escreva quais são os outros sistemas para seguir."
+          : "Precisa responder essa para seguir.",
+      );
       return;
     }
     setErro("");
+    // Resposta genérica não corta ninguém (regra do Yan, 18/12): o primeiro clique
+    // mostra o aviso, o segundo segue com a resposta como está.
+    if (avisoEm !== atual.id && respostaGenerica(atual, respostas[atual.id])) {
+      setAvisoEm(atual.id);
+      return;
+    }
+    setAvisoEm(null);
     if (!ehUltima) {
       const proximo = indice + 1;
       gravarRascunho(proximo);
@@ -199,7 +224,7 @@ export function Conversa({ urlCal, urlMapa, urlPolitica, children }: ConversaPro
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           sessaoId,
-          respostas,
+          respostas: semOutrosOrfao(respostas),
           origem: extras.origem,
           consentimento: true,
           contato: {
@@ -237,7 +262,10 @@ export function Conversa({ urlCal, urlMapa, urlPolitica, children }: ConversaPro
       <Desfecho
         faixa={resultado.faixa}
         nome={resultado.nome}
-        processo={resultado.agendamento?.processo ?? ""}
+        processo={
+          resultado.agendamento?.processo ??
+          (typeof respostas[P.PROCESSO] === "string" ? (respostas[P.PROCESSO] as string) : "")
+        }
         email={resultado.agendamento?.email ?? extras.email}
         oferta={resultado.oferta}
         urlCal={urlCal}
@@ -249,6 +277,7 @@ export function Conversa({ urlCal, urlMapa, urlPolitica, children }: ConversaPro
   if (!atual) return null;
 
   const ecoAnterior = anterior ? resumir(anterior, respostas, extras) : "";
+  const avisoVisivel = avisoEm === atual.id ? atual.avisoGenerico?.texto : undefined;
 
   return (
     <div>
@@ -276,6 +305,12 @@ export function Conversa({ urlCal, urlMapa, urlPolitica, children }: ConversaPro
 
       {renderCampo()}
 
+      {avisoVisivel && (
+        <p className="dg-aviso" role="status">
+          {avisoVisivel}
+        </p>
+      )}
+
       {ehUltima && (
         <label className="dg-consent">
           <input
@@ -300,10 +335,23 @@ export function Conversa({ urlCal, urlMapa, urlPolitica, children }: ConversaPro
           onClick={ehUltima ? enviar : avancar}
           disabled={enviando || (ehUltima && !consentiu)}
         >
-          {enviando ? "Enviando..." : ehUltima ? "Enviar" : "Continuar"}
+          {enviando
+            ? "Enviando..."
+            : ehUltima
+              ? "Enviar"
+              : avisoVisivel
+                ? "Seguir assim mesmo"
+                : "Continuar"}
         </button>
         {indice > 0 && (
-          <button type="button" className="dg-voltar" onClick={() => setPasso(indice - 1)}>
+          <button
+            type="button"
+            className="dg-voltar"
+            onClick={() => {
+              setAvisoEm(null);
+              setPasso(indice - 1);
+            }}
+          >
             Voltar
           </button>
         )}
@@ -447,15 +495,44 @@ export function Conversa({ urlCal, urlMapa, urlPolitica, children }: ConversaPro
       );
     }
 
+    const valorAtual = respostas[atual!.id];
+    const outrosMarcado =
+      atual!.id === P.SISTEMAS && Array.isArray(valorAtual) && valorAtual.includes(SISTEMA_OUTROS);
+    const outros = respostas[P.SISTEMAS_OUTROS];
+
     return (
-      <Campo
-        pergunta={atual!}
-        valor={respostas[atual!.id]}
-        aoMudar={(v) => definir(atual!.id, v)}
-        aoConfirmar={avancar}
-      />
+      <>
+        <Campo
+          pergunta={atual!}
+          valor={valorAtual}
+          aoMudar={(v) => definir(atual!.id, v)}
+          aoConfirmar={avancar}
+        />
+        {outrosMarcado && (
+          <div className="dg-campo dg-sub">
+            <span className="dg-rotulo">Quais outros? Separe por vírgula</span>
+            <input
+              className="dg-input"
+              type="text"
+              maxLength={200}
+              value={typeof outros === "string" ? outros : ""}
+              onChange={(e) => definir(P.SISTEMAS_OUTROS, e.target.value)}
+              autoFocus
+            />
+          </div>
+        )}
+      </>
     );
   }
+}
+
+/** Texto de "Outros" sem a opção marcada não vai para o servidor. */
+function semOutrosOrfao(respostas: Record<string, ValorResposta>): Record<string, ValorResposta> {
+  const sistemas = respostas[P.SISTEMAS];
+  if (Array.isArray(sistemas) && sistemas.includes(SISTEMA_OUTROS)) return respostas;
+  const resto = { ...respostas };
+  delete resto[P.SISTEMAS_OUTROS];
+  return resto;
 }
 
 /** Texto curto da resposta anterior, para a conversa não parecer um formulário mudo. */
@@ -470,7 +547,16 @@ function resumir(
   const valor = respostas[pergunta.id];
   const rotulo = (id: string) => pergunta.opcoes?.find((o) => o.id === id)?.rotulo ?? id;
 
-  if (Array.isArray(valor)) return valor.map(rotulo).join(", ");
+  if (Array.isArray(valor)) {
+    const outros = respostas[P.SISTEMAS_OUTROS];
+    return valor
+      .map((id) =>
+        id === SISTEMA_OUTROS && pergunta.id === P.SISTEMAS && typeof outros === "string" && outros.trim()
+          ? outros.trim()
+          : rotulo(id),
+      )
+      .join(", ");
+  }
   if (typeof valor === "string") {
     const texto = pergunta.opcoes ? rotulo(valor) : valor;
     return texto.length > 90 ? `${texto.slice(0, 90)}...` : texto;

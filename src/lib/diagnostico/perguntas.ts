@@ -4,18 +4,23 @@
  * Contrato: specs/001-funil-diagnostico-captura/contracts/perguntas.md.
  * Mudar enunciado, opção ou ordem é mudança de spec, não de código.
  *
- * Regra que governa este arquivo (princípio II da constitution): pergunta-se
- * SITUAÇÃO. Dor subjetiva, urgência e orçamento ficam para a call, onde o
- * cliente articula em voz alta. Nenhuma pergunta daqui pode violar isso.
+ * 🔴 Versão de 18/12/2026 (emenda 1.3.0 da constitution, decisão do Yan).
  *
- * 🔴 Exceção única, e ela é do Yan (emendas 1.1.0 de 30/08 e 1.2.0 de 05/10):
- * as duas ÚLTIMAS perguntas da trilha de empresa não qualificam, elas GATEIAM.
- * `tempo_call` e `investimento` não pontuam e não mapeiam para critério do ICP.
- * `investimento` pergunta FAIXA, com faixas nossas e fechadas: a mais baixa
- * (abaixo do piso de R$ 3 mil) reprova, as outras passam e chegam à call como
- * informação para quem conduz. Trocou o sim/não de 30/08 porque sim/não é fácil
- * de dizer sim (o primeiro lead pelo gate disse sim declarando aperto de caixa).
- * Ver `_decisions/2026-10-05-gate-de-investimento-por-faixa.md`.
+ * O formulário tem duas partes. A primeira FILTRA, em um minuto: porte,
+ * faturamento e quanto a empresa consegue investir por mês. A segunda adianta
+ * o que a Call 1 perguntaria (processo, volume, sistemas, consequência), para o
+ * time chegar preparado. A mudança veio de medir 66 leads entre 05/10 e 18/12:
+ * o score somado dava 13 a 16 para quase todo mundo, qualificado ou não, e o
+ * único filtro que separava era o dinheiro, que só aparecia na pergunta 15.
+ *
+ * O gate de dinheiro passou a ser MENSAL porque a oferta de implementação é
+ * recorrente (setup negociado à parte). Faixa por mês é o que mede se o lead
+ * sustenta o projeto. Ver `_decisions/2026-12-18-formulario-diagnostico-v2.md`.
+ *
+ * Porte não corta: quem marca "Só eu" às vezes é o funcionário que quer levar a
+ * ideia para a empresa (regra do Yan, 18/12). Faturamento tira da call gratuita
+ * só abaixo de R$ 15 mil por mês, e ninguém sai do funil por ele: vai para o
+ * mapeamento pago.
  */
 
 import type { Pergunta, Trilha } from "./tipos";
@@ -25,33 +30,51 @@ import type { Pergunta, Trilha } from "./tipos";
  * Sem ela, resposta antiga fica órfã de significado quando a copy muda.
  * Subir sempre que uma pergunta for adicionada, removida ou tiver opção alterada.
  */
-export const VERSAO_PERGUNTAS = "2026-10-05.1";
+export const VERSAO_PERGUNTAS = "2026-12-18.1";
 
-/** Identificadores estáveis. Reescrever a copy de uma pergunta não pode invalidar histórico. */
+/**
+ * Identificadores estáveis. Reescrever a copy de uma pergunta não pode invalidar histórico.
+ *
+ * `ONDE_INFORMACAO`, `RESPONSAVEL` e `ACESSO` saíram do formulário em 18/12 e
+ * ficam aqui só porque leads antigos têm resposta gravada com esses ids.
+ */
 export const P = {
   NOME: "nome",
   TIPO_USO: "tipo_uso",
   EMPRESA: "empresa",
   PORTE: "porte",
+  FATURAMENTO: "faturamento",
+  INVESTIMENTO: "investimento",
+  PROCESSOS: "processos",
+  /** O processo que o lead faria primeiro. É ele que o roteiro e o mapa usam. */
   PROCESSO: "processo",
   COMO_FUNCIONA: "como_funciona",
   FREQUENCIA: "frequencia",
+  TEMPO_POR_VEZ: "tempo_por_vez",
+  PESSOAS_PROCESSO: "pessoas_processo",
+  SISTEMAS: "sistemas",
+  SISTEMAS_OUTROS: "sistemas_outros",
   CONSEQUENCIA: "consequencia",
-  ONDE_INFORMACAO: "onde_informacao",
-  RESPONSAVEL: "responsavel",
   DECISAO: "decisao",
   TENTATIVAS: "tentativas",
-  ACESSO: "acesso",
   TEMPO_CALL: "tempo_call",
-  INVESTIMENTO: "investimento",
   CONTATO: "contato",
   OBJETIVO_PESSOAL: "objetivo_pessoal",
   USO_IA: "uso_ia",
   EMAIL_PESSOAL: "email_pessoal",
+  ONDE_INFORMACAO: "onde_informacao",
+  RESPONSAVEL: "responsavel",
+  ACESSO: "acesso",
 } as const;
 
 /** Resposta da pergunta 2 que desvia para a trilha curta. */
 export const RESPOSTA_USO_PESSOAL = "pessoal";
+
+/** A opção de sistemas que abre o campo livre. */
+export const SISTEMA_OUTROS = "outros";
+
+const AVISO_PROCESSO =
+  "Essa resposta ficou bem aberta. A gente olha um processo de cada vez, então ajuda nomear um que tenha começo e fim, como \"emissão de pedido\" ou \"cobrança de cliente atrasado\". Se preferir, pode seguir assim mesmo.";
 
 export const PERGUNTAS: readonly Pergunta[] = [
   {
@@ -76,7 +99,7 @@ export const PERGUNTAS: readonly Pergunta[] = [
     ],
   },
 
-  // ── trilha de empresa ──
+  // ── trilha de empresa, parte 1: o filtro ──
   {
     id: P.EMPRESA,
     ordem: 3,
@@ -93,6 +116,8 @@ export const PERGUNTAS: readonly Pergunta[] = [
     ],
   },
   {
+    // Não corta (regra do Yan, 18/12): "Só eu" também é o funcionário que
+    // quer apresentar a ideia para a empresa. Vira informação para quem conduz.
     id: P.PORTE,
     ordem: 4,
     trilha: "empresa",
@@ -108,28 +133,89 @@ export const PERGUNTAS: readonly Pergunta[] = [
     ],
   },
   {
-    id: P.PROCESSO,
+    // Tira da call GRATUITA só na faixa mais baixa, e manda para o mapeamento
+    // pago, nunca para fora do funil. "Não sei dizer" passa: o funcionário que
+    // preenche pela empresa muitas vezes não sabe, e o gate mensal já filtra.
+    id: P.FATURAMENTO,
     ordem: 5,
     trilha: "empresa",
+    tipo: "escolha_unica",
+    enunciado: "Quanto a empresa fatura por mês, mais ou menos?",
+    obrigatoria: true,
+    opcoes: [
+      { id: "ate_15", rotulo: "Até R$ 15 mil" },
+      { id: "de_15_a_50", rotulo: "Entre R$ 15 mil e R$ 50 mil" },
+      { id: "de_50_a_200", rotulo: "Entre R$ 50 mil e R$ 200 mil" },
+      { id: "de_200_a_1000", rotulo: "Entre R$ 200 mil e R$ 1 milhão" },
+      { id: "acima_de_1000", rotulo: "Mais de R$ 1 milhão" },
+      { id: "nao_sei", rotulo: "Não sei dizer" },
+    ],
+  },
+  {
+    // 🔴 Gate MENSAL e com faixas NOSSAS (Yan, 18/12). O lead escolhe entre
+    // faixas fechadas, nunca digita um número, o que impede o valor dele de
+    // virar âncora baixa. Sem "não sei": num gate de dinheiro é a saída que
+    // todo mundo clica para não responder.
+    //
+    // A partir de R$ 3 mil: call gratuita. De R$ 500 a R$ 3 mil: mapeamento
+    // pago, porque projeto simples cabe nessa faixa e o cliente não pode se
+    // perder, mas a hora do time também não. Até R$ 500: produto de entrada.
+    id: P.INVESTIMENTO,
+    ordem: 6,
+    trilha: "empresa",
+    tipo: "escolha_unica",
+    enunciado:
+      "Para tirar trabalho manual da operação com IA e automação, quanto a empresa consegue investir por mês?",
+    obrigatoria: true,
+    opcoes: [
+      { id: "ate_500", rotulo: "Até R$ 500" },
+      { id: "de_500_a_1500", rotulo: "Entre R$ 500 e R$ 1.500" },
+      { id: "de_1500_a_3000", rotulo: "Entre R$ 1.500 e R$ 3 mil" },
+      { id: "de_3000_a_5000", rotulo: "Entre R$ 3 mil e R$ 5 mil" },
+      { id: "acima_de_5000", rotulo: "Mais de R$ 5 mil" },
+    ],
+  },
+
+  // ── trilha de empresa, parte 2: o que a Call 1 perguntaria ──
+  {
+    id: P.PROCESSOS,
+    ordem: 7,
+    trilha: "empresa",
+    tipo: "texto_longo",
+    enunciado: "Quais processos mais tomam tempo do time hoje?",
+    ajuda: "Pode listar mais de um: orçamento, cobrança, atendimento, relatório, cadastro...",
+    obrigatoria: true,
+    avisoGenerico: { texto: AVISO_PROCESSO, minimoPalavras: 1 },
+  },
+  {
+    id: P.PROCESSO,
+    ordem: 8,
+    trilha: "empresa",
     tipo: "texto_curto",
-    enunciado: "Qual processo mais consome tempo do time hoje?",
-    ajuda: "cobrança, orçamento, atendimento, relatório, cadastro...",
+    enunciado: "Se fosse para começar por um, qual seria?",
+    ajuda: "O processo que mais faria diferença resolver primeiro",
     obrigatoria: true,
     criterioIcp: "operacao_existente",
+    avisoGenerico: { texto: AVISO_PROCESSO, minimoPalavras: 1 },
   },
   {
     id: P.COMO_FUNCIONA,
-    ordem: 6,
+    ordem: 9,
     trilha: "empresa",
     tipo: "texto_longo",
     enunciado: "Como ele funciona hoje, do começo ao fim?",
     ajuda: "Quem faz, em qual ferramenta, e o que acontece em cada passo. Pode escrever do seu jeito.",
     obrigatoria: true,
     criterioIcp: "operacao_existente",
+    avisoGenerico: {
+      texto:
+        "Conta um pouco mais: quem faz, em qual ferramenta e o que acontece em cada passo. É com isso que a gente chega na call já sabendo por onde começar. Se preferir, pode seguir assim mesmo.",
+      minimoPalavras: 8,
+    },
   },
   {
     id: P.FREQUENCIA,
-    ordem: 7,
+    ordem: 10,
     trilha: "empresa",
     tipo: "escolha_unica",
     enunciado: "Com que frequência isso acontece?",
@@ -145,8 +231,82 @@ export const PERGUNTAS: readonly Pergunta[] = [
     ],
   },
   {
+    id: P.TEMPO_POR_VEZ,
+    ordem: 11,
+    trilha: "empresa",
+    tipo: "escolha_unica",
+    enunciado: "E quanto tempo leva cada vez, mais ou menos?",
+    obrigatoria: true,
+    opcoes: [
+      { id: "ate_15min", rotulo: "Até 15 minutos" },
+      { id: "15_30min", rotulo: "De 15 a 30 minutos" },
+      { id: "30min_1h", rotulo: "De 30 minutos a 1 hora" },
+      { id: "1h_3h", rotulo: "De 1 a 3 horas" },
+      { id: "mais_3h", rotulo: "Mais de 3 horas" },
+    ],
+  },
+  {
+    id: P.PESSOAS_PROCESSO,
+    ordem: 12,
+    trilha: "empresa",
+    tipo: "escolha_unica",
+    enunciado: "Quantas pessoas trabalham nesse processo?",
+    obrigatoria: true,
+    opcoes: [
+      { id: "uma", rotulo: "Uma" },
+      { id: "2_3", rotulo: "2 ou 3" },
+      { id: "4_10", rotulo: "De 4 a 10" },
+      { id: "mais_10", rotulo: "Mais de 10" },
+    ],
+  },
+  {
+    // Os mais usados no Brasil e os que a Infuser já integrou (Omie, Ploomes,
+    // Conta Azul, Kommo, Google, Microsoft 365, WhatsApp). Saber antes da call
+    // diz se a integração existe ou é construção nova.
+    id: P.SISTEMAS,
+    ordem: 13,
+    trilha: "empresa",
+    tipo: "multipla_escolha",
+    enunciado: "Por quais sistemas esse processo passa?",
+    ajuda: "Marque todos que aparecem no caminho.",
+    obrigatoria: true,
+    criterioIcp: "informacao_disponivel",
+    opcoes: [
+      { id: "planilha", rotulo: "Planilha (Excel ou Google)" },
+      { id: "whatsapp", rotulo: "WhatsApp" },
+      { id: "google", rotulo: "Google (Gmail, Drive, Agenda)" },
+      { id: "microsoft", rotulo: "Microsoft 365 (Outlook, Teams, SharePoint)" },
+      { id: "omie", rotulo: "Omie" },
+      { id: "conta_azul", rotulo: "Conta Azul" },
+      { id: "bling", rotulo: "Bling" },
+      { id: "tiny", rotulo: "Tiny (Olist)" },
+      { id: "totvs", rotulo: "TOTVS" },
+      { id: "sap", rotulo: "SAP" },
+      { id: "sankhya", rotulo: "Sankhya" },
+      { id: "ploomes", rotulo: "Ploomes" },
+      { id: "kommo", rotulo: "Kommo" },
+      { id: "pipedrive", rotulo: "Pipedrive" },
+      { id: "rd_station", rotulo: "RD Station" },
+      { id: "hubspot", rotulo: "HubSpot" },
+      { id: "sistema_proprio", rotulo: "Sistema próprio, feito para a gente" },
+      { id: "papel", rotulo: "Papel ou na cabeça de alguém" },
+      { id: SISTEMA_OUTROS, rotulo: "Outros" },
+    ],
+  },
+  {
+    // Aparece dentro da pergunta de sistemas, só quando "Outros" é marcado.
+    id: P.SISTEMAS_OUTROS,
+    ordem: 13,
+    trilha: "empresa",
+    tipo: "texto_curto",
+    enunciado: "Quais outros?",
+    ajuda: "Separe por vírgula",
+    obrigatoria: true,
+    dentroDe: { pergunta: P.SISTEMAS, opcao: SISTEMA_OUTROS },
+  },
+  {
     id: P.CONSEQUENCIA,
-    ordem: 8,
+    ordem: 14,
     trilha: "empresa",
     tipo: "multipla_escolha",
     enunciado: "O que costuma acontecer quando esse processo atrasa ou sai errado?",
@@ -162,40 +322,10 @@ export const PERGUNTAS: readonly Pergunta[] = [
     ],
   },
   {
-    id: P.ONDE_INFORMACAO,
-    ordem: 9,
-    trilha: "empresa",
-    tipo: "multipla_escolha",
-    enunciado: "Onde a informação desse processo fica hoje?",
-    obrigatoria: true,
-    criterioIcp: "informacao_disponivel",
-    opcoes: [
-      { id: "planilha", rotulo: "Planilha" },
-      { id: "sistema_erp", rotulo: "Sistema ou ERP" },
-      { id: "email", rotulo: "E-mail" },
-      { id: "whatsapp", rotulo: "WhatsApp" },
-      { id: "papel", rotulo: "Papel ou na cabeça de alguém" },
-      { id: "sistema_proprio", rotulo: "Sistema próprio, feito para a gente" },
-    ],
-  },
-  {
-    id: P.RESPONSAVEL,
-    ordem: 10,
-    trilha: "empresa",
-    tipo: "escolha_unica",
-    enunciado: "Quem responde por esse processo no dia a dia?",
-    obrigatoria: true,
-    criterioIcp: "patrocinador",
-    opcoes: [
-      { id: "eu_mesmo", rotulo: "Eu mesmo" },
-      { id: "alguem_do_time", rotulo: "Alguém do meu time, que eu sei quem é" },
-      { id: "espalhado", rotulo: "Está espalhado, ninguém responde sozinho" },
-      { id: "ninguem", rotulo: "Ninguém, na prática" },
-    ],
-  },
-  {
+    // Não corta mais (18/12): "Não sou eu quem decide" é justamente o
+    // funcionário que leva a ideia para dentro. Vira informação para a call.
     id: P.DECISAO,
-    ordem: 11,
+    ordem: 15,
     trilha: "empresa",
     tipo: "escolha_unica",
     enunciado: "Além de você, quem mais participa de uma decisão dessas?",
@@ -213,7 +343,7 @@ export const PERGUNTAS: readonly Pergunta[] = [
     // Não pontua de propósito. Muda a CONDUÇÃO da call, não a qualificação:
     // quem já contratou e se frustrou compra mais rápido de quem demonstra.
     id: P.TENTATIVAS,
-    ordem: 12,
+    ordem: 16,
     trilha: "empresa",
     tipo: "multipla_escolha",
     enunciado: "Vocês já tentaram resolver isso de alguma forma?",
@@ -227,89 +357,30 @@ export const PERGUNTAS: readonly Pergunta[] = [
     ],
   },
   {
-    id: P.ACESSO,
-    ordem: 13,
+    // Gate de tempo, reescrito para o Protocolo Catalisador: a call rende
+    // quando quem executa o processo mostra um caso real na tela. Os ids
+    // continuam os de 30/08 para o histórico seguir comparável.
+    id: P.TEMPO_CALL,
+    ordem: 17,
     trilha: "empresa",
     tipo: "escolha_unica",
     enunciado:
-      "Para desenhar isso direito, a gente precisa de acesso de leitura às ferramentas que você citou e de algumas horas do time. Isso é possível aí?",
+      "A call é por vídeo e leva cerca de uma hora. Quem faz esse processo no dia a dia consegue entrar e mostrar um caso real na tela?",
     obrigatoria: true,
+    // Pontua disposição a colaborar, o critério que a pergunta de acesso media
+    // até 18/12: mostrar um caso real na tela é a colaboração que a call pede.
     criterioIcp: "disposicao_colaborar",
     opcoes: [
-      { id: "sim_sem_problema", rotulo: "Sim, sem problema" },
-      { id: "sim_com_aprovacao", rotulo: "Sim, mas precisa passar por alguém" },
-      { id: "dificil", rotulo: "Difícil, temos restrição de acesso" },
-      { id: "nao_sei", rotulo: "Não sei dizer agora" },
-    ],
-  },
-  // ── os dois gates de compromisso ──
-  //
-  // Vêm DEPOIS de tudo que qualifica e ANTES do contato, de propósito. Depois,
-  // porque o lead precisa ter descrito o processo antes de ser perguntado o que
-  // vai colocar nele: perguntado antes, é pedágio na porta. E antes do contato
-  // porque o formulário fecha na pergunta mais fácil, com o consentimento
-  // pousando ali e não em cima do preço.
-  //
-  // Nenhum dos dois tem `criterioIcp`: eles NÃO somam pontos. São corte duro em
-  // `score.ts`, do mesmo tipo que "processo esporádico". Quem responde não sai
-  // do funil, sai da agenda gratuita, e recebe a alternativa que corresponde ao
-  // que ele acabou de dizer que não tem.
-  {
-    id: P.TEMPO_CALL,
-    ordem: 14,
-    trilha: "empresa",
-    tipo: "escolha_unica",
-    // Uma hora, e não "30 a 45 minutos": é o que a página promete no topo, o
-    // que o desfecho repete e o que a Call 1 dura de verdade. Gate que pede
-    // menos do que o compromisso real não filtra, só adianta o desencontro.
-    enunciado:
-      "A call é por vídeo e leva cerca de uma hora, com você e quem toca esse processo no dia a dia. Dá para reservar esse tempo?",
-    obrigatoria: true,
-    opcoes: [
-      { id: "sim", rotulo: "Dá, sem problema" },
+      { id: "sim", rotulo: "Consegue, sem problema" },
       // Passa no gate e vira informação para quem conduz: diagnóstico sem quem
       // executa o processo rende menos, mas ainda rende.
-      { id: "so_eu", rotulo: "Dá, mas só eu, sem outras pessoas" },
+      { id: "so_eu", rotulo: "Vou eu, sem mais ninguém" },
       { id: "nao", rotulo: "Hoje não consigo reservar esse tempo" },
     ],
   },
   {
-    id: P.INVESTIMENTO,
-    ordem: 15,
-    trilha: "empresa",
-    tipo: "escolha_unica",
-    // 🔴 Faixa, e as faixas são NOSSAS (regra do Yan, 05/10).
-    //
-    // Os cortes são os degraus de setup do `pricing.md` v3: R$ 3 mil é o piso
-    // (Fundação Essencial), 5 e 9 abrem os degraus seguintes, e acima de 12
-    // não há preço de tabela. O lead escolhe entre faixas fechadas, nunca
-    // digita um número: é o que impede o "quanto você tem?" de virar âncora
-    // baixa escrita por ele.
-    //
-    // O enunciado diz "o que você descreveu", não "esse processo": o lead pode
-    // ter trazido mais de um problema nas respostas anteriores.
-    //
-    // Continua proibido: mensalidade, setup, nome de plano, e qualquer valor
-    // fora destes cortes. `copy.test.ts` prende a lista exata.
-    enunciado:
-      "Quanto a sua empresa está disposta a investir hoje para resolver o que você descreveu?",
-    obrigatoria: true,
-    opcoes: [
-      // Mantém o id da versão sim/não: reprova pelo mesmo motivo, então o
-      // histórico de `nao_cabe` continua comparável entre as duas versões.
-      //
-      // Sem opção de "não sei": num gate de dinheiro ela é a saída que todo
-      // mundo clica para não responder, e o gate deixa de gatear.
-      { id: "nao_cabe", rotulo: "Menos de R$ 3 mil" },
-      { id: "de_3_a_5", rotulo: "Entre R$ 3 mil e R$ 5 mil" },
-      { id: "de_5_a_9", rotulo: "Entre R$ 5 mil e R$ 9 mil" },
-      { id: "de_9_a_12", rotulo: "Entre R$ 9 mil e R$ 12 mil" },
-      { id: "acima_de_12", rotulo: "Mais de R$ 12 mil" },
-    ],
-  },
-  {
     id: P.CONTATO,
-    ordem: 16,
+    ordem: 18,
     trilha: "empresa",
     tipo: "contato",
     enunciado: "Onde eu te chamo?",
@@ -357,13 +428,71 @@ export const PERGUNTAS: readonly Pergunta[] = [
   },
 ];
 
-/** As perguntas de uma trilha, em ordem. `ambos` sempre entra. */
+/**
+ * As perguntas de uma trilha, em ordem, uma por passo. `ambos` sempre entra.
+ * Subperguntas (`dentroDe`) não são passo: aparecem dentro da pergunta-mãe.
+ */
 export function perguntasDaTrilha(trilha: Exclude<Trilha, "ambos">): readonly Pergunta[] {
-  return PERGUNTAS.filter((p) => p.trilha === trilha || p.trilha === "ambos").sort(
-    (a, b) => a.ordem - b.ordem,
-  );
+  return PERGUNTAS.filter(
+    (p) => (p.trilha === trilha || p.trilha === "ambos") && p.dentroDe === undefined,
+  ).sort((a, b) => a.ordem - b.ordem);
+}
+
+/** As subperguntas que aparecem dentro de uma pergunta. */
+export function subperguntasDe(perguntaId: string): readonly Pergunta[] {
+  return PERGUNTAS.filter((p) => p.dentroDe?.pergunta === perguntaId);
 }
 
 export function perguntaPorId(id: string): Pergunta | undefined {
   return PERGUNTAS.find((p) => p.id === id);
+}
+
+/** Termos que sozinhos não nomeiam processo nenhum. Comparados sem acento. */
+const RESPOSTAS_GENERICAS = new Set([
+  "tudo",
+  "todos",
+  "todas",
+  "todo",
+  "geral",
+  "varios",
+  "varias",
+  "diversos",
+  "aquele",
+  "aquilo",
+  "isso",
+  "esse",
+  "nenhum",
+  "qualquer",
+  "nao sei",
+  "sei la",
+  "n/a",
+  "tudo um pouco",
+  "todos os processos",
+  "todas as areas",
+  "todos eles",
+]);
+
+function semAcento(texto: string): string {
+  return texto.normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+/**
+ * Diz se a resposta está genérica demais para servir à call.
+ *
+ * Só AVISA: quem decide seguir assim mesmo segue (regra do Yan, 18/12). Por isso
+ * erra para o lado de não incomodar quem respondeu direito: "CRM" e "Copy" são
+ * curtos e específicos, então o corte não é por tamanho de palavra, e sim por
+ * termo genérico e, onde há mínimo de palavras, por resposta que não chega a
+ * descrever passos.
+ */
+export function respostaGenerica(pergunta: Pergunta, valor: unknown): boolean {
+  if (!pergunta.avisoGenerico || typeof valor !== "string") return false;
+  const limpo = semAcento(valor.toLowerCase())
+    .replace(/[.,;:!?"'()]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (limpo.length === 0) return false;
+  if (RESPOSTAS_GENERICAS.has(limpo)) return true;
+  if (/^(tudo|todos|todas)\b/.test(limpo) && limpo.split(" ").length <= 3) return true;
+  return limpo.split(" ").length < pergunta.avisoGenerico.minimoPalavras;
 }

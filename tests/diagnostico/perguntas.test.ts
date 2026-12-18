@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 
-import { PERGUNTAS, perguntasDaTrilha, P } from "@/lib/diagnostico/perguntas";
+import { PERGUNTAS, perguntasDaTrilha, P, respostaGenerica } from "@/lib/diagnostico/perguntas";
 import { CRITERIOS_ICP } from "@/lib/diagnostico/tipos";
 
 /**
@@ -10,10 +10,13 @@ import { CRITERIOS_ICP } from "@/lib/diagnostico/tipos";
  */
 
 describe("cobertura dos 6 criterios do ICP", () => {
-  it("todo criterio tem ao menos uma pergunta", () => {
+  it("todo criterio tem ao menos uma pergunta, menos o patrocinador", () => {
+    // Desde 18/12 o patrocinador não tem pergunta: "quem é o responsável" saiu,
+    // e porte e papel não cortam mais (o funcionário que leva a ideia para a
+    // empresa passa). O teto dele no score-config é 0, então nada soma no vazio.
     const cobertos = new Set(PERGUNTAS.map((p) => p.criterioIcp).filter(Boolean));
     const semPergunta = CRITERIOS_ICP.filter((c) => !cobertos.has(c));
-    expect(semPergunta).toEqual([]);
+    expect(semPergunta).toEqual(["patrocinador"]);
   });
 
   it("nenhuma pergunta pontua fora dos criterios conhecidos", () => {
@@ -26,13 +29,14 @@ describe("cobertura dos 6 criterios do ICP", () => {
 });
 
 describe("limites de tamanho do formulario", () => {
-  // Teto subiu de 14 para 16 em 30/08, com os dois gates de compromisso. O teto
-  // existe por causa de abandono, então ele sobe com o que entra e nunca por
-  // conveniência: as duas perguntas novas são de um toque, sem digitação.
-  it("a trilha de empresa fica entre 10 e 16 perguntas", () => {
+  // Teto subiu de 14 para 16 em 30/08 e para 18 em 18/12. O teto existe por
+  // causa de abandono, então ele sobe com o que entra e nunca por conveniência:
+  // em 18/12 saíram três perguntas e entraram cinco, quatro delas de um toque,
+  // para o time chegar na call já sabendo volume, tempo e sistemas.
+  it("a trilha de empresa fica entre 10 e 18 perguntas", () => {
     const total = perguntasDaTrilha("empresa").length;
     expect(total).toBeGreaterThanOrEqual(10);
-    expect(total).toBeLessThanOrEqual(16);
+    expect(total).toBeLessThanOrEqual(18);
   });
 
   it("a trilha pessoal termina em no maximo 6", () => {
@@ -131,11 +135,11 @@ describe("integridade estrutural", () => {
   });
 });
 
-describe("os dois gates de compromisso", () => {
+describe("os gates de compromisso", () => {
   const trilha = perguntasDaTrilha("empresa");
 
-  it("nao pontuam: gate reprova, criterio soma", () => {
-    for (const id of [P.TEMPO_CALL, P.INVESTIMENTO]) {
+  it("os de dinheiro nao pontuam: gate decide, criterio informa", () => {
+    for (const id of [P.FATURAMENTO, P.INVESTIMENTO]) {
       expect(trilha.find((p) => p.id === id)?.criterioIcp).toBeUndefined();
     }
   });
@@ -148,14 +152,27 @@ describe("os dois gates de compromisso", () => {
     expect(ids).not.toContain(P.INVESTIMENTO);
   });
 
-  it("vem depois de tudo que qualifica e antes do contato", () => {
-    // Antes: pedágio na porta, e o lead sai sem ter descrito nada.
-    // Depois do contato: o consentimento pousa em cima do preço.
+  it("o filtro de dinheiro vem antes da descricao, e o contato fecha", () => {
+    // Invertido em 18/12 (decisão do Yan): até ali o dinheiro era a pergunta 15,
+    // e 16 leads paravam exatamente nela depois de descrever tudo. O filtro
+    // agora vem logo depois de empresa e porte, e a descrição detalhada só é
+    // pedida a quem segue. O contato continua por último, para o consentimento
+    // não pousar em cima do preço.
     const posicao = (id: string) => trilha.findIndex((p) => p.id === id);
-    expect(posicao(P.ACESSO)).toBeLessThan(posicao(P.TEMPO_CALL));
-    expect(posicao(P.TEMPO_CALL)).toBeLessThan(posicao(P.INVESTIMENTO));
-    expect(posicao(P.INVESTIMENTO)).toBeLessThan(posicao(P.CONTATO));
+    expect(posicao(P.PORTE)).toBeLessThan(posicao(P.FATURAMENTO));
+    expect(posicao(P.FATURAMENTO)).toBeLessThan(posicao(P.INVESTIMENTO));
+    expect(posicao(P.INVESTIMENTO)).toBeLessThan(posicao(P.PROCESSOS));
+    expect(posicao(P.PROCESSOS)).toBeLessThan(posicao(P.PROCESSO));
+    expect(posicao(P.TEMPO_CALL)).toBeLessThan(posicao(P.CONTATO));
     expect(posicao(P.CONTATO)).toBe(trilha.length - 1);
+  });
+
+  it("sistemas tem Outros com campo livre que nao vira passo", () => {
+    const ids = trilha.map((p) => p.id);
+    expect(ids).toContain(P.SISTEMAS);
+    expect(ids).not.toContain(P.SISTEMAS_OUTROS);
+    const sistemas = trilha.find((p) => p.id === P.SISTEMAS);
+    expect(sistemas?.opcoes?.map((o) => o.id)).toContain("outros");
   });
 
   it("o gate de dinheiro nao tem escapatoria de nao sei", () => {
@@ -164,5 +181,39 @@ describe("os dois gates de compromisso", () => {
     const opcoes = trilha.find((p) => p.id === P.INVESTIMENTO)?.opcoes ?? [];
     expect(opcoes.map((o) => o.id)).not.toContain("nao_sei");
     expect(opcoes.length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("aviso de resposta generica (avisa, nunca corta)", () => {
+  const processo = PERGUNTAS.find((p) => p.id === P.PROCESSO)!;
+  const comoFunciona = PERGUNTAS.find((p) => p.id === P.COMO_FUNCIONA)!;
+
+  it.each(["Tudo", "tudo.", "Todos os processos", "aquele", "não sei", "Tudo mesmo"])(
+    "'%s' recebe o aviso",
+    (resposta) => {
+      expect(respostaGenerica(processo, resposta)).toBe(true);
+    },
+  );
+
+  it.each(["CRM", "Copy", "Emissão de pedido", "Cobrança de cliente atrasado"])(
+    "'%s' passa sem aviso: curto e especifico nao e generico",
+    (resposta) => {
+      expect(respostaGenerica(processo, resposta)).toBe(false);
+    },
+  );
+
+  it("como funciona com poucas palavras recebe o aviso", () => {
+    expect(respostaGenerica(comoFunciona, "manual no excel")).toBe(true);
+    expect(
+      respostaGenerica(
+        comoFunciona,
+        "O vendedor recebe o pedido no WhatsApp, digita no Omie e o financeiro confere no fim do dia",
+      ),
+    ).toBe(false);
+  });
+
+  it("pergunta sem aviso declarado nunca avisa", () => {
+    const frequencia = PERGUNTAS.find((p) => p.id === P.FREQUENCIA)!;
+    expect(respostaGenerica(frequencia, "tudo")).toBe(false);
   });
 });

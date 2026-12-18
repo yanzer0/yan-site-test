@@ -15,7 +15,7 @@ import { useEffect, useState } from "react";
 import type { Faixa, OfertaAlternativa } from "@/lib/diagnostico/tipos";
 import { CalAgenda } from "./CalAgenda";
 
-const LINK_KIT = "https://useinfuser.com/kit-segundo-cerebro";
+const LINK_PREDIO = "https://useinfuser.com/legiao";
 
 // URLs que o GTM usa como conversão do pixel (pedido do Iago, 09/10/2026). A
 // query string vai junto porque é nela que chega o rastreio de origem (?sck=).
@@ -69,7 +69,12 @@ export function caminhoDoCal(url: string): string | null {
 }
 
 /**
- * O convite para a call, idêntico para quem paga e para quem não paga.
+ * O convite da call gratuita, a de quem passou nos gates.
+ *
+ * Até 18/12 ele era idêntico para quem pagava e para quem não pagava. Desde
+ * então quem paga recebe outra entrega (`ConviteDoMapeamento`), mas a regra de
+ * 17/08 abaixo continua valendo para os dois: nenhuma tela desqualifica e cobra
+ * ao mesmo tempo.
  *
  * 🔴 Decisão do Yan, 17/08: a call é o PRODUTO, e o Mapa é o bônus que ela
  * entrega. Antes, quem não passava no corte lia "a call gratuita não é o melhor
@@ -126,47 +131,71 @@ function ConviteDaCall({ processo }: { readonly processo: string }) {
 }
 
 /**
- * O Kit, com o que sustenta o preço listado, e o botão que leva à venda.
+ * O Prédio dos Agentes, a oferta de entrada desde 14/12 (decisão do método
+ * Maxxima). Substituiu o Kit Segundo Cérebro, que ficou em stand-by.
  *
- * Um componente só para os dois caminhos que chegam aqui (uso pessoal e empresa
- * que não vai à call) pelo mesmo motivo que existe o `ConviteDaCall`: texto
- * duplicado por faixa diverge com o tempo e ninguém percebe.
+ * 🔴 Cada fato daqui foi copiado de `public/legiao.html`, a página que recebe o
+ * clique: R$ 67 uma vez, 80 especialistas em 7 andares, Claude ou Codex, guia de
+ * ativação, 7 dias de garantia. Mudou lá, muda aqui. Já houve preço divergente
+ * entre esta caixa e a página do Kit em produção. E nada de "trabalham 24h":
+ * a página não promete isso e o produto não faz isso.
  *
- * 🔴 O preço aqui já esteve ERRADO em produção: dizia "pagamento único de
- * R$ 67" enquanto a página cobra assinatura mensal a partir de R$ 37 (Starter),
- * com R$ 67 sendo o plano do meio. Quem clicava batia num preço diferente do
- * que acabou de ler. Qualquer mudança de preço nesta caixa se confere em
- * `src/app/kit-segundo-cerebro/pagina.html`, que é a página que recebe o clique.
- *
- * O que sustenta a oferta é a lista do que vem dentro, nunca adjetivo. Mesma
- * disciplina do bloco do Mapa: o lead conclui o valor sozinho, e conclusão
- * própria não gera reatância.
+ * O que sustenta a oferta é a lista do que vem dentro, nunca adjetivo.
  */
-function OfertaSegundoCerebro({ abertura }: { readonly abertura: React.ReactNode }) {
+function OfertaPredio({ abertura }: { readonly abertura: React.ReactNode }) {
   return (
     <div className="dg-oferta">
-      <div className="dg-oferta-nome">Kit Segundo Cérebro</div>
+      <div className="dg-oferta-nome">Prédio dos Agentes</div>
       {abertura}
       <ul className="dg-inclui">
-        <li>Um cérebro privado onde ficam os seus projetos, decisões, ideias e contexto</li>
-        <li>
-          Conecta no Claude ou no Codex que você já usa, e a partir daí a IA responde com o que
-          está lá dentro
-        </li>
-        <li>Você pede em português normal, sem estrutura para acertar nem pasta para manter</li>
-        <li>
-          Nos planos acima do inicial vêm junto o Kit de Skills e os cinco agentes base da Infuser
-        </li>
-        <li>Tutorial de ativação e conexão, para você ligar sozinho no mesmo dia</li>
+        <li>80 especialistas de marketing e vendas, organizados em 7 andares</li>
+        <li>Copy, tráfego, vendas e oferta, cada um com o método de uma referência da área</li>
+        <li>Funciona no Claude e no Codex que você já usa</li>
+        <li>Guia de ativação passo a passo, sem programar</li>
+        <li>Atualizações sem pagar de novo</li>
       </ul>
       <p>
-        São três planos, a partir de <strong>R$ 37 por mês</strong>. É assinatura mensal, e a
-        assinatura da IA que você já usa continua contratada à parte.
+        São <strong>R$ 67, pagos uma vez</strong>, com 7 dias de garantia. A assinatura da IA que
+        você já usa continua à parte.
       </p>
-      <a className="dg-cta" href={LINK_KIT} target="_blank" rel="noopener noreferrer">
-        Ver os planos do Segundo Cérebro
+      <a className="dg-cta" href={LINK_PREDIO} target="_blank" rel="noopener noreferrer">
+        Conhecer o Prédio dos Agentes
       </a>
     </div>
+  );
+}
+
+/**
+ * O mapeamento pago (decisão do Yan, 18/12). Não é mais "a mesma call, paga":
+ * é uma hora com quem executa o processo mostrando um caso real na tela, e a
+ * entrega é o fluxo de hoje e o fluxo proposto (Protocolo Catalisador). Quem
+ * quiser seguir depois vai para as calls de proposta.
+ */
+function ConviteDoMapeamento({ processo }: { readonly processo: string }) {
+  const oProcesso = processo || "o processo que você escolheu";
+
+  return (
+    <>
+      <p>
+        Uma hora, por vídeo. Quem faz <strong>{oProcesso}</strong> no dia a dia mostra um caso real
+        na tela, e a gente desenha cada passo junto com vocês.
+      </p>
+
+      <div className="dg-oferta">
+        <div className="dg-oferta-nome">O que você recebe depois</div>
+        <ul className="dg-inclui">
+          <li>O fluxo de hoje, etapa por etapa, com quem faz, em qual ferramenta e quanto tempo leva</li>
+          <li>Onde ele trava, e o que isso custa em retrabalho e prazo</li>
+          <li>O fluxo proposto: como o mesmo processo fica com IA e automação</li>
+          <li>O que não vale automatizar aí dentro, dito com todas as letras</li>
+          <li>Por onde começar, destrinchado em passos</li>
+        </ul>
+        <p>
+          O material é seu. Se fizer sentido seguir, a gente marca a conversa da proposta; se não
+          fizer, você implementa com quem quiser.
+        </p>
+      </div>
+    </>
   );
 }
 
@@ -228,14 +257,14 @@ export function Desfecho({ faixa, nome, processo, email, oferta, urlCal, urlMapa
           Boa, <em>{eu}</em>.
         </h2>
         <p>
-          Pelo que você contou, o que você quer é organizar o seu próprio contexto, e para isso a
-          call de diagnóstico de empresa não serve.
+          Pelo que você contou, o que você quer é usar IA no seu próprio dia a dia, e a call de
+          diagnóstico é feita para processo de empresa.
         </p>
-        <OfertaSegundoCerebro
+        <OfertaPredio
           abertura={
             <p>
-              É o sistema que o Yan usa todo dia para não reexplicar as coisas para a IA a cada
-              conversa.
+              O caminho mais curto é colocar especialistas prontos dentro da IA que você já usa, e
+              pedir a eles o trabalho.
             </p>
           }
         />
@@ -243,24 +272,24 @@ export function Desfecho({ faixa, nome, processo, email, oferta, urlCal, urlMapa
     );
   }
 
-  // Empresa que não vai para a agenda: ela declarou não ter a hora que a call
-  // custa. Vender a MESMA hora, cobrando por ela, seria devolver o obstáculo
-  // com preço. O que sobra de honesto é o produto que ele usa sozinho.
+  // Empresa que não vai para call nenhuma: não tem a hora que a call custa, ou
+  // investe até R$ 500 por mês. Vender uma hora, cobrando por ela, seria
+  // devolver o obstáculo com preço. O honesto é o produto que ele usa sozinho.
   //
   // Continua valendo o FR-017: em nenhuma linha aqui ele lê veredito sobre o
   // próprio encaixe. O que ele lê é a própria resposta dele, devolvida.
-  if (oferta === "kit") {
+  if (oferta === "predio") {
     return (
       <div className="dg-desfecho">
         <h2 className="dg-h1">
           Anotado, <em>{eu}</em>.
         </h2>
-        <OfertaSegundoCerebro
+        <OfertaPredio
           abertura={
             <p>
-              O mapa da sua operação sai de uma hora de conversa, e essa hora não cabe na sua
-              agenda por enquanto. Dá para começar pelo lado que não depende de reunião: parar de
-              reexplicar a sua operação para a IA toda vez que abre uma conversa nova.
+              Um projeto sob medida pede reunião e investimento todo mês, e pelo que você contou
+              isso não cabe agora. Dá para começar pelo lado que você ativa sozinho, no seu tempo:
+              especialistas prontos dentro da IA que você já usa.
             </p>
           }
         />
@@ -268,18 +297,14 @@ export function Desfecho({ faixa, nome, processo, email, oferta, urlCal, urlMapa
     );
   }
 
-  // `nao_icp_empresa` e `revisao`, os dois no mesmo destino: a MESMA call, paga.
-  //
-  // As faixas continuam separadas no banco, porque é delas que sai a calibração
-  // dos pesos. O que se unifica é o que o lead vê, e ele não vê faixa nenhuma:
-  // vê o mesmo convite que o qualificado, com o preço no lugar do calendário.
+  // `nao_icp_empresa` com oferta de call paga: o mapeamento do processo.
   return (
     <div className="dg-desfecho">
       <h2 className="dg-h1">
-        Então vamos marcar, <em>{eu}</em>.
+        Vamos mapear esse processo, <em>{eu}</em>.
       </h2>
 
-      <ConviteDaCall processo={processo} />
+      <ConviteDoMapeamento processo={processo} />
 
       {/* 🔴 O PREÇO só existe junto com o caminho de compra. Card que anuncia
           R$ 197 sem botão é pior que card nenhum: o lead decide comprar e bate
@@ -287,11 +312,11 @@ export function Desfecho({ faixa, nome, processo, email, oferta, urlCal, urlMapa
       {urlMapa ? (
         <div className="dg-oferta dg-oferta-fechamento">
           <div className="dg-oferta-nome">
-            A call custa <strong>R$ 197</strong>
+            O mapeamento custa <strong>R$ 197</strong>
           </div>
           <p>Você escolhe o horário logo depois do pagamento.</p>
           <a className="dg-cta" href={urlMapa} target="_blank" rel="noopener noreferrer">
-            Agendar a call
+            Agendar o mapeamento
           </a>
         </div>
       ) : (

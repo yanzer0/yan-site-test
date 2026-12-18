@@ -4,7 +4,9 @@
  * Função pura: sem I/O, sem banco, sem data. Isso é o que torna as fronteiras
  * testáveis sem subir nada. Contrato: contracts/score.md.
  *
- * O score NUNCA vai para o cliente. Ele decide a faixa, e a faixa decide o texto.
+ * O score NUNCA vai para o cliente. Desde 18/12 ele não decide a faixa: os gates
+ * decidem, e o score fica como leitura para quem conduz a call. Medido em 66
+ * leads (05/10 a 18/12): cortados e qualificados tinham o mesmo score, 13 a 16.
  */
 
 import { P, RESPOSTA_USO_PESSOAL } from "./perguntas";
@@ -22,10 +24,15 @@ import type {
 const MOTIVO = {
   USO_PESSOAL: "uso_pessoal_declarado",
   SEM_RECORRENCIA: "processo_sem_recorrencia",
+  /** Não é mais aplicado desde 18/12; fica porque leads antigos têm o motivo gravado. */
   SEM_DONO_SEM_DECISAO: "sem_dono_do_processo_e_sem_poder_de_decisao",
   SEM_TEMPO: "sem_tempo_para_a_call",
+  /** Investe por mês, mas abaixo do piso da call gratuita (R$ 500 a R$ 3 mil). */
   SEM_INVESTIMENTO: "investimento_minimo_nao_cabe",
+  /** Até R$ 500 por mês, ou sem resposta: não sustenta nem o mapeamento. */
+  INVESTIMENTO_ENTRADA: "investimento_abaixo_do_mapeamento",
   SEM_TEMPO_E_SEM_INVESTIMENTO: "sem_tempo_e_investimento_nao_cabe",
+  FATURAMENTO_BAIXO: "faturamento_abaixo_de_15_mil",
 } as const;
 
 /**
@@ -39,6 +46,9 @@ const MOTIVO = {
 const MOTIVOS_SEM_CALL: readonly string[] = [
   MOTIVO.SEM_TEMPO,
   MOTIVO.SEM_TEMPO_E_SEM_INVESTIMENTO,
+  // Quem investe até R$ 500 por mês não paga R$ 197 por uma hora com
+  // proveito: o produto de entrada resolve mais por menos.
+  MOTIVO.INVESTIMENTO_ENTRADA,
 ];
 
 function lerUnica(respostas: Respostas, id: string): string {
@@ -88,7 +98,8 @@ function pontuarDor(respostas: Respostas, config: ConfigScore): number {
 
 /** Fonte digital é o que dá para ler. Papel e memória não são acessáveis. */
 function pontuarInformacao(respostas: Respostas, config: ConfigScore): number {
-  const fontes = lerMultipla(respostas, P.ONDE_INFORMACAO);
+  // Leads anteriores a 18/12 responderam "onde está a informação"; os novos, "sistemas".
+  const fontes = [...lerMultipla(respostas, P.SISTEMAS), ...lerMultipla(respostas, P.ONDE_INFORMACAO)];
   const digitais = fontes.filter((f) => config.pontos.fontesDigitais.includes(f));
 
   if (digitais.length >= 2) {
@@ -113,9 +124,8 @@ function pontuarPorTabela(
 }
 
 /**
- * Cortes duros. Avaliados ANTES da soma porque a decisão deles não é negociável
- * por pontuação: um lead sem processo recorrente não tem o que automatizar, e um
- * sem dono nem poder de decisão não tem como avançar por melhor que o resto pareça.
+ * Os gates que decidem a faixa. Quem passa em todos vai para a call gratuita;
+ * o motivo de quem não passa escolhe a alternativa (mapeamento pago ou Prédio).
  */
 function aplicarCorteDuro(respostas: Respostas, config: ConfigScore): { faixa: Faixa; motivo: string } | null {
   if (lerUnica(respostas, P.TIPO_USO) === RESPOSTA_USO_PESSOAL) {
@@ -131,37 +141,36 @@ function aplicarCorteDuro(respostas: Respostas, config: ConfigScore): { faixa: F
   // submissão é pública, e um POST que simplesmente omite o campo passaria por
   // um teste de igualdade. Gate que se atravessa apagando o campo não é gate.
   const semTempo = !config.cortesDuros.tempoAceito.includes(lerUnica(respostas, P.TEMPO_CALL));
-  const semInvestimento = !config.cortesDuros.investimentoAceito.includes(
-    lerUnica(respostas, P.INVESTIMENTO),
-  );
+  const investimento = lerUnica(respostas, P.INVESTIMENTO);
+  const cabeCallGratuita = config.cortesDuros.investimentoAceito.includes(investimento);
+  const cabeMapeamento = config.cortesDuros.investimentoMapeamento.includes(investimento);
 
-  if (semTempo && semInvestimento) {
+  if (semTempo && !cabeCallGratuita) {
     return { faixa: "nao_icp_empresa", motivo: MOTIVO.SEM_TEMPO_E_SEM_INVESTIMENTO };
   }
   if (semTempo) {
     return { faixa: "nao_icp_empresa", motivo: MOTIVO.SEM_TEMPO };
   }
-  if (semInvestimento) {
+  if (!cabeCallGratuita && !cabeMapeamento) {
+    return { faixa: "nao_icp_empresa", motivo: MOTIVO.INVESTIMENTO_ENTRADA };
+  }
+  if (!cabeCallGratuita) {
     return { faixa: "nao_icp_empresa", motivo: MOTIVO.SEM_INVESTIMENTO };
+  }
+
+  // Faturamento só tira da call GRATUITA (regra do Yan, 18/12): abaixo de
+  // R$ 15 mil por mês, R$ 3 mil por mês pesa demais, mas o mapeamento cabe.
+  if (!config.cortesDuros.faturamentoAceito.includes(lerUnica(respostas, P.FATURAMENTO))) {
+    return { faixa: "nao_icp_empresa", motivo: MOTIVO.FATURAMENTO_BAIXO };
   }
 
   if (lerUnica(respostas, P.FREQUENCIA) === config.cortesDuros.frequenciaEliminatoria) {
     return { faixa: "nao_icp_empresa", motivo: MOTIVO.SEM_RECORRENCIA };
   }
 
-  const semDono = lerUnica(respostas, P.RESPONSAVEL) === config.cortesDuros.patrocinadorAusente;
-  const semDecisao = lerUnica(respostas, P.DECISAO) === config.cortesDuros.decisaoAusente;
-  if (semDono && semDecisao) {
-    return { faixa: "nao_icp_empresa", motivo: MOTIVO.SEM_DONO_SEM_DECISAO };
-  }
-
+  // Porte e "não sou eu quem decide" NÃO cortam desde 18/12: quem preenche
+  // pode ser o funcionário levando a ideia para dentro da empresa.
   return null;
-}
-
-function faixaPorScore(score: number, config: ConfigScore): Faixa {
-  if (score >= config.limiares.qualificadoMin) return "qualificado";
-  if (score >= config.limiares.revisaoMin) return "revisao";
-  return "nao_icp_empresa";
 }
 
 /**
@@ -178,7 +187,7 @@ export function avaliar(respostas: Respostas, config: ConfigScore): Avaliacao {
     { criterio: "informacao_disponivel", pontos: pontuarInformacao(respostas, config), teto: config.tetos.informacao_disponivel },
     { criterio: "patrocinador", pontos: pontuarPorTabela(respostas, P.RESPONSAVEL, config.pontos.patrocinador, config.tetos.patrocinador), teto: config.tetos.patrocinador },
     { criterio: "caminho_decisao", pontos: pontuarPorTabela(respostas, P.DECISAO, config.pontos.decisao, config.tetos.caminho_decisao), teto: config.tetos.caminho_decisao },
-    { criterio: "disposicao_colaborar", pontos: pontuarPorTabela(respostas, P.ACESSO, config.pontos.colaboracao, config.tetos.disposicao_colaborar), teto: config.tetos.disposicao_colaborar },
+    { criterio: "disposicao_colaborar", pontos: pontuarPorTabela(respostas, P.TEMPO_CALL, config.pontos.colaboracao, config.tetos.disposicao_colaborar), teto: config.tetos.disposicao_colaborar },
   ];
 
   const score = porCriterio.reduce((total, c) => total + c.pontos, 0);
@@ -186,7 +195,7 @@ export function avaliar(respostas: Respostas, config: ConfigScore): Avaliacao {
 
   return {
     score,
-    faixa: corte ? corte.faixa : faixaPorScore(score, config),
+    faixa: corte ? corte.faixa : "qualificado",
     motivoCorte: corte ? corte.motivo : null,
     pontosPorCriterio: porCriterio,
     versaoScore: config.versao,
@@ -202,14 +211,15 @@ export const MOTIVOS_CORTE = MOTIVO;
  * cobre saídas de naturezas diferentes, e é o motivo que separa quem ainda pode
  * comprar uma call de quem não pode comprar call nenhuma.
  *
- * Quem falhou SÓ o gate de dinheiro continua na call paga de propósito:
- * R$ 197 não é R$ 3.000, e o Mapa é entregável fechado que não depende de ele
- * sustentar o projeto inteiro.
+ * Quem investe de R$ 500 a R$ 3 mil por mês, fatura até R$ 15 mil ou tem processo
+ * esporádico vai para o mapeamento pago: projeto simples cabe nessa faixa, e o
+ * mapeamento é entregável fechado (fluxo atual e fluxo proposto) que não depende
+ * de ele sustentar a implementação inteira.
  */
 export function ofertaAlternativa(avaliacao: Avaliacao): OfertaAlternativa {
-  if (avaliacao.faixa === "nao_icp_pessoal") return "kit";
+  if (avaliacao.faixa === "nao_icp_pessoal") return "predio";
   if (avaliacao.motivoCorte !== null && MOTIVOS_SEM_CALL.includes(avaliacao.motivoCorte)) {
-    return "kit";
+    return "predio";
   }
   return "call_paga";
 }

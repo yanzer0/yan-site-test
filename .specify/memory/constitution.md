@@ -12,9 +12,9 @@ A venda tem duas conversas. A Call 1 é diagnóstico puro: sem demo comercial, s
 
 Nenhuma superfície construída aqui pode exibir faixa de preço, tabela, nome de plano ou promessa de entrega antes do diagnóstico. Isso inclui formulário, e-mail de confirmação, página de agendamento, mensagem automática e o próprio mapa de diagnóstico.
 
-**Exceção única, decidida pelo Yan (emenda 1.1.0 de 30/08/2026, reescrita pela 1.2.0 de 05/10/2026): o gate de investimento do formulário pergunta FAIXA.** As faixas são nossas e fechadas, com os cortes exatos dos degraus de setup do `pricing.md` (R$ 3, 5, 9 e 12 mil). A mais baixa, abaixo do piso, reprova. O lead escolhe entre elas, nunca digita um número.
+**Exceção, decidida pelo Yan (emenda 1.1.0 de 30/08/2026, reescrita pela 1.2.0 de 05/10/2026 e pela 1.3.0 de 18/12/2026): as duas perguntas de filtro do formulário perguntam FAIXA.** Faturamento mensal (R$ 15 mil, 50 mil, 200 mil, 1 milhão) e investimento POR MÊS (R$ 500, 1.500, 3 mil, 5 mil). As faixas são nossas e fechadas; o lead escolhe entre elas, nunca digita um número.
 
-O que continua proibido em toda superfície, a pergunta incluída: mensalidade, setup, nome de plano, e qualquer valor fora desses cortes. O guard `copy.test.ts` prende a lista exata de valores e o vocabulário de estrutura.
+O que continua proibido em toda superfície, as perguntas incluídas: mensalidade como nome de cobrança, setup, nome de plano, e qualquer valor fora desses cortes. O guard `copy.test.ts` prende a lista exata de valores e o vocabulário de estrutura.
 
 Fonte: `_knowledge/comercial/direcionamento-estrategico.md` (decisão de 02/08/2026), `_empresa/identidade/pricing.md` (política v3, princípio 2), `_decisions/2026-08-30-gate-de-tempo-e-investimento-no-formulario.md` e `_decisions/2026-10-05-gate-de-investimento-por-faixa.md`.
 
@@ -122,6 +122,16 @@ Todo pull request declara quais princípios ele toca e como os respeita.
 
 ## Emendas
 
+### 1.3.0 (2026-12-18) - formulário v2: filtro primeiro, faixa pelos gates
+
+**O que muda:** o filtro (porte, faturamento, investimento mensal) vem logo depois de empresa, e a descrição do processo só depois dele. O gate de dinheiro passa a ser mensal, porque a implementação é recorrente e o setup é negociado à parte. A faixa sai dos gates, não do score: a partir de R$ 3 mil por mês e faturamento acima de R$ 15 mil (ou não sabe) vai para a call gratuita; de R$ 500 a R$ 3 mil, faturamento até R$ 15 mil ou processo esporádico vai para o mapeamento pago (fluxo atual e fluxo proposto); até R$ 500, sem tempo ou uso pessoal vai para o Prédio dos Agentes. Porte e "não sou eu quem decide" deixam de cortar. Resposta genérica de processo recebe aviso e nunca corta.
+
+**Por que:** 66 leads entre 05/10 e 18/12. O score dava 13 a 16 para cortados e qualificados, e o único filtro que separava era o dinheiro, que vinha na pergunta 15: 16 leads pararam nela depois de descrever tudo.
+
+**Fonte do brain que mudou junto:** `_decisions/2026-12-18-formulario-diagnostico-v2.md` e a ficha `_projetos/funil-diagnostico-captura.md`.
+
+**O que precisa ser refeito:** o gerador do mapa (spec 002) proíbe o "como", então o fluxo proposto do mapeamento pago sai manual até a spec ser emendada.
+
 ### 1.2.0 (2026-10-05) - gate de investimento por faixa
 
 **O que muda:** a pergunta 15 deixa de ser sim/não sobre o piso e vira escolha entre faixas: Menos de R$ 3 mil (reprova), Entre R$ 3 mil e R$ 5 mil, Entre R$ 5 mil e R$ 9 mil, Entre R$ 9 mil e R$ 12 mil, Mais de R$ 12 mil. Enunciado: "Quanto a sua empresa está disposta a investir hoje para resolver o que você descreveu?". Princípios I, II e II-b reescritos.
@@ -148,4 +158,4 @@ Todo pull request declara quais princípios ele toca e como os respeita.
 
 **Risco assumido, declarado:** o lead passa a conhecer o piso antes da Call 1. É piso e não faixa, mas é preço, e o princípio I existia justamente para não haver nenhum. Sinal de reavaliação: taxa de abandono na pergunta 15 e proporção de leads que reprovam só o gate de dinheiro.
 
-**Version**: 1.2.0 | **Ratified**: 2026-08-14 | **Last Amended**: 2026-10-05
+**Version**: 1.3.0 | **Ratified**: 2026-08-14 | **Last Amended**: 2026-12-18

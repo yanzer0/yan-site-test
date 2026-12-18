@@ -198,6 +198,16 @@
   flex-direction: column;
   gap: 10px;
 }
+.dg-opcoes[data-densa="true"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.dg-opcoes[data-densa="true"] .dg-opcao {
+  padding: 11px 12px;
+  gap: 10px;
+  font-size: 14px;
+}
 .dg-opcao {
   display: flex;
   align-items: center;
@@ -277,6 +287,21 @@
   color: var(--amber);
   font-size: 13.5px;
   margin-top: 12px;
+}
+
+/* Aviso de resposta vaga: pede atenção sem bloquear, por isso não usa o
+   vermelho de erro nem desabilita o botão. Mesma régua do .dg-nota. */
+.dg-aviso {
+  font-size: 14px;
+  color: var(--text-2);
+  border-left: 2px solid var(--amber);
+  padding-left: 14px;
+  margin-top: 16px;
+}
+
+/* Campo que nasce dentro de uma pergunta (o "Outros" de sistemas). */
+.dg-sub {
+  margin-top: 16px;
 }
 
 /* ── consentimento ── */

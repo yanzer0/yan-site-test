@@ -56,6 +56,16 @@ export interface Pergunta {
   readonly opcoes?: readonly OpcaoPergunta[];
   /** Presente somente nas perguntas que pontuam. Ausente = identificação ou contexto. */
   readonly criterioIcp?: CriterioIcp;
+  /**
+   * Resposta livre genérica ("tudo", curta demais) mostra este aviso no primeiro
+   * "Continuar". Nunca bloqueia: o segundo clique segue.
+   */
+  readonly avisoGenerico?: { readonly texto: string; readonly minimoPalavras: number };
+  /**
+   * Subpergunta: não vira passo, aparece dentro de `pergunta` quando a opção
+   * `opcao` está marcada, e só então é obrigatória.
+   */
+  readonly dentroDe?: { readonly pergunta: string; readonly opcao: string };
 }
 
 /**
@@ -104,8 +114,6 @@ export interface ConfigScore {
   };
   readonly cortesDuros: {
     readonly frequenciaEliminatoria: string;
-    readonly patrocinadorAusente: string;
-    readonly decisaoAusente: string;
     /**
      * Gates de compromisso: as respostas que PASSAM, não a que elimina.
      *
@@ -114,7 +122,12 @@ export interface ConfigScore {
      * POST sem o campo atravessar o gate.
      */
     readonly tempoAceito: readonly string[];
+    /** Faixas mensais que vão para a call gratuita. */
     readonly investimentoAceito: readonly string[];
+    /** Faixas mensais que vão para o mapeamento pago. Fora das duas: produto de entrada. */
+    readonly investimentoMapeamento: readonly string[];
+    /** Faturamento que pode ir para a call gratuita. Fora da lista: mapeamento pago. */
+    readonly faturamentoAceito: readonly string[];
   };
 }
 
@@ -126,7 +139,7 @@ export interface ConfigScore {
  * saída pedem coisas opostas, e a faixa sozinha não distingue: quem não tem uma
  * hora não compra uma hora, por mais barata que ela seja.
  */
-export const OFERTAS_ALTERNATIVAS = ["call_paga", "kit"] as const;
+export const OFERTAS_ALTERNATIVAS = ["call_paga", "predio"] as const;
 
 export type OfertaAlternativa = (typeof OFERTAS_ALTERNATIVAS)[number];
 

@@ -94,12 +94,14 @@ describe("FR-017: nenhuma faixa comunica desqualificacao", () => {
     }
   });
 
-  it("as duas faixas compartilham o convite, em vez de textos paralelos", () => {
-    // Um componente só para os dois desfechos. Se alguém duplicar o texto por
-    // faixa, elas voltam a divergir com o tempo sem ninguém perceber, que é
-    // exatamente como a recusa nasceu.
+  it("cada caminho de call tem o seu convite, sem veredito", () => {
+    // Até 18/12 as duas faixas dividiam o mesmo convite. Desde então a paga é
+    // o mapeamento, com entrega própria (fluxo atual e proposto, decisão do
+    // Yan). Continua valendo: nenhum dos dois convites dá veredito, e o preço
+    // só aparece junto do botão.
     expect(desfecho).toContain("ConviteDaCall");
-    expect(desfecho).toContain("Agendar a call");
+    expect(desfecho).toContain("ConviteDoMapeamento");
+    expect(desfecho).toContain("Agendar o mapeamento");
   });
 });
 
@@ -151,24 +153,37 @@ describe("nunca dizer que o material foi gerado por IA", () => {
 
 describe("principio I: nenhum preco antes do diagnostico", () => {
   /**
-   * 🔴 Regra amendada em 30/08 (constitution 1.1.0) e em 05/10 (1.2.0),
-   * decisões do Yan.
+   * 🔴 Regra amendada em 30/08 (constitution 1.1.0), 05/10 (1.2.0) e 18/12
+   * (1.3.0), decisões do Yan.
    *
-   * Antes: nenhuma pergunta podia citar valor. Agora: UMA pode, e só ela, e só
-   * com os cortes da tabela viva. O guard prende os NÚMEROS: mudar a tabela sem
-   * passar por aqui reprova.
+   * Antes: nenhuma pergunta podia citar valor. Agora: DUAS podem, as de filtro
+   * (faturamento e investimento mensal), e só com as faixas da tabela. O guard
+   * prende os NÚMEROS: mudar uma faixa sem passar por aqui reprova.
    */
-  it("so a pergunta-gate de investimento cita valor", () => {
+  it("so as perguntas de faturamento e de investimento citam valor", () => {
     const comValor = PERGUNTAS.filter((p) =>
       /r\$|reais/i.test([p.enunciado, ...(p.opcoes ?? []).map((o) => o.rotulo)].join(" ")),
     );
-    expect(comValor.map((p) => p.id)).toEqual([P.INVESTIMENTO]);
+    expect(comValor.map((p) => p.id)).toEqual([P.FATURAMENTO, P.INVESTIMENTO]);
+  });
+
+  it("o faturamento cita so as faixas da tabela", () => {
+    const pergunta = PERGUNTAS.find((p) => p.id === P.FATURAMENTO);
+    const valor = /R\$\s?[\d.,]+(?:\s?(?:milhão|mil))?/g;
+    expect(pergunta?.enunciado.match(valor) ?? []).toEqual([]);
+    const nasOpcoes = (pergunta?.opcoes ?? []).flatMap((o) => o.rotulo.match(valor) ?? []);
+    expect([...new Set(nasOpcoes)]).toEqual([
+      "R$ 15 mil",
+      "R$ 50 mil",
+      "R$ 200 mil",
+      "R$ 1 milhão",
+    ]);
   });
 
   it("o gate cita so os cortes da tabela, e o enunciado nao cita numero", () => {
-    // Regra do Yan, 05/10: a pergunta é de FAIXA, e as faixas são nossas. Os
-    // cortes são os degraus de setup do `pricing.md` v3 (3, 5, 9, 12). Mudar a
-    // tabela sem passar por aqui reprova.
+    // Regra do Yan, 05/10: a pergunta é de FAIXA, e as faixas são nossas.
+    // Desde 18/12 as faixas são mensais: 500 separa o produto de entrada do
+    // mapeamento pago, 3 mil separa o mapeamento da call gratuita.
     //
     // Lista fechada, e não busca por proibido: assim reprova QUALQUER número
     // novo ou alterado, inclusive um que ninguém pensou em proibir.
@@ -176,7 +191,7 @@ describe("principio I: nenhum preco antes do diagnostico", () => {
     const valor = /R\$\s?[\d.,]+(?:\s?mil)?/g;
     expect(gate?.enunciado.match(valor) ?? []).toEqual([]);
     const nasOpcoes = (gate?.opcoes ?? []).flatMap((o) => o.rotulo.match(valor) ?? []);
-    expect([...new Set(nasOpcoes)]).toEqual(["R$ 3 mil", "R$ 5 mil", "R$ 9 mil", "R$ 12 mil"]);
+    expect([...new Set(nasOpcoes)]).toEqual(["R$ 500", "R$ 1.500", "R$ 3 mil", "R$ 5 mil"]);
   });
 
   it("o gate nao presume um processo so", () => {
@@ -187,16 +202,15 @@ describe("principio I: nenhum preco antes do diagnostico", () => {
   });
 
   it("o gate nao descreve estrutura de cobranca", () => {
-    // Mensalidade, setup, nome de plano e degrau continuam banidos da
-    // superfície inteira (princípio I). As emendas abriram exceção só para os
-    // cortes de faixa, no enunciado e nas opções.
+    // Setup, nome de plano e degrau continuam banidos da superfície inteira
+    // (princípio I). As emendas abriram exceção para os cortes de faixa e, em
+    // 18/12, para "por mês": o gate mede a capacidade MENSAL, porque o setup é
+    // negociado à parte e não entra no formulário.
     const gate = PERGUNTAS.find((p) => p.id === P.INVESTIMENTO);
     const texto = [gate?.enunciado ?? "", ...(gate?.opcoes ?? []).map((o) => o.rotulo)]
       .join(" ")
       .toLowerCase();
     for (const estrutura of [
-      "por mês",
-      "mensal",
       "mensalidade",
       "implantação",
       "setup",

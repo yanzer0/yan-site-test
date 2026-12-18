@@ -73,12 +73,14 @@ export default async function DiagnosticoPagoPage({
               Agora é <em>escolher o horário</em>.
             </h1>
             <p className="dg-lead">
-              A conversa é de uma hora, por vídeo. A gente mapeia como o seu processo funciona hoje
-              e onde IA e automação encaixam, e depois você recebe esse mapa por escrito.
+              O mapeamento é de uma hora, por vídeo. Quem faz o processo no dia a dia mostra um
+              caso real na tela, e a gente desenha cada passo junto com vocês.
             </p>
+            {/* Desde 18/12 a call paga não é "o mesmo diagnóstico da gratuita":
+                é o mapeamento, com entrega própria (fluxo atual e proposto). */}
             <p className="dg-nota">
-              É o mesmo diagnóstico da call gratuita. O que muda é que aqui não tem critério de
-              entrada.
+              Depois você recebe por escrito o fluxo de hoje e o fluxo proposto, com IA e
+              automação. Separe um caso real para mostrar: um pedido, uma cobrança, um cadastro.
             </p>
             <AgendaPaga urlCal={urlCal} email={email} />
           </>
