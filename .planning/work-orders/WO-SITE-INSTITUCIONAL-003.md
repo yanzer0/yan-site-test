@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-17
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -199,3 +199,5 @@ Rodada 37 em a42e58c: barra de rolagem v2 (trilho #0b2420, pílula teal #2fa084,
 Rodada 38 em 2c0331c: lag dos cursores. Medido na prévia (1440, painel a 30 Hz): p95 do quadro durante a montagem de 150 ms para 68 ms; layout forçado por leitura do JS de ~1,6 s para ~60 ms em 5 s. Correções: posições de letras e camadas medidas uma vez, início por IntersectionObserver, tweens sem leitura de estilo, :has do enxame trocado por classe, divisão e junção de letras em uma mutação. Resíduo: regras :has do CSS global do site (componentes shadcn) ainda reavaliam a cada mudança do DOM; removê-las no navegador cortou mais ~50%; fora do escopo desta WO.
 
 Rodada 39 em c88743e: as regras :has() que tinham como sujeito um ancestral do enxame (html:has(.ins) da barra de rolagem, html:has(.tela-cheia[open]) e .ins:has(#sit-N:checked) das situações) viraram atributos (html[data-ins] por MarcaHtml.tsx, html[data-tela-cheia] por PrintTelaCheia.tsx, .ins[data-situacao] espelhado do radio por Pecas.tsx); sem JS as regras :has das situações seguem num <style> dentro de <noscript>. Medido na prévia ylir2bla6 (1440): layout forçado da montagem 0 ms em 5 s (rodada 38: 700 a 900), p95 32 ms, 1 quadro acima de 50 ms (o salto de rolagem do teste); celular 375: montagem completa em 9,2 s, forçado 0. Troca de situação, barra e tela cheia conferidas no navegador. As :has do CSS global (shadcn) ficaram como estão: sem as nossas, o custo delas sumiu na medição.
+
+Publicação em 17/12, autorizada pelo Yan: noindex retirado em 6384503, PR 2 na main em 33838bd e deploy da VPS com a linha "useinfuser-site release 33838bd3fee1 is healthy". Smoke: /institucional, /institucional/casos, / e /diagnostico respondem 200 em useinfuser.com, sem noindex e com um H1 cada; no navegador, a montagem dos cursores termina em 4,2 s com 0 ms de layout forçado, sem imagem quebrada. O erro "An unknown error occurred when fetching the script" do console aparece também na home antiga, então não é desta página.
