@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-17
-status: in_progress
+status: done
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -203,3 +203,5 @@ Rodada 38 em 2c0331c: lag dos cursores. Medido na prévia (1440, painel a 30 Hz)
 Rodada 39 em c88743e: as regras :has() que tinham como sujeito um ancestral do enxame (html:has(.ins) da barra de rolagem, html:has(.tela-cheia[open]) e .ins:has(#sit-N:checked) das situações) viraram atributos (html[data-ins] por MarcaHtml.tsx, html[data-tela-cheia] por PrintTelaCheia.tsx, .ins[data-situacao] espelhado do radio por Pecas.tsx); sem JS as regras :has das situações seguem num <style> dentro de <noscript>. Medido na prévia ylir2bla6 (1440): layout forçado da montagem 0 ms em 5 s (rodada 38: 700 a 900), p95 32 ms, 1 quadro acima de 50 ms (o salto de rolagem do teste); celular 375: montagem completa em 9,2 s, forçado 0. Troca de situação, barra e tela cheia conferidas no navegador. As :has do CSS global (shadcn) ficaram como estão: sem as nossas, o custo delas sumiu na medição.
 
 Publicação em 17/12, autorizada pelo Yan: noindex retirado em 6384503, PR 2 na main em 33838bd e deploy da VPS com a linha "useinfuser-site release 33838bd3fee1 is healthy". Smoke: /institucional, /institucional/casos, / e /diagnostico respondem 200 em useinfuser.com, sem noindex e com um H1 cada; no navegador, a montagem dos cursores termina em 4,2 s com 0 ms de layout forçado, sem imagem quebrada. O erro "An unknown error occurred when fetching the script" do console aparece também na home antiga, então não é desta página.
+
+Rodada de 17/12 em b294bf6 (AC-46 e AC-47), no ar pelo deploy da VPS com "useinfuser-site release b294bf6ac11a is healthy". Abertura: em useinfuser.com, sessão nova, a entrada fecha em 3,7 s e o texto do céu aparece em 4,0 s; com a entrada já vista o céu abre direto. Prévia: og:image https://useinfuser.com/institucional/og.jpg responde 200, image/jpeg, 1200x630, 107 KB, capturada da própria abertura; og:title, og:description, og:url e twitter:card presentes. 33/33 testes.
