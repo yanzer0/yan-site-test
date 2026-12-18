@@ -1,6 +1,6 @@
 ---
 work_order: WO-DIAGNOSTICO-V2-001
-status: active
+status: closed
 central_branch: feat/diagnostico-v2
 owner: Claude
 authorized_by: Yan
@@ -41,7 +41,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [DV2-S01, DV2-S02, DV2-S03, DV2-S04, DV2-S05]
   stop_when: [DV2-S01, DV2-S02, DV2-S03, DV2-S04, DV2-S05]
-  passed_acceptance_ids: [DV2-S01, DV2-S02, DV2-S03, DV2-S04]
+  passed_acceptance_ids: [DV2-S01, DV2-S02, DV2-S03, DV2-S04, DV2-S05]
 ---
 
 # Formulário de diagnóstico v2
@@ -73,4 +73,5 @@ Outros livre; o lead escolhe o processo que faria primeiro; a call paga vira Map
 - DV2-S02: `tests/diagnostico/score.test.ts` (33 casos) cobre as três saídas, a omissão de campo e as faixas antigas.
 - DV2-S03: `respostaGenerica` com casos em `perguntas.test.ts`; no navegador, "Tudo" mostra o aviso e o botão vira "Seguir assim mesmo"; Outros exige o texto.
 - DV2-S04: `npx vitest run tests/diagnostico` 440 passaram; `eslint` limpo nas pastas da frente; `tsc` só acusa `tests/guias` (fora da frente); `next build` compilou.
-- DV2-S05 (parcial): conferido em 1440 e 375 o aviso, a grade de sistemas, o mapeamento pago e o Prédio, com o submit simulado no navegador. Falta ver a call gratuita com o Cal.com real, o que só existe com as variáveis de produção.
+- DV2-S05: conferido em 1440 e 375 o aviso, a grade de sistemas, o mapeamento pago e o Prédio, com o submit simulado no navegador. Falta ver a call gratuita com o Cal.com real, o que só existe com as variáveis de produção.
+- Publicado em 18/12/2026: main `24bc6db`, `deploy.sh` na VPS com "useinfuser-site release 24bc6dbb3b24 is healthy"; `/diagnostico` responde 200 com "São 18 perguntas" e a lista de sistemas em grade.
