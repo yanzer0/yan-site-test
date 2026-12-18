@@ -13,13 +13,12 @@ import "../institucional.css";
 import "../pecas.css";
 
 /**
- * Every delivered case on one page, same identity and noindex as the institutional preview it belongs to.
+ * Every delivered case on one page, same identity as the institutional page it belongs to, open to search with it.
  * The header sits on the night colour, the list on the day colour, and the page ends at the footer.
  */
 export const metadata: Metadata = {
   title: "Casos | Infuser",
   description: "Processos de clientes da Infuser que já rodam com IA, contados por segmento e pelo que foi entregue.",
-  robots: { index: false, follow: false },
 };
 
 export default function CasosPage() {

@@ -37,8 +37,8 @@ import "./pecas.css";
  * and the Protocolo Catalisador. Concept "da noite pro dia" from the art
  * direction in the brain (_projetos/site-infuser/direcao-de-arte.md).
  *
- * noindex on purpose: this route is a preview of the new home and must not
- * compete with the live one until the SEO migration is decided.
+ * Open to search since 17/12/2026, when Yan published it at useinfuser.com/institucional. The home stays as it is
+ * until the SEO migration (_projetos/site-infuser/seo.md).
  *
  * Server component: every word of the copy is in the HTML the server sends,
  * including the four example situations. The situation picker is a radio
@@ -49,7 +49,6 @@ export const metadata: Metadata = {
   title: "IA nos processos da sua empresa, na ordem certa | Infuser",
   description:
     "A Infuser mapeia, redesenha e põe IA para trabalhar nos processos da sua empresa, numa tela só, conectada ao que você já usa. Comece pelo mapa da sua operação.",
-  robots: { index: false, follow: false },
 };
 
 /** the day of the 22h07 scene, as three cards (approved copy, split where the card breaks it) */

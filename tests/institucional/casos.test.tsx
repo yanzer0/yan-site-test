@@ -34,8 +34,8 @@ describe("menu of /institucional", () => {
 });
 
 describe("/institucional/casos", () => {
-  it("stays out of search and has one main heading", () => {
-    expect(metadata.robots).toEqual({ index: false, follow: false });
+  it("is open to search and has one main heading", () => {
+    expect(metadata.robots).toBeUndefined();
     expect(casos.match(/<h1[\s>]/g)).toHaveLength(1);
   });
 

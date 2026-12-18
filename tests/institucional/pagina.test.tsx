@@ -26,8 +26,8 @@ function textoDe(html: string): string {
 const texto = textoDe(markup);
 
 describe("/institucional", () => {
-  it("stays out of search while it is a preview", () => {
-    expect(metadata.robots).toEqual({ index: false, follow: false });
+  it("is open to search since it went live", () => {
+    expect(metadata.robots).toBeUndefined();
   });
 
   it("has exactly one main heading", () => {
