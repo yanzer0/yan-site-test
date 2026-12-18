@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-004
 created: 2026-12-18
 updated: 2026-12-18
-status: active
+status: done
 classe: performance
 risco: baixo
 central_branch: perf/institucional-invisivel
@@ -41,3 +41,7 @@ Fora desta WO: fontes do layout raiz (mudaria o carregamento das outras páginas
 - AC-03: Lighthouse 12 móvel, servidores `next start` locais (base 3e47df9 na porta 3101, branch na 3102), 6 pares em ordem alternada. TBT por par (branch menos base): -266, -769, -579, -524, -799, -541 ms; mediana 2.922 para 2.277 ms. LCP mediano 6.191 para 4.127 ms; a base caiu três vezes em cerca de 8,4 s e a branch nenhuma (hipótese não provada: menos disputa no início deixa a abertura terminar antes do tempo limite de 5,5 s).
 - AC-04: 33/33 em `tests/institucional`, build de produção ok, console sem erro em 1440 e 375, `scrollWidth` 375 no celular. Erros de `tsc` existentes antes (tipos velhos do `.next` e testes de guias) não tocam estes arquivos.
 - Limite: medido em máquina local e no navegador do app, não em aparelho físico nem no PageSpeed.
+
+## Publicação (18/12)
+
+Autorizada pelo Yan ("Publicar"). PR 3 integrado por fast-forward: main em d753a12. Deploy na VPS: a primeira execução do `deploy.sh` quebrou no `npm run build` dentro da imagem ("Build failed because of webpack errors") e o site ficou no release anterior, 24bc6dbb3b24. A segunda execução, sem nenhuma mudança, passou: `useinfuser-site release d753a128b4cd is healthy`. O log da primeira não foi guardado inteiro, então a causa não está provada. É o mesmo sintoma do learning do next/font sem acesso à fonte. Smoke `deploy/vps/smoke.mjs` verde; /institucional, /institucional/casos, / e /diagnostico em 200; o HTML de produção sai com `preload="none"` no vídeo; em 375 todas as seções iniciam e a página não rola para o lado. O console mostra um erro de script de terceiros carregado pelo GTM ("An unknown error occurred when fetching the script"), sem relação com esta mudança: o site não registra service worker. A coleta do GA respondeu 200 e o PageView do Pixel disparou.
