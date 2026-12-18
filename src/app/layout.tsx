@@ -47,9 +47,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    // suppressHydrationWarning: /institucional marks <html> before the first paint (data-ins, data-entrada) and while
+    // it runs (data-tela-cheia); React would flag those attributes as a mismatch. It only covers <html>'s own attributes.
     <html
       lang="pt-BR"
       className={`${outfit.variable} ${spaceMono.variable} ${fraunces.variable} ${cabinetGrotesk.variable} dark h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans">
         <Gtm />
