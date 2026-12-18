@@ -9,7 +9,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * down and comes back when it goes up. A highlight slides to the link of the section in view, or to the link under the
  * pointer. Colours follow the moment of the page (night, dawn, day) through `.ins[data-tema]` in the CSS.
  *
- * On a phone (under 900px) the capsule gives way to an icon button that opens a panel with the three anchors and the
+ * Under 1100px (phone, and tablet or small laptop since 18/12 so the full bar always fits on one line) the capsule gives way to an icon button that opens a panel with the three anchors and the
  * call to action (round 31: "O Protocolo" broke in two next to the logo). The panel closes on Escape, on a tap outside,
  * on a link and when the screen grows past the phone width.
  * Round 36: the Central Infuser (the free guides, /central) sits as a quiet button beside the call to action.
@@ -152,7 +152,7 @@ export function Topo({ cta, base = "" }: { cta: ReactNode; base?: string }) {
     const fora = (ev: PointerEvent): void => {
       if (el && !el.contains(ev.target as Node)) fecha();
     };
-    const largo = matchMedia("(min-width: 900px)");
+    const largo = matchMedia("(min-width: 1100px)");
     window.addEventListener("keydown", tecla);
     document.addEventListener("pointerdown", fora);
     largo.addEventListener("change", fecha);
