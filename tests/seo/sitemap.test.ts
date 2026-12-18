@@ -12,10 +12,17 @@ describe("sitemap e robots", () => {
     expect(new Set(urls).size).toBe(urls.length);
   });
 
-  it("deixa de fora as áreas fechadas e os guias ainda não decididos", () => {
+  it("deixa de fora as áreas fechadas e os guias que pedem cadastro", () => {
     const urls = sitemap().map((entrada) => entrada.url);
-    for (const fechado of ["/leads", "/mapa", "/roteiro", "/estudos", "/guias", "/central", "/diagnostico/obrigado"]) {
+    for (const fechado of ["/leads", "/mapa", "/roteiro", "/estudos", "/guias", "/central", "/diagnostico/obrigado", "/guia-skill"]) {
       expect(urls.some((url) => url.includes(fechado))).toBe(false);
+    }
+  });
+
+  it("inclui os cinco guias abertos pelo caminho oficial", () => {
+    const urls = sitemap().map((entrada) => entrada.url);
+    for (const caminho of ["/guia-mapeamento-processos", "/reforma-tributaria", "/guia-planilhas-com-claude", "/guia-claude-na-reuniao", "/guia-clickup"]) {
+      expect(urls).toContain(`https://useinfuser.com${caminho}`);
     }
   });
 

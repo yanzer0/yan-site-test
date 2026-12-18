@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { alvoPorCaminho } from "./lib/guias/catalogo";
+import { alvoPorCaminho, guiaAberto } from "./lib/guias/catalogo";
 import { COOKIE_GUIAS, sessaoGuiasValida } from "./lib/guias/sessao";
 import { origemPublicaGuias } from "./lib/guias/http";
 import { campanhaPermitida } from "./lib/guias/atribuicao";
@@ -124,6 +124,7 @@ export async function protegerGuia(request: NextRequest): Promise<NextResponse> 
   const guia = alvoPorCaminho(request.nextUrl.pathname);
   const central = ["/guias", "/central"].includes(request.nextUrl.pathname.replace(/\/$/, ""));
   if (!guia && !central) return NextResponse.next();
+  if (guia && guiaAberto(guia.slug)) return NextResponse.next();
   let resposta: NextResponse;
   try {
     if (await sessaoGuiasValida(request.cookies.get(COOKIE_GUIAS)?.value)) {

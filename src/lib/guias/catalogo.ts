@@ -82,6 +82,14 @@ export const GUIAS: readonly Guia[] = [
   { slug: "stack-skills-claude", titulo: "Dia 30: as 5 skills do Claude que eu manteria", descricao: "O fecho da série: as cinco skills que eu abro toda semana, com o link do guia e o comando de cada uma.", categoria: "30 skills do Claude", arquivo: "guia-stack-skills-claude.html", caminho: "/guia-stack-skills-claude", aliases: [] },
 ];
 
+// Business guides readable without sign-up so Google can index them (decision 2026-12-18).
+// Every other guide stays behind the access form and out of the index.
+export const GUIAS_ABERTOS: readonly string[] = ["mapeamento-processos", "reforma-tributaria", "planilhas-com-claude", "claude-na-reuniao", "clickup"];
+
+export function guiaAberto(slug: string): boolean {
+  return GUIAS_ABERTOS.includes(slug);
+}
+
 export function guiaPorSlug(slug: string | null | undefined): Guia | undefined {
   return GUIAS.find((guia) => guia.slug === slug);
 }

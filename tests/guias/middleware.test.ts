@@ -2,14 +2,15 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
 import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { config, middleware } from "@/middleware";
-import { GUIAS } from "@/lib/guias/catalogo";
+import { GUIAS, guiaAberto } from "@/lib/guias/catalogo";
 import { COOKIE_GUIAS, criarSessaoGuias } from "@/lib/guias/sessao";
 
 beforeEach(() => { process.env.GUIAS_ACCESS_SECRET = "guia-teste-assinatura-".repeat(3); });
 afterEach(() => { delete process.env.GUIAS_ACCESS_SECRET; delete process.env.DEMO_MARJA_USER; delete process.env.DEMO_MARJA_PASS; });
 
 describe("todas as portas de acesso dos guias", () => {
-  for (const guia of GUIAS) {
+  // Open guides are covered in guias-abertos.test.ts.
+  for (const guia of GUIAS.filter((item) => !guiaAberto(item.slug))) {
     for (const caminho of [guia.caminho, ...guia.aliases, `/${guia.arquivo}`, `/guias/${guia.slug}`]) {
       it(`bloqueia ${caminho} sem cadastro`, async () => {
         expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url: `https://useinfuser.com${caminho}` })).toBe(true);
