@@ -117,6 +117,10 @@ const protectedGuides = new Set([
   "/protocolo-de-autoria", "/tutorial-maestri", "/guia-videos-motion", "/guia-editar-videos", "/editar", "/guia-muse", "/muse", "/guia-limite-do-claude", "/limite", "/guia-edicao-com-ia", "/edicao", "/guia-foto-anuncio", "/prompt", "/guia-conteudo-com-claude", "/conteudo", "/guia-estudos", "/guia-fotos", "/guia-videos-gemini", "/guia-clonar-sites", "/guia-instaclaude", "/guia-efeitos-ia", "/guia-skill-creator", "/guia-humanizer", "/guia-taste-skill", "/guia-i-have-adhd", "/guia-ponytail", "/guia-caveman", "/guia-planning-with-files", "/guia-frontend-design", "/guia-ui-ux-pro-max", "/guia-impeccable", "/guia-huashu-design", "/guia-archify", "/guia-excalidraw-diagram", "/guia-remotion-skills", "/guia-n8n-skills", "/guia-playwright-skill", "/guia-mcp-builder", "/guia-document-skills", "/guia-obsidian-skills", "/guia-last30days", "/guia-superpowers", "/guia-marketingskills", "/guia-claude-seo", "/guia-claude-ads", "/guia-grill-me", "/guia-agent-skills", "/guia-vercel-agent-skills", "/guia-brand-guidelines", "/guia-reel-dinamico", "/guia-stack-skills-claude", "/guias", "/central", "/kit-vscode",
   ...["pacote-agente-que-aprende", "orquestra-claude-codex", "video-transcricao-gpu", "reel-dinamico"].flatMap((slug) => [`/central/recursos/${slug}`, `/central/baixar/${slug}`]),
 ]);
+// Business guides open to search engines (decision 2026-12-18): readable without sign-up and
+// without noindex. Mirrors GUIAS_ABERTOS in src/lib/guias/catalogo.ts.
+const openGuides = new Set(["/guia-mapeamento-processos", "/reforma-tributaria", "/guia-planilhas-com-claude", "/planilha", "/guia-claude-na-reuniao", "/reuniao", "/guia-clickup"]);
+for (const path of openGuides) protectedGuides.delete(path);
 
 async function check(path, expectedStatuses, options = {}) {
   const url = new URL(path, baseUrl);
@@ -149,12 +153,13 @@ for (const path of publicPaths) {
   if (protectedGuides.has(path)) continue;
   const result = await check(path, [200]);
   if (result.body.length < 100) throw new Error(`${path}: response body is unexpectedly small`);
+  if (openGuides.has(path) && result.response.headers.get("x-robots-tag")) throw new Error(`${path}: open guide must not carry noindex`);
 }
 
 // Guias de entrega de produto nao passam pelo portao de captura: quem chega neles ja comprou e
 // recebe o link pela central de acessos. Eles ficam fora da varredura que exige 307 em todo
 // public/guia-*.html, e entram em publicPaths esperando 200.
-const openGuideFiles = new Set(["guia-kit-segundo-cerebro.html"]);
+const openGuideFiles = new Set(["guia-kit-segundo-cerebro.html", "guia-mapeamento-processos.html", "guia-reforma-tributaria.html", "guia-planilhas-com-claude.html", "guia-claude-na-reuniao.html", "guia-clickup.html"]);
 const guideFiles = readdirSync(resolve("public")).filter((name) => /^(?:guia-|opus|agente-que-aprende|protocolo-de-autoria|tutorial-maestri).*\.html$/.test(name) && !openGuideFiles.has(name));
 for (const path of [...protectedGuides, ...guideFiles.map((name) => `/${name}`)]) {
   const { response } = await check(path, [307]);

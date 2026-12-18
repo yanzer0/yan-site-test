@@ -21,6 +21,7 @@ scope_lock:
     - public/guia-clickup.html
     - tests/seo/**
     - tests/guias/**
+    - deploy/vps/smoke.mjs
   architecture_delta:
     production_files: [src/lib/guias/catalogo.ts, src/middleware.ts, src/app/sitemap.ts, public/guia-mapeamento-processos.html, public/guia-reforma-tributaria.html, public/guia-planilhas-com-claude.html, public/guia-claude-na-reuniao.html, public/guia-clickup.html]
     runtime_dependencies: []
