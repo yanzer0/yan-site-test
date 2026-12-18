@@ -45,10 +45,32 @@ import "./pecas.css";
  * group styled in CSS, so it works with JavaScript off.
  */
 
+const TITULO = "IA nos processos da sua empresa, na ordem certa | Infuser";
+const DESCRICAO =
+  "A Infuser mapeia, redesenha e põe IA para trabalhar nos processos da sua empresa, numa tela só, conectada ao que você já usa. Comece pelo mapa da sua operação.";
+
+// og.jpg is a capture of this page's own opening (sky, logo and headline) at 1200x630, under 300 KB for WhatsApp
 export const metadata: Metadata = {
-  title: "IA nos processos da sua empresa, na ordem certa | Infuser",
-  description:
-    "A Infuser mapeia, redesenha e põe IA para trabalhar nos processos da sua empresa, numa tela só, conectada ao que você já usa. Comece pelo mapa da sua operação.",
+  metadataBase: new URL("https://useinfuser.com"),
+  title: TITULO,
+  description: DESCRICAO,
+  openGraph: {
+    title: TITULO,
+    description: DESCRICAO,
+    url: "/institucional",
+    siteName: "Infuser",
+    locale: "pt_BR",
+    type: "website",
+    images: [
+      {
+        url: "/institucional/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "IA trabalhando nos processos da sua empresa. Na ordem certa.",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image", title: TITULO, description: DESCRICAO, images: ["/institucional/og.jpg"] },
 };
 
 /** the day of the 22h07 scene, as three cards (approved copy, split where the card breaks it) */

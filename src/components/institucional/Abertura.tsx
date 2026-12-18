@@ -10,7 +10,9 @@ import { PERGUNTAS } from "@/app/institucional/conteudo";
  * before the first paint, so the copy does not flash before it rises; a CSS failsafe shows it if the script never runs.
  */
 // a <style> in <head>, not an attribute on <html>: React 19 skips unexpected tags in head but flags extra attributes
-const MARCA_ABERTURA = `(function(){try{if(!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&scrollY<40){var s=document.createElement("style");s.id="ceu-abre";s.textContent=".ceu__miolo>*{opacity:0;animation:ceu-mostra 0s 3s forwards}";document.head.appendChild(s)}}catch(e){}})();`;
+// The failsafe waits longer when the Infuser opening plays first (EntradaDecide.tsx runs before this script and marks
+// <html>): the sky only starts once that layer closes, at about 6.6 s at most, and its own CSS failsafe ends at 9.35 s.
+const MARCA_ABERTURA = `(function(){try{if(!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&scrollY<40){var s=document.createElement("style");s.id="ceu-abre";s.textContent=".ceu__miolo>*{opacity:0;animation:ceu-mostra 0s "+(document.documentElement.dataset.entrada==="aberta"?12:3)+"s forwards}";document.head.appendChild(s)}}catch(e){}})();`;
 
 export function Abertura({ children }: { children: ReactNode }) {
   return (

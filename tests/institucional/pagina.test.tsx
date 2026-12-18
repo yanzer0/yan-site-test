@@ -30,6 +30,17 @@ describe("/institucional", () => {
     expect(metadata.robots).toBeUndefined();
   });
 
+  it("gives the link preview (WhatsApp, LinkedIn) an absolute 1200x630 image of the opening", () => {
+    expect(String(metadata.metadataBase)).toBe("https://useinfuser.com/");
+    const og = metadata.openGraph as { url?: string; images?: { url: string; width: number; height: number }[] };
+    expect(og.url).toBe("/institucional");
+    expect(og.images).toEqual([expect.objectContaining({ url: "/institucional/og.jpg", width: 1200, height: 630 })]);
+  });
+
+  it("starts the sky opening only after the Infuser layer, with a longer copy failsafe while that layer plays", () => {
+    expect(markup).toContain('dataset.entrada==="aberta"?12:3');
+  });
+
   it("has exactly one main heading", () => {
     expect(markup.match(/<h1[\s>]/g)).toHaveLength(1);
   });

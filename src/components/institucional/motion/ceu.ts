@@ -208,7 +208,11 @@ export function ceu(raiz: HTMLElement, { parado = false }: { parado?: boolean } 
     if (tl && tl.progress() < 1) tl.progress(1);
   };
   const gestos = ["wheel", "touchstart", "keydown"] as const;
-  if (abrindo) {
+  // the Infuser opening (Entrada.tsx) covers the page first: the sky waits, blocky and without copy, until that layer
+  // closes (it drops `data-entrada` from <html>), so the two openings play one after the other
+  const html = document.documentElement;
+  let espera: MutationObserver | null = null;
+  function abrir(): void {
     const proxy = { p: 0 };
     tl = gsap.timeline({
       onComplete: () => {
@@ -238,13 +242,24 @@ export function ceu(raiz: HTMLElement, { parado = false }: { parado?: boolean } 
       )
       .add(ligarDemo, 1.5);
     gestos.forEach((t) => addEventListener(t, pular, { passive: true }));
-  } else {
+  }
+  if (abrindo && html.dataset.entrada === "aberta") {
+    espera = new MutationObserver(() => {
+      if (html.dataset.entrada === "aberta") return;
+      espera?.disconnect();
+      espera = null;
+      abrir();
+    });
+    espera.observe(html, { attributes: true, attributeFilter: ["data-entrada"] });
+  } else if (abrindo) abrir();
+  else {
     libera();
     ligarDemo();
   }
 
   return () => {
     vivo = false;
+    espera?.disconnect();
     tl?.kill();
     digita?.kill();
     gestos.forEach((t) => removeEventListener(t, pular));
