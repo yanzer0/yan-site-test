@@ -88,6 +88,8 @@ export function ceu(raiz: HTMLElement, { parado = false }: { parado?: boolean } 
   }
   if (video) {
     video.addEventListener("loadeddata", ligarVideo, { once: true });
+    // the markup ships preload="none" so the video stays out of the first seconds; the download starts here
+    video.preload = "auto";
     video.load();
     if (video.readyState >= 2) ligarVideo();
   }

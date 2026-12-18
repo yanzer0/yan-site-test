@@ -94,23 +94,40 @@ export function Pecas() {
       if (!vivo) return;
       paradas.push(ajustarTudo(raiz));
 
+      // the opening and the page-wide observers start now
       raiz.querySelectorAll<HTMLElement>("[data-ceu]").forEach((el) => paradas.push(ceu(el)));
-      raiz.querySelectorAll<HTMLElement>("[data-arte]").forEach((arte) => {
-        const canvas = arte.querySelector<HTMLCanvasElement>("canvas[data-campo]");
-        if (canvas) paradas.push(campo(canvas, arte));
-      });
-      const elEnxame = raiz.querySelector<HTMLElement>("[data-enxame]");
-      if (elEnxame) paradas.push(enxame(elEnxame));
-      const elAmanhecer = raiz.querySelector<HTMLElement>("[data-amanhecer]");
-      if (elAmanhecer) paradas.push(amanhecer(elAmanhecer));
-      raiz.querySelectorAll<HTMLElement>("[data-integracoes]").forEach((el) => paradas.push(integracoes(el)));
       paradas.push(revela(raiz));
       paradas.push(acende(raiz));
-      raiz.querySelectorAll<HTMLElement>("[data-rasgo]").forEach((el) => paradas.push(rasgo(el)));
-      raiz.querySelectorAll<HTMLElement>("[data-abas]").forEach((el) => paradas.push(abas(el)));
-      raiz.querySelectorAll<HTMLElement>("[data-fecho]").forEach((el) => paradas.push(fecho(el)));
-      raiz.querySelectorAll<HTMLElement>("[data-inclina]").forEach((el) => paradas.push(inclina(el)));
-      raiz.querySelectorAll<HTMLElement>("[data-compara]").forEach((el) => paradas.push(compara(el)));
+
+      // each piece below the opening starts when its section comes within one screen of the viewport, so their setup
+      // (WebGL contexts, measurements, layers) stays out of the opening. Every module already waits for its own
+      // section to be on screen before it moves, so starting a screen early looks the same.
+      const quandoPerto = (seletor: string, iniciar: (el: HTMLElement) => () => void): void => {
+        const io = new IntersectionObserver(
+          (entradas) => {
+            for (const e of entradas) {
+              if (!e.isIntersecting) continue;
+              io.unobserve(e.target);
+              paradas.push(iniciar(e.target as HTMLElement));
+            }
+          },
+          { rootMargin: "100% 0px" },
+        );
+        raiz.querySelectorAll<HTMLElement>(seletor).forEach((el) => io.observe(el));
+        paradas.push(() => io.disconnect());
+      };
+      quandoPerto("[data-arte]", (arte) => {
+        const canvas = arte.querySelector<HTMLCanvasElement>("canvas[data-campo]");
+        return canvas ? campo(canvas, arte) : () => {};
+      });
+      quandoPerto("[data-rasgo]", rasgo);
+      quandoPerto("[data-abas]", abas);
+      quandoPerto("[data-inclina]", inclina);
+      quandoPerto("[data-enxame]", enxame);
+      quandoPerto("[data-amanhecer]", amanhecer);
+      quandoPerto("[data-integracoes]", integracoes);
+      quandoPerto("[data-compara]", compara);
+      quandoPerto("[data-fecho]", fecho);
     })();
 
     return para;

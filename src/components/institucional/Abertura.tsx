@@ -20,7 +20,9 @@ export function Abertura({ children }: { children: ReactNode }) {
       <script dangerouslySetInnerHTML={{ __html: MARCA_ABERTURA }} />
       <div className="ceu__fundo" aria-hidden="true">
         <canvas className="ceu__gl" />
-        <video className="ceu__video" muted playsInline loop preload="auto" tabIndex={-1}>
+        {/* preload="none": the poster (the video's exact first frame) covers until motion/ceu.ts starts the download,
+            so the 586 KB video no longer competes with the opening for the first seconds of a 4G connection */}
+        <video className="ceu__video" muted playsInline loop preload="none" tabIndex={-1}>
           <source src="/institucional/ceu/ceu.mp4" type="video/mp4" />
         </video>
       </div>
