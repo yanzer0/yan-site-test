@@ -8,6 +8,15 @@ useinfuser.com, www.useinfuser.com {
         -Server
     }
 
+    # The official address has no www (decision 2026-12-18). Only reads move: a 301
+    # turns POST into GET and drops Authorization across origins, so workers and
+    # webhooks still pointed at www keep working.
+    @www_leitura {
+        host www.useinfuser.com
+        method GET HEAD
+    }
+    redir @www_leitura https://useinfuser.com{uri} permanent
+
     reverse_proxy useinfuser-site:3000 {
         health_uri /api/health
         health_interval 15s
