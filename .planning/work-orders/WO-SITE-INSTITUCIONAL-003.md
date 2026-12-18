@@ -2,7 +2,7 @@
 work_order: WO-SITE-INSTITUCIONAL-003
 created: 2026-12-16
 updated: 2026-12-17
-status: done
+status: in_progress
 classe: feature
 risco: baixo
 central_branch: feat/site-institucional-fatia-1
@@ -23,8 +23,8 @@ scope_lock:
     public_contracts: [GET /institucional (noindex)]
     persistence_surfaces: []
     background_jobs: []
-  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31, AC-32, AC-33, AC-34, AC-35, AC-36, AC-37, AC-38, AC-39, AC-40, AC-41, AC-42, AC-43, AC-44, AC-45]
-  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31, AC-32, AC-33, AC-34, AC-35, AC-36, AC-37, AC-38, AC-39, AC-40, AC-41, AC-42, AC-43, AC-44, AC-45]
+  acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31, AC-32, AC-33, AC-34, AC-35, AC-36, AC-37, AC-38, AC-39, AC-40, AC-41, AC-42, AC-43, AC-44, AC-45, AC-46, AC-47]
+  stop_when: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31, AC-32, AC-33, AC-34, AC-35, AC-36, AC-37, AC-38, AC-39, AC-40, AC-41, AC-42, AC-43, AC-44, AC-45, AC-46, AC-47]
   passed_acceptance_ids: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27]
 ---
 # Site institucional, fatia 1, rodada 3: enxame na rolagem, paisagem do Codex e mais peças da Profitize
@@ -83,6 +83,8 @@ Continua valendo: copy sem alteração, zero travessão, nenhum nome ou logo de 
 - AC-43: rodada 38 na prévia: a montagem dos cursores (movimento 3) roda sem travar; medido no navegador, sem quadro longo de layout forçado vindo do enxame.
 - AC-44: rodada 39 na prévia: as regras :has() que reavaliam a página a cada mudança do enxame saem do caminho dele (situação, barra de rolagem, tela cheia), com a troca de situação, a barra e a tela cheia funcionando igual; layout forçado da montagem medido abaixo do da rodada 38.
 - AC-45: publicação autorizada pelo Yan em 17/12: /institucional e /institucional/casos sem noindex (liberadas para o Google), PR 2 na main e no ar em useinfuser.com/institucional pelo deploy da VPS, com smoke da página, dos casos, da home e do /diagnostico.
+- AC-46: a abertura do céu (blocos ganhando resolução, texto subindo e a pergunta digitando) só começa quando a entrada da Infuser fecha; com a entrada já vista na sessão ou sem movimento, nada muda.
+- AC-47: o link de /institucional gera prévia com imagem no WhatsApp: og:image 1200x630 de até 300 KB feita da própria abertura, URL absoluta em useinfuser.com, título e descrição de Open Graph.
 
 Rodada 27 em befd554: AC-30 passou na prévia yan-site-test-br99g94w3 (1440: fileiras andam com a rolagem, cartão da advocacia abriu o caso, 1 h1, sem travessão, scrollWidth 1425; 375: scrollWidth 375). vitest 24/24, build exit 0.
 
