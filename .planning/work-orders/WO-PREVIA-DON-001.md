@@ -2,7 +2,7 @@
 work_order: WO-PREVIA-DON-001
 created: 2026-12-20
 updated: 2026-12-20
-status: active
+status: done
 classe: conteudo
 risco: baixo
 central_branch: feat/previa-don
@@ -26,7 +26,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [PDN-01, PDN-02, PDN-03]
   stop_when: [PDN-01, PDN-02, PDN-03]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [PDN-01, PDN-02, PDN-03]
 ---
 # Prévia do site da DON em /previa-don
 
@@ -35,3 +35,5 @@ Objetivo: servir o build estático do site da DON Clínica Pediátrica (Vite, ba
 - PDN-01: `/previa-don` reescreve para `public/previa-don/index.html`; a página e os arquivos dela respondem com `X-Robots-Tag: noindex, nofollow` e o HTML tem `meta robots noindex`.
 - PDN-02: build de produção sem erro e smoke da VPS cobrindo `/previa-don`.
 - PDN-03: em produção, `/previa-don` responde 200, carrega CSS, JS, imagens e vídeos sem 404, e o link da política de privacidade abre.
+
+Fechamento (20/12/2026): releases b67d9f4c8a50 e 6bcd0e5042cf saudaveis na VPS; smoke com /previa-don 200; 98 arquivos da previa responderam 200; X-Robots-Tag noindex na pagina e na privacidade; no navegador, 71 imagens sem quebra e o simbolo das transicoes em /previa-don/img.
