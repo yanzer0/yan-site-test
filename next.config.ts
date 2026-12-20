@@ -97,6 +97,13 @@ const nextConfig: NextConfig = {
         source: "/relatorio/:slug",
         destination: "/relatorios/:slug.html",
       },
+      // Previa do site da DON Clinica Pediatrica (servico pessoal do Yan, 20/12/2026): build
+      // estatico do Vite com base /previa-don/ em public/previa-don/. Sai do ar quando o site
+      // ganhar o dominio proprio.
+      {
+        source: "/previa-don",
+        destination: "/previa-don/index.html",
+      },
     ];
   },
   async headers() {
@@ -139,6 +146,12 @@ const nextConfig: NextConfig = {
         // Demo de cliente, nao pagina publica de marketing: fica acessivel por link
         // direto mas fora dos buscadores.
         source: "/demodome",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        // Previa de site de cliente: por link direto, fora dos buscadores. `:path*` aqui e
+        // de proposito, para cobrir a pagina e os arquivos dela com o mesmo header.
+        source: "/previa-don/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {

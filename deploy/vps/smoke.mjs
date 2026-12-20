@@ -13,6 +13,7 @@ const publicPaths = [
   "/diagnostico",
   "/diagnostico/obrigado",
   "/demodome",
+  "/previa-don",
   "/99comandos",
   "/guia-99-comandos",
   "/guia-clickup",
