@@ -9,7 +9,7 @@ central_branch: feat/previa-don
 owner: Claude
 authorized_by: Yan
 authorized_at: 2026-12-21
-definition_source: roteiro editorial da Dra. Daniela enviado pelo Yan em 21/12/2026 (commit b5a6159 no repo da DON), republicar a previa em useinfuser.com/previa-don
+definition_source: roteiro editorial da Dra. Daniela enviado pelo Yan em 21/12/2026 (commit 5326173 no repo da DON), republicar a previa em useinfuser.com/previa-don
 scope_lock:
   version: 1
   base_commit: c3ea1c8
@@ -28,7 +28,7 @@ scope_lock:
 ---
 # Prévia da DON: roteiro editorial da Dra.
 
-Objetivo: trocar o build estático em `public/previa-don/` pelo build do commit b5a6159 do repo da DON (página reorganizada pelo roteiro da Dra. e página nova `trajetoria.html`). Rota, cabeçalhos noindex e smoke não mudam.
+Objetivo: trocar o build estático em `public/previa-don/` pelo build do commit 5326173 do repo da DON (página reorganizada pelo roteiro da Dra. e página nova `trajetoria.html`). Rota, cabeçalhos noindex e smoke não mudam.
 
 - PDN-06: o HTML da prévia mantém `meta robots noindex` e o link da política de privacidade em `/previa-don/privacidade.html`.
 - PDN-07: em produção, release saudável na VPS, `/previa-don` responde 200 e todos os arquivos da prévia respondem 200.
