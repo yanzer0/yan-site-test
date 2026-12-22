@@ -2,7 +2,7 @@
 work_order: WO-PREVIA-DON-012
 created: 2026-12-21
 updated: 2026-12-21
-status: active
+status: done
 classe: conteudo
 risco: baixo
 central_branch: feat/previa-don
@@ -24,7 +24,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [PDN-06, PDN-07]
   stop_when: [PDN-06, PDN-07]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [PDN-06, PDN-07]
 ---
 # Prévia da DON: texto novo da apresentação
 
@@ -34,3 +34,5 @@ Objetivo: trocar o build estático em `public/previa-don/` pelo build do commit 
 - PDN-07: em produção, release saudável na VPS, `/previa-don` responde 200 e todos os arquivos da prévia respondem 200.
 
 
+
+Fechamento (21/12/2026): release 14055f59a9e7 saudavel na VPS. /previa-don 200 com noindex e texto novo no ar, e os 130 arquivos da previa responderam 200.
