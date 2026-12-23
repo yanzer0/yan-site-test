@@ -190,6 +190,7 @@ export const config = {
     "/guia-claude-na-reuniao", "/reuniao", "/guia-claude-na-reuniao.html",
     "/guia-planilhas-com-claude", "/planilha", "/guia-planilhas-com-claude.html",
     "/guia-scanner-de-skills", "/scanner", "/guia-scanner-de-skills.html",
+    "/guia-vazamento", "/vazamento", "/guia-vazamento.html",
     "/guia-modelo-por-agente", "/modelo", "/guia-modelo-por-agente.html",
     "/guia-motion-numeros", "/gta", "/guia-motion-numeros.html",
     "/guia-motion-libertadores", "/final", "/guia-motion-libertadores.html",
