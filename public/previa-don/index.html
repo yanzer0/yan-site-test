@@ -62,8 +62,8 @@
   <style>html{color:#24352f;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;background:#f8f6f1}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
   <link rel="preload" href="/previa-don/fonts/walkway-rounded-2.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/previa-don/assets/poppins-latin-500-normal-C8OXljZJ.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="/previa-don/assets/main-dh7Dg_lN.js"></script>
-  <link rel="stylesheet" crossorigin href="/previa-don/assets/site-D9CCj7hg.css">
+  <script type="module" crossorigin src="/previa-don/assets/main-BxKjh2G2.js"></script>
+  <link rel="stylesheet" crossorigin href="/previa-don/assets/site-Dw2SlCUJ.css">
 </head>
 <body>
   <a class="pular" href="#dra">Pular para o conteúdo</a>
@@ -137,12 +137,12 @@
 
 
   <main>
-    <!-- A assinatura: uma fita que desce a página como uma curva de crescimento, no desenho da fita do símbolo da marca.
-     Decorativa (aria-hidden), por trás de todo o conteúdo. O traço se desenha com a rolagem (src/motion/curva.js). -->
+    <!-- A assinatura: uma fita que desce a página pelas margens, no desenho da fita do símbolo da marca.
+     Decorativa (aria-hidden), por trás de todo o conteúdo. O caminho é medido e desenhado em src/motion/curva.js. -->
 <div class="curva" aria-hidden="true" data-curva>
-  <svg class="curva__svg" viewBox="0 0 1000 6000" preserveAspectRatio="none" focusable="false">
-    <path class="curva__trilho" d="M 60 0 C 60 500, 900 700, 900 1300 S 80 1900, 120 2600 S 920 3100, 880 3800 S 100 4300, 140 4900 S 700 5400, 560 6000" pathLength="1" vector-effect="non-scaling-stroke"/>
-    <path class="curva__fio" d="M 60 0 C 60 500, 900 700, 900 1300 S 80 1900, 120 2600 S 920 3100, 880 3800 S 100 4300, 140 4900 S 700 5400, 560 6000" pathLength="1" vector-effect="non-scaling-stroke"/>
+  <svg class="curva__svg" focusable="false">
+    <path class="curva__trilho" pathLength="1"/>
+    <path class="curva__fio" pathLength="1"/>
   </svg>
 </div>
 
@@ -371,24 +371,32 @@
     </header>
     <ul class="servicos__grade">
       <li class="servico" data-entra>
-        <img src="/previa-don/img/area-recem-nascido.webp" srcset="/previa-don/img/area-recem-nascido-440.webp 440w, /previa-don/img/area-recem-nascido.webp 800w" sizes="(max-width: 899px) 92vw, 290px" alt="" width="800" height="1000" loading="lazy" decoding="async">
-        <h3>Atendimento domiciliar neonatal e outras idades</h3>
-        <p>A possibilidade de receber a consulta pediátrica no conforto da sua casa, mediante agendamento e&nbsp;disponibilidade.</p>
+        <img src="/previa-don/img/area-recem-nascido.webp" srcset="/previa-don/img/area-recem-nascido-440.webp 440w, /previa-don/img/area-recem-nascido.webp 800w" sizes="(max-width: 899px) 92vw, 500px" alt="" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="servico__txt">
+          <h3>Atendimento domiciliar neonatal e outras idades</h3>
+          <p>A possibilidade de receber a consulta pediátrica no conforto da sua casa, mediante agendamento e&nbsp;disponibilidade.</p>
+        </div>
+      </li>
+      <li class="servico servico--largo" style="--zoom: 142%" data-entra>
+        <img src="/previa-don/img/area-alimentacao.webp" srcset="/previa-don/img/area-alimentacao-440.webp 440w, /previa-don/img/area-alimentacao.webp 800w" sizes="(max-width: 899px) 92vw, 500px" alt="" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="servico__txt">
+          <h3>Nutrologia e comportamento alimentar</h3>
+          <p>Avaliação individualizada das necessidades nutricionais, suplementos vitamínicos, introdução alimentar, dificuldades alimentares, seletividade, alterações do crescimento, deficiências nutricionais e construção de uma relação saudável com a comida.</p>
+        </div>
+      </li>
+      <li class="servico servico--largo" data-entra>
+        <img src="/previa-don/img/area-adolescente.webp" srcset="/previa-don/img/area-adolescente-440.webp 440w, /previa-don/img/area-adolescente.webp 800w" sizes="(max-width: 899px) 92vw, 500px" alt="" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="servico__txt">
+          <h3>Estilo de vida e construção de saúde</h3>
+          <p>Promoção de hábitos saudáveis por meio da alimentação, sono, atividade física, relações familiares e sociais, saúde emocional, uso consciente de telas e prevenção da exposição a substâncias nocivas.</p>
+        </div>
       </li>
       <li class="servico" data-entra>
-        <img src="/previa-don/img/area-alimentacao.webp" srcset="/previa-don/img/area-alimentacao-440.webp 440w, /previa-don/img/area-alimentacao.webp 800w" sizes="(max-width: 899px) 92vw, 290px" alt="" width="800" height="1000" loading="lazy" decoding="async">
-        <h3>Nutrologia e comportamento alimentar</h3>
-        <p>Avaliação individualizada das necessidades nutricionais, suplementos vitamínicos, introdução alimentar, dificuldades alimentares, seletividade, alterações do crescimento, deficiências nutricionais e construção de uma relação saudável com a comida.</p>
-      </li>
-      <li class="servico" data-entra>
-        <img src="/previa-don/img/area-adolescente.webp" srcset="/previa-don/img/area-adolescente-440.webp 440w, /previa-don/img/area-adolescente.webp 800w" sizes="(max-width: 899px) 92vw, 290px" alt="" width="800" height="1000" loading="lazy" decoding="async">
-        <h3>Estilo de vida e construção de saúde</h3>
-        <p>Promoção de hábitos saudáveis por meio da alimentação, sono, atividade física, relações familiares e sociais, saúde emocional, uso consciente de telas e prevenção da exposição a substâncias nocivas.</p>
-      </li>
-      <li class="servico" data-entra>
-        <img src="/previa-don/img/area-online.webp" srcset="/previa-don/img/area-online-440.webp 440w, /previa-don/img/area-online.webp 800w" sizes="(max-width: 899px) 92vw, 290px" alt="" width="800" height="1000" loading="lazy" decoding="async">
-        <h3>Teleconsulta pediátrica</h3>
-        <p>Atendimento médico por plataforma digital, quando a situação clínica permite uma avaliação segura à distância, respeitando as indicações e os limites da avaliação on-line.</p>
+        <img src="/previa-don/img/area-online.webp" srcset="/previa-don/img/area-online-440.webp 440w, /previa-don/img/area-online.webp 800w" sizes="(max-width: 899px) 92vw, 500px" alt="" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="servico__txt">
+          <h3>Teleconsulta pediátrica</h3>
+          <p>Atendimento médico por plataforma digital, quando a situação clínica permite uma avaliação segura à distância, respeitando as indicações e os limites da avaliação on-line.</p>
+        </div>
       </li>
     </ul>
   </div>
@@ -701,10 +709,11 @@
         </div>
         <img src="/previa-don/img/curso-cozinha.webp" width="1280" height="720" alt="A Cozinha do Bebê: mulher de óculos dá de comer a um bebê na cadeirinha de alimentação" loading="lazy" decoding="async" data-entra>
       </div>
-      <div class="curso__txt">
-        <p data-entra>Aprenda a escolher, preparar, armazenar e oferecer os alimentos, respeitando o desenvolvimento do seu bebê. Compreenda como lidar com as recusas alimentares, alergias, constipação intestinal e situações de engasgo, incluindo orientações sobre manobras de&nbsp;desengasgo.</p>
-        <p data-entra>Uma jornada de aprendizado até os dois anos de idade, construída em quatro pilares, com a ciência da nutrição infantil na prática da sua&nbsp;cozinha.</p>
-      </div>
+      <ul class="curso__aprende">
+        <li data-entra><b>Aprenda</b> a escolher, preparar, armazenar e oferecer os alimentos, respeitando o desenvolvimento do seu&nbsp;bebê.</li>
+        <li data-entra><b>Compreenda</b> como lidar com as recusas alimentares, alergias, constipação intestinal e situações de engasgo, incluindo orientações sobre manobras de&nbsp;desengasgo.</li>
+      </ul>
+      <p class="curso__jornada" data-entra>Uma jornada de aprendizado até os dois anos de idade, construída em quatro pilares, com a ciência da nutrição infantil na prática da sua&nbsp;cozinha.</p>
       <ol class="pilares">
         <li data-entra><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg><b>Preparar</b><span>Antes da primeira colherada.</span></li>
         <li data-entra><svg class="ico" aria-hidden="true"><use href="#i-cooking-pot"/></svg><b>Começar</b><span>Escolher, preparar, armazenar e oferecer.</span></li>
