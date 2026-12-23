@@ -2,7 +2,7 @@
 work_order: WO-PREVIA-DON-014
 created: 2026-12-23
 updated: 2026-12-23
-status: active
+status: done
 classe: conteudo
 risco: baixo
 central_branch: feat/previa-don
@@ -24,7 +24,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [PDN-08, PDN-09]
   stop_when: [PDN-08, PDN-09]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [PDN-08, PDN-09]
 ---
 # Prévia da DON: transições sem prender o scroll
 
@@ -32,3 +32,5 @@ Objetivo: trocar o build estático em `public/previa-don/` pelo do commit cbb528
 
 - PDN-08: em produção, nenhuma das três telas fica presa durante a rolagem (0 px), em 1440 e 390 px.
 - PDN-09: release saudável na VPS, `/previa-don` com noindex e todos os arquivos da prévia respondendo 200.
+
+Fechamento (23/12/2026): release bb1098bc811f saudavel na VPS. As tres telas prendem 0 px em 1440 e 390 px, noindex presente e os 164 arquivos responderam 200.
