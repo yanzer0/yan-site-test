@@ -2,7 +2,7 @@
 work_order: WO-PREVIA-DON-016
 created: 2026-12-23
 updated: 2026-12-23
-status: active
+status: done
 classe: conteudo
 risco: baixo
 central_branch: feat/previa-don
@@ -24,7 +24,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [PDN-12, PDN-13]
   stop_when: [PDN-12, PDN-13]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [PDN-12, PDN-13]
 ---
 # Prévia da DON: hero colado, cartões dos programas e textos na largura da coluna
 
@@ -32,3 +32,5 @@ Objetivo: trocar o build estático em `public/previa-don/` pelo do commit 5bb9ea
 
 - PDN-12: em produção, o painel do hero encosta no card da Dra. (0 px de vão) em 1440 e 390 px e os sete itens dos programas aparecem em cartões.
 - PDN-13: release saudável na VPS, `/previa-don` com noindex e todos os arquivos da prévia respondendo 200.
+
+Fechamento (23/12/2026): release 3c78aa1b5213 saudavel na VPS. Vao de 0 px entre o hero e o card da Dra. em 1440 e 390 px, sete cartoes no ar, noindex nas quatro paginas e 164 arquivos em 200.
