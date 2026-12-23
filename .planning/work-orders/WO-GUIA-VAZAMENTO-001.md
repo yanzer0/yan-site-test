@@ -2,7 +2,7 @@
 work_order: WO-GUIA-VAZAMENTO-001
 created: 2026-12-23
 updated: 2026-12-23
-status: active
+status: done
 classe: conteudo
 risco: baixo
 central_branch: feat/guia-vazamento
@@ -31,7 +31,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [GVZ-01, GVZ-02, GVZ-03]
   stop_when: [GVZ-01, GVZ-02, GVZ-03]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [GVZ-01, GVZ-02, GVZ-03]
 ---
 # Guia VAZAMENTO e pacote da skill auditar-skill na Central
 
