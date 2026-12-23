@@ -2,7 +2,7 @@
 work_order: WO-PREVIA-DON-013
 created: 2026-12-23
 updated: 2026-12-23
-status: active
+status: done
 classe: conteudo
 risco: baixo
 central_branch: feat/previa-don
@@ -24,7 +24,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [PDN-06, PDN-07]
   stop_when: [PDN-06, PDN-07]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [PDN-06, PDN-07]
 ---
 # Prévia da DON: segunda rodada da Dra.
 
@@ -32,3 +32,5 @@ Objetivo: trocar o build estático em `public/previa-don/` pelo build do commit 
 
 - PDN-06: o HTML das quatro páginas mantém `meta robots noindex` e os links internos apontam para `/previa-don/`.
 - PDN-07: em produção, release saudável na VPS, `/previa-don` responde 200 e todos os arquivos da prévia respondem 200.
+
+Fechamento (23/12/2026): release 3b2b096ea736 saudavel na VPS. /previa-don 200 com noindex, console sem erro em 1440 e 390 px, e os 164 arquivos da previa responderam 200.
