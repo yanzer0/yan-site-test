@@ -2,7 +2,7 @@
 work_order: WO-GUIA-ACESSO-001
 created: 2026-12-30
 updated: 2026-12-30
-status: active
+status: done
 classe: conteudo
 risco: baixo
 central_branch: feat/guia-acesso
@@ -30,7 +30,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [GAC-01, GAC-02, GAC-03]
   stop_when: [GAC-01, GAC-02, GAC-03]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [GAC-01, GAC-02, GAC-03]
 ---
 # Guia da revisão de acessos
 
@@ -39,3 +39,5 @@ Objetivo: publicar o guia do carrossel ACESSO em /guia-revisao-de-acessos, com a
 - GAC-01: catálogo, rotas e middleware resolvem o guia; tests/guias verde com as contagens novas.
 - GAC-02: build de produção sem erro e smoke da VPS cobrindo os caminhos novos.
 - GAC-03: em produção, sem sessão o guia redireciona ao cadastro.
+
+Evidência (30/12): 379 testes verdes; release 23aff53dbf54 saudável; /guia-revisao-de-acessos e /acesso respondem 307 ao cadastro sem sessão.
