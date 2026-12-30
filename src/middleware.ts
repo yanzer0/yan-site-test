@@ -191,6 +191,7 @@ export const config = {
     "/guia-planilhas-com-claude", "/planilha", "/guia-planilhas-com-claude.html",
     "/guia-scanner-de-skills", "/scanner", "/guia-scanner-de-skills.html",
     "/guia-revisao-de-acessos", "/acesso", "/guia-revisao-de-acessos.html",
+    "/guia-cerebro-no-claude", "/brain", "/guia-cerebro-no-claude.html",
     "/guia-vazamento", "/vazamento", "/guia-vazamento.html",
     "/guia-modelo-por-agente", "/modelo", "/guia-modelo-por-agente.html",
     "/guia-motion-numeros", "/gta", "/guia-motion-numeros.html",
