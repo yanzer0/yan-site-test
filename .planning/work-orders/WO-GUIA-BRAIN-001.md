@@ -2,7 +2,7 @@
 work_order: WO-GUIA-BRAIN-001
 created: 2026-12-30
 updated: 2026-12-30
-status: active
+status: done
 classe: conteudo
 risco: baixo
 central_branch: feat/guia-brain
@@ -30,7 +30,7 @@ scope_lock:
     background_jobs: []
   acceptance_ids: [GBR-01, GBR-02, GBR-03]
   stop_when: [GBR-01, GBR-02, GBR-03]
-  passed_acceptance_ids: []
+  passed_acceptance_ids: [GBR-01, GBR-02, GBR-03]
 ---
 # Guia do cérebro no Claude
 
@@ -40,3 +40,5 @@ Objetivo: publicar o guia do carrossel BRAIN em /guia-cerebro-no-claude, com ata
 - GBR-02: build de produção sem erro e smoke da VPS cobrindo os caminhos novos.
 - GBR-03: em produção, sem sessão o guia redireciona ao cadastro.
 
+
+Evidência (30/12): 383 testes verdes; release ed0dbae34643 saudável; /guia-cerebro-no-claude e /brain levam ao cadastro sem sessão.
